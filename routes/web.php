@@ -10,6 +10,7 @@ use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\InventoryController;
 use App\Http\Controllers\Admin\OrderController as AdminOrderController;
+use App\Http\Controllers\Admin\PaymentController;
 use App\Http\Controllers\Admin\ProductController;
 use App\Http\Controllers\Admin\ProductImageController;
 use App\Http\Controllers\Admin\ReportController;
@@ -209,6 +210,14 @@ Route::middleware(['auth', 'verified', EnsureUserIsAdmin::class])
             Route::patch('/{image}/primary', [ProductImageController::class, 'setPrimary'])->name('primary');
             Route::delete('/{image}', [ProductImageController::class, 'destroy'])->name('destroy');
         });
+
+        // Payments
+Route::get('/payments', [PaymentController::class, 'index'])
+    ->name('payments_index');
+
+Route::get('/payments/{payment:ulid}', [PaymentController::class, 'show'])
+    ->name('payments_show');
+    
 
         Route::prefix('africas-talking/sms')
             ->name('africas_talking_sms_')

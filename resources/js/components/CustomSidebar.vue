@@ -2,6 +2,8 @@
 import { Link, router, usePage } from "@inertiajs/vue3";
 import { computed } from "vue";
 import { User as UserIcon, ShoppingBag, ArrowRight } from "@lucide/vue";
+import { CreditCard } from "@lucide/vue";
+import { admin_payments_index } from "@/routes/index.js";
 import MenuSVG from "./SVG/menuSVG.vue";
 import PackageSVG from "./SVG/packageSVG.vue";
 import StripsSVG from "./SVG/stripsSVG.vue";
@@ -18,6 +20,7 @@ import UserSVG from "./SVG/userSVG.vue";
 import { admin_logs_index } from "@/routes/index.js";
 import NoteSVG from "./SVG/NoteSVG.vue";
 import WhatsappSVG from "./SVG/whatsappSVG.vue";
+import PaySVG from "./SVG/paySVG.vue";
 
 const props = defineProps<{
     open: boolean;
@@ -249,6 +252,28 @@ function logout() {
                             <ShoppingSVG />
                         </span>
                         <span class="truncate">Orders</span>
+                    </Link>
+                </li>
+
+                <!-- Payments -->
+                <li>
+                    <Link
+                        :href="admin_payments_index.url()"
+                        class="flex items-center gap-3 rounded-lg px-3 py-1 text-xs-plus tracking-wide outline-hidden transition-colors duration-200 hover:bg-primary/20 focus:bg-primary/20 active:bg-primary/25 dark:hover:bg-navy-300/20 dark:focus:bg-navy-300/20 dark:active:bg-navy-300/25"
+                        :class="
+                            isActive('/admin/payments')
+                                ? 'bg-primary/20 font-medium text-primary dark:bg-navy-300/20 dark:text-accent-light'
+                                : 'text-slate-600 hover:text-slate-900 dark:text-navy-200 dark:hover:text-navy-50'
+                        "
+                        @click="emit('close')"
+                    >
+                        <span
+                            class="relative flex size-8 shrink-0 items-center justify-center rounded-lg bg-primary/10 dark:bg-primary"
+                        >
+                            <PaySVG/>
+                        </span>
+
+                        <span class="truncate">Payments</span>
                     </Link>
                 </li>
 

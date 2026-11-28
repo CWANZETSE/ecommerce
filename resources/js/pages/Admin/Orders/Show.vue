@@ -7,6 +7,7 @@ import {
     admin_orders_cancel,
     admin_orders_fulfilment,
     admin_orders_show_receipt,
+    admin_payments_show,
 } from "@/routes";
 import {
     Package,
@@ -864,6 +865,20 @@ function badgeClass(status: string): string {
                                 >
                                     {{ p.created_at }}
                                 </p>
+                                <p
+    class="mt-2 text-[10px] text-slate-400 dark:text-navy-400"
+>
+    {{ p.created_at }}
+</p>
+
+<Link
+    :href="admin_payments_show.url(p.ulid)"
+    class="group mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-primary transition-colors hover:text-primary-focus dark:text-accent-light">
+    View payment
+    <ArrowRight
+        class="size-3.5 transition-transform duration-200 group-hover:translate-x-1"
+    />
+</Link>
                             </div>
                         </div>
 
