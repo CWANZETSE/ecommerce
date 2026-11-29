@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import CreativeDesignSVG from '@/components/SVG/creativeDesignSVG.vue';
+import DashBannerSVG from '@/components/SVG/dashBannerSVG.vue';
 import { Head, Link, useForm, usePage } from '@inertiajs/vue3';
 import { ShoppingBag } from '@lucide/vue';
 
@@ -43,11 +43,9 @@ function submit() {
         </div>
 
         <!-- Left Illustration Section (Hidden on Mobile) -->
-        <div class="hidden w-full place-items-center lg:grid bg-slate-100/50 dark:bg-navy-950/50">
-            <div class="w-full max-w-lg p-6 text-center">
-                <div class="mb-6 inline-flex p-4 rounded-3xl bg-primary/10 dark:bg-accent/10">
-                    <CreativeDesignSVG />
-                </div>
+        <div class="hidden w-full  place-items-center lg:grid bg-slate-100/50 dark:bg-navy-950/50">
+            <div class="w-full  p-6 text-center">
+                    <DashBannerSVG/>
             </div>
         </div>
 

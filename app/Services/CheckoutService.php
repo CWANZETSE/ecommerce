@@ -13,11 +13,9 @@ use App\Models\Payment;
 use App\Models\PaymentAttempt;
 use App\Models\ProductVariation;
 use App\Models\ShippingZone;
-use App\Notifications\OrderPlacedNotification;
 use App\Services\Payment\MpesaGateway;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
-use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Str;
 
 class CheckoutService
@@ -341,23 +339,20 @@ class CheckoutService
             'payment_id' => $result['payment']->id,
         ]);
 
-        
         try {
-    event(new OrderPlacedEvent($result['order']));
+            event(new OrderPlacedEvent($result['order']));
 
-    Log::info('Checkout: OrderPlacedEvent dispatched', [
-        'order_id' => $result['order']->id,
-        'order_number' => $result['order']->order_number,
-    ]);
-} catch (\Throwable $e) {
-    Log::error('Checkout: Failed to dispatch OrderPlacedEvent', [
-        'order_id' => $result['order']->id,
-        'order_number' => $result['order']->order_number,
-        'error' => $e->getMessage(),
-    ]);
-}
-
-
+            Log::info('Checkout: OrderPlacedEvent dispatched', [
+                'order_id' => $result['order']->id,
+                'order_number' => $result['order']->order_number,
+            ]);
+        } catch (\Throwable $e) {
+            Log::error('Checkout: Failed to dispatch OrderPlacedEvent', [
+                'order_id' => $result['order']->id,
+                'order_number' => $result['order']->order_number,
+                'error' => $e->getMessage(),
+            ]);
+        }
         Log::info('Checkout: placeOrder END', [
             'order_id' => $result['order']->id,
             'order_number' => $result['order']->order_number,
@@ -373,6 +368,7 @@ class CheckoutService
         do {
             $number = 'ORD-'.substr((string) Str::ulid(), -12);
         } while (Order::where('order_number', $number)->exists());
+
         return $number;
     }
 }

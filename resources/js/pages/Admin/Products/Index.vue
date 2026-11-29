@@ -4,6 +4,7 @@ import { ref, watch } from 'vue';
 import type { PageProps } from '@/types';
 import { admin_products_create, admin_products_edit } from '@/routes';
 import Pagination from '@/components/Pagination.vue';
+import BoxSVG from '@/components/SVG/boxSVG.vue';
 
 interface Category { id: string; name: string }
 interface Variation { id: string; product_id: string; stock_quantity: number }

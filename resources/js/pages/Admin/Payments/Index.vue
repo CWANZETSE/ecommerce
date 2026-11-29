@@ -8,7 +8,7 @@ import {
     admin_payments_show,
 } from "@/routes";
 import Pagination from "@/components/Pagination.vue";
-import { CreditCard, History, Wallet } from "@lucide/vue";
+import { CreditCard, History, HistoryIcon, Wallet } from "@lucide/vue";
 
 interface PaymentRow {
     id: string;
