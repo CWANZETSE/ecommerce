@@ -28,22 +28,22 @@ Artisan::command('inspire', function () {
 |
 */
 
-Schedule::call(function () {
-    Payment::query()
-        ->where('status', 'processing')
-        ->whereNotNull('checkout_request_id')
-        ->where('created_at', '<=', now()->subMinutes(5))
-        ->whereDoesntHave('attempts', function ($query) {
-            $query->where('event', 'query');
-        })
-        ->orderBy('created_at')
-        ->limit(5)
-        ->get()
-        ->each(function (Payment $payment) {
-            ReconcileMpesaPaymentJob::dispatch($payment->id);
-        });
+// Schedule::call(function () {
+//     Payment::query()
+//         ->where('status', 'processing')
+//         ->whereNotNull('checkout_request_id')
+//         ->where('created_at', '<=', now()->subMinutes(5))
+//         ->whereDoesntHave('attempts', function ($query) {
+//             $query->where('event', 'query');
+//         })
+//         ->orderBy('created_at')
+//         ->limit(5)
+//         ->get()
+//         ->each(function (Payment $payment) {
+//             ReconcileMpesaPaymentJob::dispatch($payment->id);
+//         });
 
-})
-    ->everyFiveMinutes()
-    ->name('reconcile-mpesa-payments')
-    ->withoutOverlapping();
+// })
+//     ->everyFiveMinutes()
+//     ->name('reconcile-mpesa-payments')
+//     ->withoutOverlapping();
