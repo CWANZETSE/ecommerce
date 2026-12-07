@@ -80,7 +80,7 @@ class CheckoutService
                         'available_stock' => $variation?->stock_quantity ?? 0,
                     ]);
                     throw new \InvalidArgumentException(
-                        "Insufficient stock for {$name}. Only ".($variation?->stock_quantity ?? 0).' available.'
+                        "Insufficient stock for {$name}. Only " . ($variation?->stock_quantity ?? 0) . ' available.'
                     );
                 }
 
@@ -101,7 +101,7 @@ class CheckoutService
                     'variation_id' => $variation->id,
                     'product_name' => $variation->product->name,
                     'sku' => $variation->sku,
-                    'attributes' => $variation->attributeValues->map(fn ($av) => [
+                    'attributes' => $variation->attributeValues->map(fn($av) => [
                         'name' => $av->attribute->name,
                         'value' => $av->value,
                     ])->values()->all(),
@@ -168,7 +168,7 @@ class CheckoutService
                     'county' => $customer['county'],
                 ]);
                 throw new \InvalidArgumentException(
-                    'Delivery to '.$customer['county'].' is not currently available.'
+                    'Delivery to ' . $customer['county'] . ' is not currently available.'
                 );
             }
 
@@ -283,9 +283,10 @@ class CheckoutService
             ]);
 
             $checkoutRequestId = $stkResponse['checkoutRequestId'] ?? null;
+            $responseCode = (string) ($stkResponse['ResponseCode'] ?? '');
 
-            if (! $checkoutRequestId) {
-                Log::error('Checkout: M-Pesa did not return a checkoutRequestId', [
+            if ($responseCode !== '0' || ! $checkoutRequestId) {
+                Log::error('Checkout: M-Pesa STK push was not accepted', [
                     'payment_id' => $payment->id,
                     'order_number' => $order->order_number,
                     'phone' => $customer['phone'],
@@ -296,7 +297,12 @@ class CheckoutService
                     'error_code' => $stkResponse['errorCode'] ?? null,
                     'error_message' => $stkResponse['errorMessage'] ?? null,
                 ]);
-                throw new \RuntimeException('M-Pesa did not return a checkoutRequestId.');
+
+                throw new \RuntimeException(
+                    $stkResponse['ResponseDescription']
+                        ?? $stkResponse['errorMessage']
+                        ?? 'M-Pesa STK Push request was not accepted.'
+                );
             }
 
             Log::info('Checkout: M-Pesa STK accepted', [
@@ -339,19 +345,27 @@ class CheckoutService
             'payment_id' => $result['payment']->id,
         ]);
 
-        try {
-            event(new OrderPlacedEvent($result['order']));
+        // Dispatch OrderPlacedEvent only after successful STK Push acceptance.
+        if (
+            ($result['stk_response']['ResponseCode'] ?? null) === '0'
+            && ! empty($result['stk_response']['checkoutRequestId'])
+        ) {
+            try {
+                event(new OrderPlacedEvent($result['order']));
 
-            Log::info('Checkout: OrderPlacedEvent dispatched', [
-                'order_id' => $result['order']->id,
-                'order_number' => $result['order']->order_number,
-            ]);
-        } catch (\Throwable $e) {
-            Log::error('Checkout: Failed to dispatch OrderPlacedEvent', [
-                'order_id' => $result['order']->id,
-                'order_number' => $result['order']->order_number,
-                'error' => $e->getMessage(),
-            ]);
+                Log::info('Checkout: OrderPlacedEvent dispatched after successful STK Push', [
+                    'order_id' => $result['order']->id,
+                    'order_number' => $result['order']->order_number,
+                    'payment_id' => $result['payment']->id,
+                    'checkout_request_id' => $result['stk_response']['checkoutRequestId'],
+                ]);
+            } catch (\Throwable $e) {
+                Log::error('Checkout: Failed to dispatch OrderPlacedEvent', [
+                    'order_id' => $result['order']->id,
+                    'order_number' => $result['order']->order_number,
+                    'error' => $e->getMessage(),
+                ]);
+            }
         }
         Log::info('Checkout: placeOrder END', [
             'order_id' => $result['order']->id,
@@ -366,7 +380,7 @@ class CheckoutService
     private function generateOrderNumber(): string
     {
         do {
-            $number = 'ORD-'.substr((string) Str::ulid(), -12);
+            $number = 'ORD-' . substr((string) Str::ulid(), -12);
         } while (Order::where('order_number', $number)->exists());
 
         return $number;
