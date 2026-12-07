@@ -283,7 +283,7 @@ class CheckoutService
             ]);
 
             $checkoutRequestId = $stkResponse['checkoutRequestId'] ?? null;
-            $responseCode = (string) ($stkResponse['ResponseCode'] ?? '');
+            $responseCode = (string) ($stkResponse['responseCode'] ?? '');
 
             if ($responseCode !== '0' || ! $checkoutRequestId) {
                 Log::error('Checkout: M-Pesa STK push was not accepted', [
@@ -292,14 +292,14 @@ class CheckoutService
                     'phone' => $customer['phone'],
                     'amount' => $order->grand_total,
                     'raw_response' => $stkResponse,
-                    'response_code' => $stkResponse['ResponseCode'] ?? null,
-                    'response_description' => $stkResponse['ResponseDescription'] ?? null,
+                    'response_code' => $stkResponse['responseCode'] ?? null,
+                    'response_description' => $stkResponse['responseDescription'] ?? null,
                     'error_code' => $stkResponse['errorCode'] ?? null,
                     'error_message' => $stkResponse['errorMessage'] ?? null,
                 ]);
 
                 throw new \RuntimeException(
-                    $stkResponse['ResponseDescription']
+                    $stkResponse['responseDescription']
                         ?? $stkResponse['errorMessage']
                         ?? 'M-Pesa STK Push request was not accepted.'
                 );
@@ -347,7 +347,7 @@ class CheckoutService
 
         // Dispatch OrderPlacedEvent only after successful STK Push acceptance.
         if (
-            ($result['stk_response']['ResponseCode'] ?? null) === '0'
+            ($result['stk_response']['responseCode'] ?? null) === '0'
             && ! empty($result['stk_response']['checkoutRequestId'])
         ) {
             try {
