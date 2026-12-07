@@ -283,20 +283,26 @@ class CheckoutService
             ]);
 
             $checkoutRequestId = $stkResponse['checkoutRequestId'] ?? null;
+            $responseCode = (string) ($stkResponse['responseCode'] ?? '');
 
-            if (! $checkoutRequestId) {
-                Log::error('Checkout: M-Pesa did not return a checkoutRequestId', [
+            if ($responseCode !== '0' || ! $checkoutRequestId) {
+                Log::error('Checkout: M-Pesa STK push was not accepted', [
                     'payment_id' => $payment->id,
                     'order_number' => $order->order_number,
                     'phone' => $customer['phone'],
                     'amount' => $order->grand_total,
                     'raw_response' => $stkResponse,
-                    'response_code' => $stkResponse['ResponseCode'] ?? null,
-                    'response_description' => $stkResponse['ResponseDescription'] ?? null,
+                    'response_code' => $stkResponse['responseCode'] ?? null,
+                    'response_description' => $stkResponse['responseDescription'] ?? null,
                     'error_code' => $stkResponse['errorCode'] ?? null,
                     'error_message' => $stkResponse['errorMessage'] ?? null,
                 ]);
-                throw new \RuntimeException('M-Pesa did not return a checkoutRequestId.');
+
+                throw new \RuntimeException(
+                    $stkResponse['responseDescription']
+                        ?? $stkResponse['errorMessage']
+                        ?? 'M-Pesa STK Push request was not accepted.'
+                );
             }
 
             Log::info('Checkout: M-Pesa STK accepted', [
@@ -339,19 +345,27 @@ class CheckoutService
             'payment_id' => $result['payment']->id,
         ]);
 
-        try {
-            event(new OrderPlacedEvent($result['order']));
+        // Dispatch OrderPlacedEvent only after successful STK Push acceptance.
+        if (
+            ($result['stk_response']['responseCode'] ?? null) === '0'
+            && ! empty($result['stk_response']['checkoutRequestId'])
+        ) {
+            try {
+                event(new OrderPlacedEvent($result['order']));
 
-            Log::info('Checkout: OrderPlacedEvent dispatched', [
-                'order_id' => $result['order']->id,
-                'order_number' => $result['order']->order_number,
-            ]);
-        } catch (\Throwable $e) {
-            Log::error('Checkout: Failed to dispatch OrderPlacedEvent', [
-                'order_id' => $result['order']->id,
-                'order_number' => $result['order']->order_number,
-                'error' => $e->getMessage(),
-            ]);
+                Log::info('Checkout: OrderPlacedEvent dispatched after successful STK Push', [
+                    'order_id' => $result['order']->id,
+                    'order_number' => $result['order']->order_number,
+                    'payment_id' => $result['payment']->id,
+                    'checkout_request_id' => $result['stk_response']['checkoutRequestId'],
+                ]);
+            } catch (\Throwable $e) {
+                Log::error('Checkout: Failed to dispatch OrderPlacedEvent', [
+                    'order_id' => $result['order']->id,
+                    'order_number' => $result['order']->order_number,
+                    'error' => $e->getMessage(),
+                ]);
+            }
         }
         Log::info('Checkout: placeOrder END', [
             'order_id' => $result['order']->id,
