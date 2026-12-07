@@ -273,29 +273,31 @@ class CheckoutService
                 'amount' => $order->grand_total,
             ]);
 
-            $stkResponse = $this->mpesa->initiate($payment, $customer['phone'], $order->order_number);
+            $stkResponse = $this->mpesa->initiate(
+                $payment,
+                $customer['phone'],
+                $order->order_number
+            );
 
             Log::info('Checkout: M-Pesa STK raw response received', [
                 'payment_id' => $payment->id,
                 'order_number' => $order->order_number,
-                'response_keys' => is_array($stkResponse) ? array_keys($stkResponse) : null,
                 'response' => $stkResponse,
             ]);
 
             $checkoutRequestId = $stkResponse['checkoutRequestId'] ?? null;
             $responseCode = (string) ($stkResponse['responseCode'] ?? '');
 
-            if ($responseCode !== '0' || ! $checkoutRequestId) {
+            $stkAccepted = $responseCode === '0'
+                && ! empty($checkoutRequestId);
+
+            if (! $stkAccepted) {
                 Log::error('Checkout: M-Pesa STK push was not accepted', [
                     'payment_id' => $payment->id,
                     'order_number' => $order->order_number,
-                    'phone' => $customer['phone'],
-                    'amount' => $order->grand_total,
-                    'raw_response' => $stkResponse,
-                    'response_code' => $stkResponse['responseCode'] ?? null,
+                    'response_code' => $responseCode,
                     'response_description' => $stkResponse['responseDescription'] ?? null,
-                    'error_code' => $stkResponse['errorCode'] ?? null,
-                    'error_message' => $stkResponse['errorMessage'] ?? null,
+                    'raw_response' => $stkResponse,
                 ]);
 
                 throw new \RuntimeException(
@@ -308,35 +310,37 @@ class CheckoutService
             Log::info('Checkout: M-Pesa STK accepted', [
                 'payment_id' => $payment->id,
                 'checkout_request_id' => $checkoutRequestId,
-                'merchant_request_id' => $stkResponse['MerchantRequestID'] ?? null,
+                'merchant_request_id' => $stkResponse['merchantRequestId'] ?? null,
             ]);
 
             $payment->update([
                 'checkout_request_id' => $checkoutRequestId,
-                'merchant_request_id' => $stkResponse['MerchantRequestID'] ?? null,
+                'merchant_request_id' => $stkResponse['merchantRequestId'] ?? null,
                 'status' => PaymentStatus::Processing,
-                'raw_request' => ['phone' => $customer['phone'], 'amount' => $order->grand_total],
+                'raw_request' => [
+                    'phone' => $customer['phone'],
+                    'amount' => $order->grand_total,
+                ],
                 'raw_response' => $stkResponse,
-            ]);
-
-            Log::debug('Checkout: payment updated to Processing', [
-                'payment_id' => $payment->id,
-                'checkout_request_id' => $checkoutRequestId,
             ]);
 
             PaymentAttempt::create([
                 'payment_id' => $payment->id,
                 'event' => 'initiate',
-                'request_payload' => ['phone' => $customer['phone'], 'amount' => $order->grand_total],
+                'request_payload' => [
+                    'phone' => $customer['phone'],
+                    'amount' => $order->grand_total,
+                ],
                 'response_payload' => $stkResponse,
                 'status_code' => 200,
             ]);
 
-            Log::debug('Checkout: PaymentAttempt recorded', [
-                'payment_id' => $payment->id,
-            ]);
-
-            return ['order' => $order, 'payment' => $payment, 'stk_response' => $stkResponse];
+            return [
+                'order' => $order,
+                'payment' => $payment,
+                'stk_response' => $stkResponse,
+                'stk_accepted' => $stkAccepted,
+            ];
         });
 
         Log::info('Checkout: transaction committed', [
@@ -346,14 +350,11 @@ class CheckoutService
         ]);
 
         // Dispatch OrderPlacedEvent only after successful STK Push acceptance.
-        if (
-            ($result['stk_response']['responseCode'] ?? null) === '0'
-            && ! empty($result['stk_response']['checkoutRequestId'])
-        ) {
+        if ($result['stk_accepted'] === true) {
             try {
                 event(new OrderPlacedEvent($result['order']));
 
-                Log::info('Checkout: OrderPlacedEvent dispatched after successful STK Push', [
+                Log::info('Checkout: OrderPlacedEvent dispatched after successful STK acceptance', [
                     'order_id' => $result['order']->id,
                     'order_number' => $result['order']->order_number,
                     'payment_id' => $result['payment']->id,
