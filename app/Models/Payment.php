@@ -14,10 +14,20 @@ class Payment extends Model
     use HasUuids;
 
     protected $fillable = [
-        'ulid', 'order_id', 'provider', 'amount', 'currency', 'status',
-        'checkout_request_id', 'merchant_request_id', 'provider_reference',
-        'idempotency_key', 'raw_request', 'raw_response',
-        'failure_reason', 'paid_at',
+        'ulid',
+        'order_id',
+        'provider',
+        'amount',
+        'currency',
+        'status',
+        'checkout_request_id',
+        'merchant_request_id',
+        'provider_reference',
+        'idempotency_key',
+        'raw_request',
+        'raw_response',
+        'failure_reason',
+        'paid_at',
     ];
 
     protected function casts(): array
@@ -32,6 +42,12 @@ class Payment extends Model
         ];
     }
 
+    /*
+    |--------------------------------------------------------------------------
+    | Relationships
+    |--------------------------------------------------------------------------
+    */
+
     public function order(): BelongsTo
     {
         return $this->belongsTo(Order::class);
@@ -42,10 +58,37 @@ class Payment extends Model
         return $this->hasMany(PaymentAttempt::class);
     }
 
+    /*
+    |--------------------------------------------------------------------------
+    | Payment Status Helpers
+    |--------------------------------------------------------------------------
+    */
+
     public function isPending(): bool
     {
         return $this->status === PaymentStatus::Pending;
     }
+
+    public function isProcessing(): bool
+    {
+        return $this->status === PaymentStatus::Processing;
+    }
+
+    public function isSucceeded(): bool
+    {
+        return $this->status === PaymentStatus::Succeeded;
+    }
+
+    public function isFailed(): bool
+    {
+        return $this->status === PaymentStatus::Failed;
+    }
+
+    /*
+    |--------------------------------------------------------------------------
+    | Payment State Changes
+    |--------------------------------------------------------------------------
+    */
 
     public function markSucceeded(string $receipt): void
     {
@@ -53,6 +96,7 @@ class Payment extends Model
             'status' => PaymentStatus::Succeeded,
             'provider_reference' => $receipt,
             'paid_at' => now(),
+            'failure_reason' => null,
         ]);
     }
 
