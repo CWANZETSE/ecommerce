@@ -151,7 +151,7 @@ class MpesaCallbackController extends Controller
         if (! $receipt) {
             Log::error('M-Pesa callback: SUCCESS but NO RECEIPT in CallbackMetadata', [
                 'payment_id' => $payment->id,
-                'metadata_items' => array_map(fn ($i) => $i['Name'] ?? '?', $items),
+                'metadata_items' => array_map(fn($i) => $i['Name'] ?? '?', $items),
             ]);
 
             return;
@@ -204,20 +204,40 @@ class MpesaCallbackController extends Controller
         });
 
         if ($order) {
-            Log::info('M-Pesa callback: transaction committed, sending notification', [
+            Log::info('M-Pesa callback: transaction committed; dispatching order events', [
                 'order_id' => $order->id,
                 'order_number' => $order->order_number,
+                'payment_id' => $payment->id,
             ]);
 
+            // Notify the customer that payment was successful.
             try {
                 \App\Events\OrderPaidEvent::dispatch($order);
-                Log::info('M-Pesa callback: OrderPaidNotification queued/sent', [
+
+                Log::info('M-Pesa callback: OrderPaidEvent dispatched', [
                     'order_id' => $order->id,
-                    'email' => $order->customer_email,
+                    'order_number' => $order->order_number,
                 ]);
             } catch (\Throwable $e) {
-                Log::warning('M-Pesa callback: OrderPaidNotification failed', [
-                    'order' => $order->order_number,
+                Log::error('M-Pesa callback: OrderPaidEvent dispatch failed', [
+                    'order_id' => $order->id,
+                    'order_number' => $order->order_number,
+                    'error' => $e->getMessage(),
+                ]);
+            }
+
+            // Notify the admin that a new order has been successfully placed and paid.
+            try {
+                \App\Events\OrderPlacedEvent::dispatch($order);
+
+                Log::info('M-Pesa callback: OrderPlacedEvent dispatched', [
+                    'order_id' => $order->id,
+                    'order_number' => $order->order_number,
+                ]);
+            } catch (\Throwable $e) {
+                Log::error('M-Pesa callback: OrderPlacedEvent dispatch failed', [
+                    'order_id' => $order->id,
+                    'order_number' => $order->order_number,
                     'error' => $e->getMessage(),
                 ]);
             }
@@ -273,7 +293,7 @@ class MpesaCallbackController extends Controller
     private function redact(array $payload): array
     {
         $json = json_encode($payload);
-        $json = preg_replace('/"(254\d{9})"/', '"254****"'.substr('$1', -3).'"', $json ?? '{}');
+        $json = preg_replace('/"(254\d{9})"/', '"254****"' . substr('$1', -3) . '"', $json ?? '{}');
 
         return json_decode($json, true) ?? [];
     }

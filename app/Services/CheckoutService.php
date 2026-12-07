@@ -31,6 +31,7 @@ class CheckoutService
      *
      * @return array{order: Order, payment: Payment, stk_response: array}
      */
+
     public function placeOrder(Cart $cart, array $customer): array
     {
         Log::info('Checkout: placeOrder START', [
@@ -45,7 +46,10 @@ class CheckoutService
         $result = DB::transaction(function () use ($cart, $customer) {
             Log::debug('Checkout: transaction opened, loading cart items');
 
-            $items = $cart->items()->with('variation.product')->lockForUpdate()->get();
+            $items = $cart->items()
+                ->with('variation.product')
+                ->lockForUpdate()
+                ->get();
 
             Log::debug('Checkout: cart items loaded', [
                 'cart_id' => $cart->id,
@@ -53,15 +57,26 @@ class CheckoutService
             ]);
 
             if ($items->isEmpty()) {
-                Log::warning('Checkout: aborting — cart is empty', ['cart_id' => $cart->id]);
+                Log::warning('Checkout: aborting — cart is empty', [
+                    'cart_id' => $cart->id,
+                ]);
+
                 throw new \InvalidArgumentException('Your cart is empty.');
             }
 
             $subtotal = 0.0;
             $snapshots = [];
 
+            /*
+        |--------------------------------------------------------------------------
+        | Validate stock and calculate order subtotal
+        |--------------------------------------------------------------------------
+        */
+
             foreach ($items as $item) {
-                $variation = ProductVariation::whereKey($item->variation_id)->lockForUpdate()->first();
+                $variation = ProductVariation::whereKey($item->variation_id)
+                    ->lockForUpdate()
+                    ->first();
 
                 Log::debug('Checkout: processing line item', [
                     'cart_item_id' => $item->id,
@@ -73,18 +88,27 @@ class CheckoutService
 
                 if (! $variation || $variation->stock_quantity < $item->quantity) {
                     $name = $variation?->product?->name ?? 'a product';
+
                     Log::warning('Checkout: aborting — insufficient stock', [
                         'variation_id' => $item->variation_id,
                         'product_name' => $name,
                         'requested_qty' => $item->quantity,
                         'available_stock' => $variation?->stock_quantity ?? 0,
                     ]);
+
                     throw new \InvalidArgumentException(
-                        "Insufficient stock for {$name}. Only " . ($variation?->stock_quantity ?? 0) . ' available.'
+                        "Insufficient stock for {$name}. Only "
+                            . ($variation?->stock_quantity ?? 0)
+                            . ' available.'
                     );
                 }
 
-                $unitPrice = (float) ($variation->sale_price ?? $variation->price ?? $variation->product->price);
+                $unitPrice = (float) (
+                    $variation->sale_price
+                    ?? $variation->price
+                    ?? $variation->product->price
+                );
+
                 $lineTotal = $unitPrice * $item->quantity;
                 $subtotal += $lineTotal;
 
@@ -117,7 +141,12 @@ class CheckoutService
                 'line_count' => count($snapshots),
             ]);
 
-            // Coupon application (inside transaction, so usage count is accurate)
+            /*
+        |--------------------------------------------------------------------------
+        | Validate and apply coupon
+        |--------------------------------------------------------------------------
+        */
+
             $couponCode = $this->cart->getCouponCode();
             $discountTotal = 0.0;
             $coupon = null;
@@ -128,30 +157,40 @@ class CheckoutService
 
             if ($couponCode) {
                 try {
-                    $result = $this->coupons->validate(
+                    $couponResult = $this->coupons->validate(
                         $couponCode,
                         $subtotal,
                         $customer['email'],
                         auth()->user(),
                     );
-                    $coupon = $result['coupon'];
-                    $discountTotal = $result['discount'];
+
+                    $coupon = $couponResult['coupon'];
+                    $discountTotal = $couponResult['discount'];
 
                     Log::info('Checkout: coupon applied', [
                         'coupon_code' => $coupon?->code,
                         'discount_total' => $discountTotal,
                     ]);
                 } catch (\InvalidArgumentException $e) {
-                    // Coupon became invalid between cart and checkout — clear it silently
+                    // Coupon became invalid between cart and checkout.
+                    // Clear it silently, preserving the existing checkout behaviour.
+
                     Log::warning('Checkout: coupon invalid at checkout — clearing silently', [
                         'coupon_code' => $couponCode,
                         'reason' => $e->getMessage(),
                     ]);
+
                     $this->cart->forgetCoupon();
                 }
             } else {
                 Log::debug('Checkout: no coupon in cart');
             }
+
+            /*
+        |--------------------------------------------------------------------------
+        | Determine shipping fee
+        |--------------------------------------------------------------------------
+        */
 
             $shippingZone = ShippingZone::where('name', $customer['county'])
                 ->where('is_active', true)
@@ -167,8 +206,10 @@ class CheckoutService
                 Log::warning('Checkout: aborting — shipping zone unavailable', [
                     'county' => $customer['county'],
                 ]);
+
                 throw new \InvalidArgumentException(
-                    'Delivery to ' . $customer['county'] . ' is not currently available.'
+                    'Delivery to ' . $customer['county']
+                        . ' is not currently available.'
                 );
             }
 
@@ -182,6 +223,12 @@ class CheckoutService
                 'grand_total' => $grandTotal,
                 'coupon_code' => $coupon?->code,
             ]);
+
+            /*
+        |--------------------------------------------------------------------------
+        | Create order
+        |--------------------------------------------------------------------------
+        */
 
             $orderNumber = $this->generateOrderNumber();
 
@@ -229,9 +276,19 @@ class CheckoutService
                 'item_count' => count($snapshots),
             ]);
 
-            // Record coupon usage
+            /*
+        |--------------------------------------------------------------------------
+        | Record coupon usage
+        |--------------------------------------------------------------------------
+        */
+
             if ($coupon) {
-                $this->coupons->redeem($coupon, $order, $discountTotal, auth()->user());
+                $this->coupons->redeem(
+                    $coupon,
+                    $order,
+                    $discountTotal,
+                    auth()->user()
+                );
 
                 Log::info('Checkout: coupon redeemed', [
                     'order_id' => $order->id,
@@ -240,12 +297,24 @@ class CheckoutService
                 ]);
             }
 
+            /*
+        |--------------------------------------------------------------------------
+        | Record initial order statuses
+        |--------------------------------------------------------------------------
+        */
+
             $order->recordStatus(null, 'pending', 'payment');
             $order->recordStatus(null, 'pending', 'fulfilment');
 
             Log::debug('Checkout: initial status history recorded', [
                 'order_id' => $order->id,
             ]);
+
+            /*
+        |--------------------------------------------------------------------------
+        | Create payment
+        |--------------------------------------------------------------------------
+        */
 
             $payment = Payment::create([
                 'ulid' => (string) Str::ulid(),
@@ -265,7 +334,12 @@ class CheckoutService
                 'provider' => $payment->provider->value,
             ]);
 
-            // ----- STK Push -----
+            /*
+        |--------------------------------------------------------------------------
+        | Initiate M-Pesa STK Push
+        |--------------------------------------------------------------------------
+        */
+
             Log::info('Checkout: initiating M-Pesa STK push', [
                 'payment_id' => $payment->id,
                 'order_number' => $order->order_number,
@@ -285,6 +359,17 @@ class CheckoutService
                 'response' => $stkResponse,
             ]);
 
+            /*
+        |--------------------------------------------------------------------------
+        | Validate Daraja acceptance
+        |--------------------------------------------------------------------------
+        |
+        | This confirms that Daraja accepted the STK request.
+        | It does NOT confirm that the customer completed payment.
+        | Final payment success is handled by the M-Pesa callback.
+        |
+        */
+
             $checkoutRequestId = $stkResponse['checkoutRequestId'] ?? null;
             $responseCode = (string) ($stkResponse['responseCode'] ?? '');
 
@@ -297,6 +382,8 @@ class CheckoutService
                     'order_number' => $order->order_number,
                     'response_code' => $responseCode,
                     'response_description' => $stkResponse['responseDescription'] ?? null,
+                    'error_code' => $stkResponse['errorCode'] ?? null,
+                    'error_message' => $stkResponse['errorMessage'] ?? null,
                     'raw_response' => $stkResponse,
                 ]);
 
@@ -307,11 +394,21 @@ class CheckoutService
                 );
             }
 
-            Log::info('Checkout: M-Pesa STK accepted', [
+            Log::info('Checkout: M-Pesa STK request accepted by Daraja', [
                 'payment_id' => $payment->id,
+                'order_id' => $order->id,
+                'order_number' => $order->order_number,
                 'checkout_request_id' => $checkoutRequestId,
                 'merchant_request_id' => $stkResponse['merchantRequestId'] ?? null,
+                'response_code' => $responseCode,
+                'note' => 'Awaiting customer payment and Safaricom callback.',
             ]);
+
+            /*
+        |--------------------------------------------------------------------------
+        | Update payment to Processing
+        |--------------------------------------------------------------------------
+        */
 
             $payment->update([
                 'checkout_request_id' => $checkoutRequestId,
@@ -324,6 +421,18 @@ class CheckoutService
                 'raw_response' => $stkResponse,
             ]);
 
+            Log::debug('Checkout: payment updated to Processing', [
+                'payment_id' => $payment->id,
+                'checkout_request_id' => $checkoutRequestId,
+                'payment_status' => PaymentStatus::Processing->value,
+            ]);
+
+            /*
+        |--------------------------------------------------------------------------
+        | Record payment initiation attempt
+        |--------------------------------------------------------------------------
+        */
+
             PaymentAttempt::create([
                 'payment_id' => $payment->id,
                 'event' => 'initiate',
@@ -335,48 +444,48 @@ class CheckoutService
                 'status_code' => 200,
             ]);
 
+            Log::debug('Checkout: PaymentAttempt recorded', [
+                'payment_id' => $payment->id,
+                'event' => 'initiate',
+                'checkout_request_id' => $checkoutRequestId,
+            ]);
+
             return [
                 'order' => $order,
                 'payment' => $payment,
                 'stk_response' => $stkResponse,
-                'stk_accepted' => $stkAccepted,
             ];
         });
 
-        Log::info('Checkout: transaction committed', [
+        /*
+    |--------------------------------------------------------------------------
+    | Transaction committed
+    |--------------------------------------------------------------------------
+    |
+    | No OrderPlacedEvent is dispatched here.
+    | STK acceptance is not payment success.
+    |
+    */
+
+        Log::info('Checkout: transaction committed; awaiting M-Pesa callback', [
             'order_id' => $result['order']->id,
             'order_number' => $result['order']->order_number,
             'payment_id' => $result['payment']->id,
+            'checkout_request_id' => $result['stk_response']['checkoutRequestId'] ?? null,
+            'payment_status' => $result['payment']->status->value,
         ]);
 
-        // Dispatch OrderPlacedEvent only after successful STK Push acceptance.
-        if ($result['stk_accepted'] === true) {
-            try {
-                event(new OrderPlacedEvent($result['order']));
-
-                Log::info('Checkout: OrderPlacedEvent dispatched after successful STK acceptance', [
-                    'order_id' => $result['order']->id,
-                    'order_number' => $result['order']->order_number,
-                    'payment_id' => $result['payment']->id,
-                    'checkout_request_id' => $result['stk_response']['checkoutRequestId'],
-                ]);
-            } catch (\Throwable $e) {
-                Log::error('Checkout: Failed to dispatch OrderPlacedEvent', [
-                    'order_id' => $result['order']->id,
-                    'order_number' => $result['order']->order_number,
-                    'error' => $e->getMessage(),
-                ]);
-            }
-        }
         Log::info('Checkout: placeOrder END', [
             'order_id' => $result['order']->id,
             'order_number' => $result['order']->order_number,
             'payment_id' => $result['payment']->id,
             'checkout_request_id' => $result['stk_response']['checkoutRequestId'] ?? null,
+            'next_step' => 'Awaiting M-Pesa payment callback.',
         ]);
 
         return $result;
     }
+
 
     private function generateOrderNumber(): string
     {
