@@ -1,26 +1,28 @@
-
 <script setup lang="ts">
-import { watch, onBeforeUnmount } from 'vue';
+import { watch, onBeforeUnmount } from "vue";
 
-const props = withDefaults(defineProps<{
-    modelValue: boolean;
-    title?: string;
-    description?: string;
-    confirmText?: string;
-    cancelText?: string;
-    variant?: 'danger' | 'primary';
-    loading?: boolean;
-}>(), {
-    title: 'Are you sure?',
-    description: 'Please confirm that you want to continue.',
-    confirmText: 'Confirm',
-    cancelText: 'Cancel',
-    variant: 'danger',
-    loading: false,
-});
+const props = withDefaults(
+    defineProps<{
+        modelValue: boolean;
+        title?: string;
+        description?: string;
+        confirmText?: string;
+        cancelText?: string;
+        variant?: "danger" | "primary";
+        loading?: boolean;
+    }>(),
+    {
+        title: "Are you sure?",
+        description: "Please confirm that you want to continue.",
+        confirmText: "Confirm",
+        cancelText: "Cancel",
+        variant: "danger",
+        loading: false,
+    },
+);
 
 const emit = defineEmits<{
-    'update:modelValue': [value: boolean];
+    "update:modelValue": [value: boolean];
     confirm: [];
     cancel: [];
 }>();
@@ -28,18 +30,18 @@ const emit = defineEmits<{
 function close() {
     if (props.loading) return;
 
-    emit('update:modelValue', false);
-    emit('cancel');
+    emit("update:modelValue", false);
+    emit("cancel");
 }
 
 function confirm() {
     if (props.loading) return;
 
-    emit('confirm');
+    emit("confirm");
 }
 
 function handleKeydown(event: KeyboardEvent) {
-    if (event.key === 'Escape' && props.modelValue) {
+    if (event.key === "Escape" && props.modelValue) {
         close();
     }
 }
@@ -47,20 +49,20 @@ function handleKeydown(event: KeyboardEvent) {
 watch(
     () => props.modelValue,
     (open) => {
-        if (typeof window === 'undefined') return;
+        if (typeof window === "undefined") return;
 
         if (open) {
-            window.addEventListener('keydown', handleKeydown);
+            window.addEventListener("keydown", handleKeydown);
         } else {
-            window.removeEventListener('keydown', handleKeydown);
+            window.removeEventListener("keydown", handleKeydown);
         }
     },
     { immediate: true },
 );
 
 onBeforeUnmount(() => {
-    if (typeof window !== 'undefined') {
-        window.removeEventListener('keydown', handleKeydown);
+    if (typeof window !== "undefined") {
+        window.removeEventListener("keydown", handleKeydown);
     }
 });
 </script>
@@ -95,15 +97,17 @@ onBeforeUnmount(() => {
                         aria-modal="true"
                         :aria-labelledby="'confirm-dialog-title'"
                         :aria-describedby="'confirm-dialog-description'"
-                        class="w-full max-w-md overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-2xl shadow-slate-950/15 dark:border-navy-600 dark:bg-navy-750"
+                        class="w-full max-w-md overflow-hidden rounded-2xl border border-primary/30 bg-white shadow-2xl shadow-slate-950/15 dark:border-navy-600 dark:bg-navy-750"
                     >
                         <div class="p-6">
                             <div class="flex items-start gap-4">
                                 <div
                                     class="flex size-11 shrink-0 items-center justify-center rounded-full"
-                                    :class="variant === 'danger'
-                                        ? 'bg-error/10 text-error'
-                                        : 'bg-primary/10 text-primary'"
+                                    :class="
+                                        variant === 'danger'
+                                            ? 'bg-error/10 text-error'
+                                            : 'bg-primary/10 text-primary'
+                                    "
                                 >
                                     <svg
                                         v-if="variant === 'danger'"
@@ -118,7 +122,9 @@ onBeforeUnmount(() => {
                                     >
                                         <path d="M12 9v4" />
                                         <path d="M12 17h.01" />
-                                        <path d="M10.3 3.9 1.8 18.1a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z" />
+                                        <path
+                                            d="M10.3 3.9 1.8 18.1a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"
+                                        />
                                     </svg>
 
                                     <svg
@@ -171,9 +177,11 @@ onBeforeUnmount(() => {
                                 type="button"
                                 :disabled="loading"
                                 class="inline-flex min-w-[90px] items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold text-white shadow-sm transition-colors disabled:cursor-not-allowed disabled:opacity-60"
-                                :class="variant === 'danger'
-                                    ? 'bg-error hover:bg-error/90'
-                                    : 'bg-primary hover:bg-primary-focus'"
+                                :class="
+                                    variant === 'danger'
+                                        ? 'bg-error hover:bg-error/90'
+                                        : 'bg-primary hover:bg-primary-focus'
+                                "
                                 @click="confirm"
                             >
                                 <svg
@@ -198,7 +206,7 @@ onBeforeUnmount(() => {
                                     />
                                 </svg>
 
-                                {{ loading ? 'Please wait...' : confirmText }}
+                                {{ loading ? "Please wait..." : confirmText }}
                             </button>
                         </div>
                     </div>

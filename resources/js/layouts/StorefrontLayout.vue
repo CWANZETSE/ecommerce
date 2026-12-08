@@ -223,7 +223,7 @@ onBeforeUnmount(() => {
                     <div class="ml-auto flex items-center gap-3">
                         <Link
                             href="/cart"
-                            class="relative flex size-10 shrink-0 items-center justify-center rounded-full border border-slate-200 bg-primary/10 text-primary dark:bg-accent-light/10 dark:text-accent-light dark:border-navy-500"
+                            class="relative flex size-10 shrink-0 items-center justify-center rounded-full border border-primary/30 bg-primary/10 text-primary dark:bg-accent-light/10 dark:text-accent-light dark:border-navy-500"
                             title="Shopping Cart"
                         >
                             <span class="text-2xl">
@@ -241,7 +241,7 @@ onBeforeUnmount(() => {
                             <div class="relative hidden lg:block">
                                 <button
                                     type="button"
-                                    class="group relative flex size-10 shrink-0 items-center justify-center rounded-full border border-slate-200 bg-slate-100 text-slate-700 transition-colors hover:bg-slate-200 focus:outline-none focus:ring-2 focus:ring-primary/30 dark:border-navy-500 dark:bg-navy-700 dark:text-navy-100 dark:focus:ring-accent/30"
+                                    class="group relative flex size-10 shrink-0 items-center justify-center rounded-full border border-primary/30 bg-slate-100 text-slate-700 transition-colors hover:bg-slate-200 focus:outline-none focus:ring-2 focus:ring-primary/30 dark:border-navy-500 dark:bg-navy-700 dark:text-navy-100 dark:focus:ring-accent/30"
                                     :aria-label="`Account menu — ${firstName}`"
                                     :aria-expanded="accountOpen"
                                     @click="toggleAccount"

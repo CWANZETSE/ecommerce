@@ -430,7 +430,7 @@ const formatCurrency = (amount: number) =>
         <div class="mt-6 space-y-6">
             <!-- Order Items Table (full width) -->
             <div
-                class="card rounded-2xl border border-slate-200/80 p-6 shadow-sm dark:border-navy-600 dark:bg-navy-750"
+                class="card rounded-2xl border border-primary/30 p-6 shadow-sm dark:border-navy-600 dark:bg-navy-750"
             >
                 <div
                     class="flex items-center justify-between border-b border-slate-150 pb-4 dark:border-navy-600"
@@ -628,7 +628,7 @@ const formatCurrency = (amount: number) =>
 
             <!-- Payment Transactions Table (full width) -->
             <div
-                class="card rounded-2xl border border-slate-200/80 p-6 shadow-sm dark:border-navy-600 dark:bg-navy-750"
+                class="card rounded-2xl border border-primary/30 p-6 shadow-sm dark:border-navy-600 dark:bg-navy-750"
             >
                 <div class="flex items-center gap-2.5">
                     <div
@@ -752,7 +752,7 @@ const formatCurrency = (amount: number) =>
         </div>
         <!-- ================= Unified Top Card (50/50 Split on LG) ================= -->
         <div
-            class="card mt-6 overflow-hidden rounded-2xl border border-slate-200/80 shadow-sm dark:border-navy-600 dark:bg-navy-750"
+            class="card mt-6 overflow-hidden rounded-2xl border border-primary/30 shadow-sm dark:border-navy-600 dark:bg-navy-750"
         >
             <div class="grid grid-cols-1 lg:grid-cols-2">
                 <!-- Left: Live Lifecycle Status (1/2 width on lg) -->
