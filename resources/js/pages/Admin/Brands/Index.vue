@@ -1,13 +1,13 @@
 <script setup lang="ts">
-import { Head, Link, router } from '@inertiajs/vue3';
-import type { PageProps } from '@/types';
+import { Head, Link, router } from "@inertiajs/vue3";
+import type { PageProps } from "@/types";
 import {
     admin_brands_index,
     admin_brands_create,
     admin_brands_edit,
     admin_brands_destroy,
-} from '@/routes';
-import Pagination from '@/components/Pagination.vue';
+} from "@/routes";
+import Pagination from "@/components/Pagination.vue";
 
 interface Brand {
     id: string;
@@ -42,11 +42,15 @@ function destroy(id: string, name: string) {
     <div class="p-4 sm:p-5 lg:p-6">
         <div class="flex items-center justify-between py-5 lg:py-6">
             <div class="flex items-center space-x-4">
-                <h2 class="text-xl font-medium text-slate-800 dark:text-navy-50 lg:text-2xl">
+                <h2
+                    class="text-xl font-medium text-slate-800 dark:text-navy-50 lg:text-2xl"
+                >
                     Brands
                 </h2>
                 <div class="hidden h-full py-1 sm:flex">
-                    <div class="h-full w-px bg-slate-300 dark:bg-navy-600"></div>
+                    <div
+                        class="h-full w-px bg-slate-300 dark:bg-navy-600"
+                    ></div>
                 </div>
                 <ul class="hidden flex-wrap items-center space-x-2 sm:flex">
                     <li class="flex items-center space-x-2">
@@ -64,7 +68,12 @@ function destroy(id: string, name: string) {
                             viewBox="0 0 24 24"
                             stroke="currentColor"
                         >
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                            <path
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                stroke-width="2"
+                                d="M9 5l7 7-7 7"
+                            />
                         </svg>
                     </li>
                     <li class="text-slate-500 dark:text-navy-300">Brands</li>
@@ -78,38 +87,58 @@ function destroy(id: string, name: string) {
             </Link>
         </div>
 
-        <div class="mt-4 overflow-hidden rounded-2xl border border-slate-150 bg-white shadow-sm dark:border-slate-700 dark:bg-navy-800">
+        <div
+            class="mt-4 overflow-hidden rounded-2xl bg-white shadow-sm dark:border-slate-700 dark:bg-navy-800"
+        >
             <div class="overflow-x-auto">
                 <table class="w-full border-collapse text-left">
                     <thead>
-                        <tr class="border-b border-slate-150 bg-primary/[0.025] text-2xs uppercase tracking-wider text-slate-500 dark:border-slate-700 dark:bg-primary/[0.04] dark:text-navy-300">
-                            <th class="whitespace-nowrap border border-slate-150 px-5 py-4 font-bold dark:border-slate-700">
+                        <tr
+                            class="border-b border-slate-150 bg-primary/[0.025] text-2xs uppercase tracking-wider text-slate-500 dark:border-slate-700 dark:bg-primary/[0.04] dark:text-navy-300"
+                        >
+                            <th
+                                class="whitespace-nowrap px-5 py-4 font-bold dark:border-slate-700"
+                            >
                                 Logo
                             </th>
-                            <th class="whitespace-nowrap border border-slate-150 px-5 py-4 font-bold dark:border-slate-700">
+                            <th
+                                class="whitespace-nowrap px-5 py-4 font-bold dark:border-slate-700"
+                            >
                                 Name
                             </th>
-                            <th class="whitespace-nowrap border border-slate-150 px-5 py-4 font-bold dark:border-slate-700">
+                            <th
+                                class="whitespace-nowrap px-5 py-4 font-bold dark:border-slate-700"
+                            >
                                 Products
                             </th>
-                            <th class="whitespace-nowrap border border-slate-150 px-5 py-4 font-bold dark:border-slate-700">
+                            <th
+                                class="whitespace-nowrap px-5 py-4 font-bold dark:border-slate-700"
+                            >
                                 Status
                             </th>
-                            <th class="whitespace-nowrap border border-slate-150 px-5 py-4 text-right font-bold dark:border-slate-700">
+                            <th
+                                class="whitespace-nowrap px-5 py-4 text-right font-bold dark:border-slate-700"
+                            >
                                 Actions
                             </th>
                         </tr>
                     </thead>
 
-                    <tbody class="divide-y divide-slate-150 dark:divide-slate-150/15">
+                    <tbody
+                        class="divide-y divide-slate-150 dark:divide-slate-150/15"
+                    >
                         <!-- Loop through brands.data instead of brands -->
                         <tr
                             v-for="brand in brands.data"
                             :key="brand.id"
                             class="transition-colors hover:bg-primary/[0.025] dark:hover:bg-primary/[0.05]"
                         >
-                            <td class="whitespace-nowrap border border-slate-150 px-5 py-3 dark:border-slate-700">
-                                <div class="h-10 w-10 overflow-hidden rounded-lg border border-slate-200 bg-slate-50 dark:border-navy-500 dark:bg-navy-800">
+                            <td
+                                class="whitespace-nowrap px-5 py-3 dark:border-slate-700"
+                            >
+                                <div
+                                    class="h-10 w-10 overflow-hidden rounded-lg border border-slate-200 bg-slate-50 dark:border-navy-500 dark:bg-navy-800"
+                                >
                                     <img
                                         v-if="brand.logo_url"
                                         :src="brand.logo_url"
@@ -126,36 +155,74 @@ function destroy(id: string, name: string) {
                                             fill="none"
                                             xmlns="http://www.w3.org/2000/svg"
                                         >
-                                            <rect x="3" y="4" width="18" height="16" rx="2" stroke="currentColor" stroke-width="1.5"></rect>
-                                            <circle cx="8.5" cy="9.5" r="1.5" fill="currentColor"></circle>
-                                            <path d="M21 16l-4.5-4.5-6 6-2.5-2.5L3 20" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
-                                            <path d="M3 3l18 18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path>
+                                            <rect
+                                                x="3"
+                                                y="4"
+                                                width="18"
+                                                height="16"
+                                                rx="2"
+                                                stroke="currentColor"
+                                                stroke-width="1.5"
+                                            ></rect>
+                                            <circle
+                                                cx="8.5"
+                                                cy="9.5"
+                                                r="1.5"
+                                                fill="currentColor"
+                                            ></circle>
+                                            <path
+                                                d="M21 16l-4.5-4.5-6 6-2.5-2.5L3 20"
+                                                stroke="currentColor"
+                                                stroke-width="1.5"
+                                                stroke-linecap="round"
+                                                stroke-linejoin="round"
+                                            ></path>
+                                            <path
+                                                d="M3 3l18 18"
+                                                stroke="currentColor"
+                                                stroke-width="1.5"
+                                                stroke-linecap="round"
+                                            ></path>
                                         </svg>
                                     </span>
                                 </div>
                             </td>
 
-                            <td class="whitespace-nowrap border border-slate-150 px-5 py-3 font-semibold text-slate-700 dark:border-slate-700 dark:text-navy-100">
+                            <td
+                                class="whitespace-nowrap px-5 py-3 font-semibold text-slate-700 dark:border-slate-700 dark:text-navy-100"
+                            >
                                 {{ brand.name }}
                             </td>
 
-                            <td class="whitespace-nowrap border border-slate-150 px-5 py-3 text-slate-600 dark:border-slate-700 dark:text-navy-200">
+                            <td
+                                class="whitespace-nowrap px-5 py-3 text-slate-600 dark:border-slate-700 dark:text-navy-200"
+                            >
                                 {{ brand.products_count }}
                             </td>
 
-                            <td class="whitespace-nowrap border border-slate-150 px-5 py-3 dark:border-slate-700">
+                            <td
+                                class="whitespace-nowrap px-5 py-3 dark:border-slate-700"
+                            >
                                 <span
-                                    :class="brand.is_active
-                                        ? 'bg-success/10 text-success'
-                                        : 'bg-slate-100 text-slate-600 dark:bg-navy-600 dark:text-navy-300'"
+                                    :class="
+                                        brand.is_active
+                                            ? 'bg-success/10 text-success'
+                                            : 'bg-slate-100 text-slate-600 dark:bg-navy-600 dark:text-navy-300'
+                                    "
                                     class="inline-flex items-center rounded-full px-2.5 py-1 text-xs font-semibold"
                                 >
-                                    {{ brand.is_active ? 'Active' : 'Inactive' }}
+                                    {{
+                                        brand.is_active ? "Active" : "Inactive"
+                                    }}
                                 </span>
                             </td>
 
-                            <td class="whitespace-nowrap border border-slate-150 px-5 py-3 dark:border-slate-700">
-                                <div class="flex items-center justify-end gap-2">
+                            <td
+                                class="whitespace-nowrap px-5 py-3 dark:border-slate-700"
+                            >
+                                <div
+                                    class="flex items-center justify-end gap-2"
+                                >
                                     <Link
                                         :href="admin_brands_edit.url(brand.id)"
                                         class="inline-flex size-9 items-center justify-center rounded-lg border border-primary/20 bg-primary/[0.06] text-primary transition-colors hover:bg-primary/15 focus:bg-primary/15 active:bg-primary/20 dark:border-accent-light/20 dark:bg-accent-light/[0.06] dark:text-accent-light dark:hover:bg-accent-light/15"
@@ -206,7 +273,7 @@ function destroy(id: string, name: string) {
                         <tr v-if="brands.data.length === 0">
                             <td
                                 colspan="5"
-                                class="border border-slate-150 px-5 py-10 text-center text-sm text-slate-400 dark:border-slate-700 dark:text-navy-300"
+                                class="px-5 py-10 text-center text-sm text-slate-400 dark:border-slate-700 dark:text-navy-300"
                             >
                                 No brands yet.
                             </td>
@@ -217,7 +284,6 @@ function destroy(id: string, name: string) {
 
             <!-- Add the pagination component here -->
             <Pagination :paginator="brands" />
-            
         </div>
     </div>
 </template>

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Link, router, usePage } from "@inertiajs/vue3";
 import { computed, ref, watch } from "vue";
-import { onMounted, onBeforeUnmount } from 'vue';
+import { onMounted, onBeforeUnmount } from "vue";
 import {
     Search,
     ShoppingBag,
@@ -32,7 +32,7 @@ import PackageSVG from "@/components/SVG/packageSVG.vue";
 import BoxSVG from "@/components/SVG/boxSVG.vue";
 import ShippingSVG from "@/components/SVG/shippingSVG.vue";
 import MicrophoneSVG from "@/components/SVG/microphoneSVG.vue";
-import GlobalLoadingOverlay from '@/components/GlobalLoadingOverlay.vue';
+import GlobalLoadingOverlay from "@/components/GlobalLoadingOverlay.vue";
 interface CategoryNode {
     id: string;
     name: string;
@@ -60,8 +60,8 @@ const auth = computed(() => page.props.auth);
 const categories = computed(() => page.props.categories ?? []);
 const cartCount = computed(() => page.props.cart_count ?? 0);
 const currentPath = computed(() => page.url.split("?")[0]);
-import { useToast } from '@/composables/useToast';
-import { Toaster } from '@/components/ui/sonner';
+import { useToast } from "@/composables/useToast";
+import { Toaster } from "@/components/ui/sonner";
 import InstallPwaButton from "@/components/InstallPwaButton.vue";
 // Initialize global toast watcher.
 useToast();
@@ -125,12 +125,12 @@ let removeFinishListener: (() => void) | undefined;
 
 onMounted(() => {
     // Show loading overlay when an Inertia request starts.
-    removeStartListener = router.on('start', () => {
+    removeStartListener = router.on("start", () => {
         isLoading.value = true;
     });
 
     // Hide loading overlay when an Inertia request finishes.
-    removeFinishListener = router.on('finish', () => {
+    removeFinishListener = router.on("finish", () => {
         isLoading.value = false;
     });
 });
@@ -170,7 +170,7 @@ onBeforeUnmount(() => {
         <header
             class="sticky top-0 z-40 border-b border-slate-150 bg-white/90 backdrop-blur-md dark:border-navy-600 dark:bg-navy-750 dark:text-navy-300"
         >
-        <InstallPwaButton/>
+            <InstallPwaButton />
             <div class="mx-auto w-full max-w-[1400px] px-4 sm:px-6 lg:px-8">
                 <div class="flex h-16 items-center gap-3">
                     <!-- Mobile Menu Trigger -->
@@ -210,7 +210,6 @@ onBeforeUnmount(() => {
                         @submit.prevent="submitSearch"
                     >
                         <div class="relative">
-                            
                             <input
                                 v-model="search"
                                 type="search"
@@ -222,7 +221,6 @@ onBeforeUnmount(() => {
 
                     <!-- Right actions -->
                     <div class="ml-auto flex items-center gap-3">
-                        
                         <Link
                             href="/cart"
                             class="relative flex size-10 shrink-0 items-center justify-center rounded-full border border-slate-200 bg-primary/10 text-primary dark:bg-accent-light/10 dark:text-accent-light dark:border-navy-500"
@@ -269,7 +267,7 @@ onBeforeUnmount(() => {
 
                                 <div
                                     v-if="accountOpen"
-                                    class="absolute right-0 mt-2 w-56 rounded-xl border border-slate-150 bg-white py-1.5 shadow-xl dark:border-navy-600 dark:bg-navy-750"
+                                    class="absolute right-0 mt-2 w-56 rounded-xl bg-white py-1.5 shadow-xl dark:border-navy-600 dark:bg-navy-750"
                                     @mouseleave="accountOpen = false"
                                 >
                                     <Link
@@ -461,7 +459,7 @@ onBeforeUnmount(() => {
                                 </button>
                                 <div
                                     v-if="categoriesOpen"
-                                    class="absolute left-0 top-full z-50 mt-1 w-56 rounded-xl border border-slate-150 bg-white py-2 shadow-xl dark:border-navy-600 dark:bg-navy-750"
+                                    class="absolute left-0 top-full z-50 mt-1 w-56 rounded-xl bg-white py-2 shadow-xl dark:border-navy-600 dark:bg-navy-750"
                                     @mouseleave="categoriesOpen = false"
                                 >
                                     <Link
@@ -686,25 +684,23 @@ onBeforeUnmount(() => {
         >
             <slot />
         </main>
-<!-- Global notifications -->
-        <Toaster
-            position="top-center"
-            :close-button="true"
-        />
+        <!-- Global notifications -->
+        <Toaster position="top-center" :close-button="true" />
         <!-- Global loading overlay -->
         <GlobalLoadingOverlay :show="isLoading" />
         <footer
             class="mt-auto border-t border-slate-150 bg-white py-10 text-xs text-slate-400 dark:border-navy-600 dark:bg-navy-750 dark:text-navy-300"
         >
             <div class="mx-auto w-full max-w-[1400px] px-4 sm:px-6 lg:px-8">
-                
-
                 <div
-                    class="flex flex-col items-center justify-between gap-4  dark:border-navy-600 sm:flex-row"
+                    class="flex flex-col items-center justify-between gap-4 dark:border-navy-600 sm:flex-row"
                 >
                     <p>
-                        &copy; {{ new Date().getFullYear() }} <span v-if="page.props.store_name">{{page.props.store_name}}</span>. All
-                        rights reserved.
+                        &copy; {{ new Date().getFullYear() }}
+                        <span v-if="page.props.store_name">{{
+                            page.props.store_name
+                        }}</span
+                        >. All rights reserved.
                     </p>
                     <div class="flex items-center gap-6">
                         <Link href="/policies/privacy" class="hover:underline"
@@ -721,14 +717,16 @@ onBeforeUnmount(() => {
             </div>
         </footer>
         <!-- Floating theme toggle (bottom-right) -->
-<button
-    type="button"
-    class="fixed bottom-6 right-6 z-50 btn flex size-10 shrink-0 items-center justify-center rounded-full border border-slate-200 bg-slate-100 p-0 text-slate-700 shadow-lg transition-colors hover:bg-slate-200 dark:border-navy-500 dark:bg-navy-700 dark:text-navy-100 dark:hover:bg-accent-light/20"
-    :aria-label="isDark ? 'Switch to light mode' : 'Switch to dark mode'"
-    @click="toggleTheme"
->
-    <Sun v-if="!isDark" class="size-5 text-amber-400" />
-    <Moon v-else class="size-5 text-amber-400" />
-</button>
+        <button
+            type="button"
+            class="fixed bottom-6 right-6 z-50 btn flex size-10 shrink-0 items-center justify-center rounded-full border border-slate-200 bg-slate-100 p-0 text-slate-700 shadow-lg transition-colors hover:bg-slate-200 dark:border-navy-500 dark:bg-navy-700 dark:text-navy-100 dark:hover:bg-accent-light/20"
+            :aria-label="
+                isDark ? 'Switch to light mode' : 'Switch to dark mode'
+            "
+            @click="toggleTheme"
+        >
+            <Sun v-if="!isDark" class="size-5 text-amber-400" />
+            <Moon v-else class="size-5 text-amber-400" />
+        </button>
     </div>
 </template>

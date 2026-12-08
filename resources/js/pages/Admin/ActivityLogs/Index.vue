@@ -488,43 +488,43 @@ const actionColor = (action: string) => {
                             class="border-b border-slate-150 bg-primary/[0.025] text-2xs uppercase tracking-wider text-slate-500 dark:border-slate-700 dark:bg-primary/[0.04] dark:text-navy-300"
                         >
                             <th
-                                class="whitespace-nowrap border border-slate-150 px-5 py-4 font-bold dark:border-slate-700"
+                                class="whitespace-nowrap px-5 py-4 font-bold dark:border-slate-700"
                             >
                                 End User
                             </th>
 
                             <th
-                                class="whitespace-nowrap border border-slate-150 px-5 py-4 font-bold dark:border-slate-700"
+                                class="whitespace-nowrap px-5 py-4 font-bold dark:border-slate-700"
                             >
                                 Action
                             </th>
 
                             <th
-                                class="whitespace-nowrap border border-slate-150 px-5 py-4 font-bold dark:border-slate-700"
+                                class="whitespace-nowrap px-5 py-4 font-bold dark:border-slate-700"
                             >
                                 Record
                             </th>
 
                             <th
-                                class="whitespace-nowrap border border-slate-150 px-5 py-4 font-bold dark:border-slate-700"
+                                class="whitespace-nowrap px-5 py-4 font-bold dark:border-slate-700"
                             >
                                 Description
                             </th>
 
                             <th
-                                class="whitespace-nowrap border border-slate-150 px-5 py-4 font-bold dark:border-slate-700"
+                                class="whitespace-nowrap px-5 py-4 font-bold dark:border-slate-700"
                             >
                                 IP Address
                             </th>
 
                             <th
-                                class="whitespace-nowrap border border-slate-150 px-5 py-4 font-bold dark:border-slate-700"
+                                class="whitespace-nowrap px-5 py-4 font-bold dark:border-slate-700"
                             >
                                 Date
                             </th>
 
                             <th
-                                class="whitespace-nowrap border border-slate-150 px-5 py-4 text-right font-bold dark:border-slate-700"
+                                class="whitespace-nowrap px-5 py-4 text-right font-bold dark:border-slate-700"
                             >
                                 Changes
                             </th>
@@ -538,7 +538,7 @@ const actionColor = (action: string) => {
                         <tr v-if="logs.data.length === 0">
                             <td
                                 colspan="7"
-                                class="border border-slate-150 px-5 py-12 text-center dark:border-slate-700"
+                                class="px-5 py-12 text-center dark:border-slate-700"
                             >
                                 <ClipboardList
                                     class="mx-auto mb-3 size-9 text-slate-300 dark:text-navy-400"
@@ -566,7 +566,7 @@ const actionColor = (action: string) => {
                         >
                             <!-- User -->
                             <td
-                                class="whitespace-nowrap border border-slate-150 px-5 py-3 dark:border-slate-700"
+                                class="whitespace-nowrap px-5 py-3 dark:border-slate-700"
                             >
                                 <span
                                     class="font-semibold text-slate-700 dark:text-navy-100"
@@ -580,7 +580,7 @@ const actionColor = (action: string) => {
 
                             <!-- Action -->
                             <td
-                                class="whitespace-nowrap border border-slate-150 px-5 py-3 dark:border-slate-700"
+                                class="whitespace-nowrap px-5 py-3 dark:border-slate-700"
                             >
                                 <span
                                     class="inline-flex items-center rounded-full px-2.5 py-1 text-xs font-semibold"
@@ -592,7 +592,7 @@ const actionColor = (action: string) => {
 
                             <!-- Record -->
                             <td
-                                class="whitespace-nowrap border border-slate-150 px-5 py-3 dark:border-slate-700"
+                                class="whitespace-nowrap px-5 py-3 dark:border-slate-700"
                             >
                                 <div
                                     class="font-semibold text-slate-700 dark:text-navy-100"
@@ -609,7 +609,7 @@ const actionColor = (action: string) => {
 
                             <!-- Description -->
                             <td
-                                class="min-w-[200px] max-w-xs border border-slate-150 px-5 py-3 dark:border-slate-700"
+                                class="min-w-[200px] max-w-xs px-5 py-3 dark:border-slate-700"
                             >
                                 <span
                                     class="line-clamp-2 text-sm text-slate-600 dark:text-navy-200"
@@ -620,21 +620,21 @@ const actionColor = (action: string) => {
 
                             <!-- IP address -->
                             <td
-                                class="whitespace-nowrap border border-slate-150 px-5 py-3 text-sm text-slate-600 dark:border-slate-700 dark:text-navy-200"
+                                class="whitespace-nowrap px-5 py-3 text-sm text-slate-600 dark:border-slate-700 dark:text-navy-200"
                             >
                                 {{ log.ip ?? "—" }}
                             </td>
 
                             <!-- Date -->
                             <td
-                                class="whitespace-nowrap border border-slate-150 px-5 py-3 text-sm text-slate-600 dark:border-slate-700 dark:text-navy-200"
+                                class="whitespace-nowrap px-5 py-3 text-sm text-slate-600 dark:border-slate-700 dark:text-navy-200"
                             >
                                 {{ formatDate(log.created_at) }}
                             </td>
 
                             <!-- Changes -->
                             <td
-                                class="whitespace-nowrap border border-slate-150 px-5 py-3 dark:border-slate-700"
+                                class="whitespace-nowrap px-5 py-3 dark:border-slate-700"
                             >
                                 <div class="flex items-center justify-end">
                                     <button
@@ -713,7 +713,7 @@ const actionColor = (action: string) => {
                 <!-- Previous and new values -->
                 <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
                     <div
-                        class="overflow-hidden rounded-xl border border-slate-150 dark:border-slate-700"
+                        class="overflow-hidden rounded-xl dark:border-slate-700"
                     >
                         <div
                             class="border-b border-slate-150 bg-secondary/[0.04] px-4 py-3 dark:border-slate-700 dark:bg-secondary-light/[0.04]"
@@ -732,7 +732,7 @@ const actionColor = (action: string) => {
                     </div>
 
                     <div
-                        class="overflow-hidden rounded-xl border border-slate-150 dark:border-slate-700"
+                        class="overflow-hidden rounded-xl dark:border-slate-700"
                     >
                         <div
                             class="border-b border-slate-150 bg-success/[0.04] px-4 py-3 dark:border-slate-700 dark:bg-success/[0.06]"

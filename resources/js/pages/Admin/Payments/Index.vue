@@ -1,4 +1,3 @@
-
 <script setup lang="ts">
 import { Head, Link, router } from "@inertiajs/vue3";
 import { ref, watch } from "vue";
@@ -113,7 +112,9 @@ function formatDate(value: string | null): string {
         >
             <div class="relative flex items-center justify-between gap-6">
                 <div>
-                    <h4 class="mb-3 text-xl font-semibold text-dark dark:text-white">
+                    <h4
+                        class="mb-3 text-xl font-semibold text-dark dark:text-white"
+                    >
                         Payments
                     </h4>
 
@@ -140,8 +141,6 @@ function formatDate(value: string | null): string {
                 </div>
             </div>
         </div>
-
-       
 
         <!-- Filters -->
         <div class="mb-4 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
@@ -183,157 +182,163 @@ function formatDate(value: string | null): string {
 
         <!-- Payments table -->
         <!-- Payments Table Card -->
-<div
-    class="overflow-hidden rounded-2xl bg-white shadow-sm dark:border-slate-700 dark:bg-navy-800"
->
-    <div class="overflow-x-auto">
-        <table class="w-full border-collapse text-left text-sm">
-            <thead>
-                <tr
-                    class="border-b border-slate-150 bg-primary/[0.025] text-2xs uppercase tracking-wider text-slate-500 dark:border-slate-700 dark:bg-primary/[0.04] dark:text-navy-300"
-                >
-                    <th
-                        class="whitespace-nowrap border border-slate-150 px-5 py-4 font-bold dark:border-slate-700"
-                    >
-                        Date
-                    </th>
-                    <th
-                        class="whitespace-nowrap border border-slate-150 px-5 py-4 font-bold dark:border-slate-700"
-                    >
-                        Order #
-                    </th>
-                    <th
-                        class="whitespace-nowrap border border-slate-150 px-5 py-4 font-bold dark:border-slate-700"
-                    >
-                        Customer
-                    </th>
-                    <th
-                        class="whitespace-nowrap border border-slate-150 px-5 py-4 font-bold dark:border-slate-700"
-                    >
-                        Provider
-                    </th>
-                    <th
-                        class="whitespace-nowrap border border-slate-150 px-5 py-4 font-bold dark:border-slate-700"
-                    >
-                        Amount
-                    </th>
-                    <th
-                        class="whitespace-nowrap border border-slate-150 px-5 py-4 font-bold dark:border-slate-700"
-                    >
-                        Status
-                    </th>
-                    <th
-                        class="whitespace-nowrap border border-slate-150 px-5 py-4 font-bold dark:border-slate-700"
-                    >
-                        Attempts
-                    </th>
-                    <th
-                        class="whitespace-nowrap border border-slate-150 px-5 py-4 text-right font-bold dark:border-slate-700"
-                    >
-                        Action
-                    </th>
-                </tr>
-            </thead>
-
-            <tbody
-                class="divide-y divide-slate-150 dark:divide-slate-150/15"
-            >
-                <tr
-                    v-for="payment in payments.data"
-                    :key="payment.ulid"
-                    class="transition-colors hover:bg-primary/[0.025] dark:hover:bg-primary/[0.05]"
-                >
-                    <td
-                        class="whitespace-nowrap border border-slate-150 px-5 py-3.5 align-middle text-slate-600 dark:border-slate-700 dark:text-navy-200"
-                    >
-                        <span
-                            class="badge space-x-1 rounded-full bg-primary/10 text-primary dark:bg-accent-light/15 dark:text-accent-light"
+        <div
+            class="overflow-hidden rounded-2xl bg-white shadow-sm dark:border-slate-700 dark:bg-navy-800"
+        >
+            <div class="overflow-x-auto">
+                <table class="w-full border-collapse text-left text-sm">
+                    <thead>
+                        <tr
+                            class="border-b border-slate-150 bg-primary/[0.025] text-2xs uppercase tracking-wider text-slate-500 dark:border-slate-700 dark:bg-primary/[0.04] dark:text-navy-300"
                         >
-                            <HistoryIcon class="size-3" />
-                        </span>
-                        {{ formatDate(payment.created_at) }}
-                    </td>
+                            <th
+                                class="whitespace-nowrap px-5 py-4 font-bold dark:border-slate-700"
+                            >
+                                Date
+                            </th>
+                            <th
+                                class="whitespace-nowrap px-5 py-4 font-bold dark:border-slate-700"
+                            >
+                                Order #
+                            </th>
+                            <th
+                                class="whitespace-nowrap px-5 py-4 font-bold dark:border-slate-700"
+                            >
+                                Customer
+                            </th>
+                            <th
+                                class="whitespace-nowrap px-5 py-4 font-bold dark:border-slate-700"
+                            >
+                                Provider
+                            </th>
+                            <th
+                                class="whitespace-nowrap px-5 py-4 font-bold dark:border-slate-700"
+                            >
+                                Amount
+                            </th>
+                            <th
+                                class="whitespace-nowrap px-5 py-4 font-bold dark:border-slate-700"
+                            >
+                                Status
+                            </th>
+                            <th
+                                class="whitespace-nowrap px-5 py-4 font-bold dark:border-slate-700"
+                            >
+                                Attempts
+                            </th>
+                            <th
+                                class="whitespace-nowrap px-5 py-4 text-right font-bold dark:border-slate-700"
+                            >
+                                Action
+                            </th>
+                        </tr>
+                    </thead>
 
-                    <td
-                        class="whitespace-nowrap border border-slate-150 px-5 py-3 text-xs font-bold text-slate-700 dark:border-slate-700 dark:text-navy-100"
+                    <tbody
+                        class="divide-y divide-slate-150 dark:divide-slate-150/15"
                     >
-                        {{ payment.order?.order_number ?? "—" }}
-                    </td>
-
-                    <td
-                        class="whitespace-nowrap border border-slate-150 px-5 py-3 dark:border-slate-700"
-                    >
-                        <p class="font-semibold text-slate-700 dark:text-navy-100">
-                            {{ payment.order?.customer_name ?? "—" }}
-                        </p>
-                        <p class="mt-0.5 text-xs text-slate-400">
-                            {{ payment.order?.customer_email ?? "" }}
-                        </p>
-                    </td>
-
-                    <td
-                        class="whitespace-nowrap border border-slate-150 px-5 py-3 dark:border-slate-700"
-                    >
-                        <span
-                            class="badge rounded-full bg-primary/10 text-primary dark:bg-accent-light/15 dark:text-accent-light"
+                        <tr
+                            v-for="payment in payments.data"
+                            :key="payment.ulid"
+                            class="transition-colors hover:bg-primary/[0.025] dark:hover:bg-primary/[0.05]"
                         >
-                            {{ payment.provider.toUpperCase() }}
-                        </span>
-                    </td>
+                            <td
+                                class="whitespace-nowrap px-5 py-3.5 align-middle text-slate-600 dark:border-slate-700 dark:text-navy-200"
+                            >
+                                <span
+                                    class="badge space-x-1 rounded-full bg-primary/10 text-primary dark:bg-accent-light/15 dark:text-accent-light"
+                                >
+                                    <HistoryIcon class="size-3" />
+                                </span>
+                                {{ formatDate(payment.created_at) }}
+                            </td>
 
-                    <td
-                        class="whitespace-nowrap border border-slate-150 px-5 py-3 font-semibold text-slate-700 dark:border-slate-700 dark:text-navy-100"
-                    >
-                        {{ payment.currency }} {{ payment.amount }}
-                    </td>
+                            <td
+                                class="whitespace-nowrap px-5 py-3 text-xs font-bold text-slate-700 dark:border-slate-700 dark:text-navy-100"
+                            >
+                                {{ payment.order?.order_number ?? "—" }}
+                            </td>
 
-                    <td
-                        class="whitespace-nowrap border border-slate-150 px-5 py-3 dark:border-slate-700"
-                    >
-                        <span
-                            :class="badgeClass(payment.status)"
-                            class="capitalize"
-                        >
-                            {{ payment.status }}
-                        </span>
-                    </td>
+                            <td
+                                class="whitespace-nowrap px-5 py-3 dark:border-slate-700"
+                            >
+                                <p
+                                    class="font-semibold text-slate-700 dark:text-navy-100"
+                                >
+                                    {{ payment.order?.customer_name ?? "—" }}
+                                </p>
+                                <p class="mt-0.5 text-xs text-slate-400">
+                                    {{ payment.order?.customer_email ?? "" }}
+                                </p>
+                            </td>
 
-                    <td
-                        class="whitespace-nowrap border border-slate-150 px-5 py-3 text-slate-600 dark:border-slate-700 dark:text-navy-200"
-                    >
-                        <span class="inline-flex items-center gap-1.5">
-                            <History class="size-3.5" />
-                            {{ payment.attempts_count }}
-                        </span>
-                    </td>
+                            <td
+                                class="whitespace-nowrap px-5 py-3 dark:border-slate-700"
+                            >
+                                <span
+                                    class="badge rounded-full bg-primary/10 text-primary dark:bg-accent-light/15 dark:text-accent-light"
+                                >
+                                    {{ payment.provider.toUpperCase() }}
+                                </span>
+                            </td>
 
-                    <td
-                        class="whitespace-nowrap border border-slate-150 px-5 py-3 text-right dark:border-slate-700"
-                    >
-                        <Link
-                            :href="admin_payments_show.url(payment.ulid)"
-                            class="inline-flex items-center justify-center rounded-lg border border-primary/20 bg-primary/[0.06] px-3 py-2 text-xs font-semibold text-primary transition-colors hover:bg-primary/15 focus:bg-primary/15 active:bg-primary/20 dark:border-accent-light/20 dark:bg-accent-light/[0.06] dark:text-accent-light dark:hover:bg-accent-light/15"
-                        >
-                            View
-                        </Link>
-                    </td>
-                </tr>
+                            <td
+                                class="whitespace-nowrap px-5 py-3 font-semibold text-slate-700 dark:border-slate-700 dark:text-navy-100"
+                            >
+                                {{ payment.currency }} {{ payment.amount }}
+                            </td>
 
-                <tr v-if="payments.data.length === 0">
-                    <td
-                        colspan="8"
-                        class="border border-slate-150 px-5 py-10 text-center text-sm text-slate-400 dark:border-slate-700 dark:text-navy-300"
-                    >
-                        <Wallet class="mx-auto mb-2 size-7 opacity-50" />
-                        No payments found.
-                    </td>
-                </tr>
-            </tbody>
-        </table>
-    </div>
+                            <td
+                                class="whitespace-nowrap px-5 py-3 dark:border-slate-700"
+                            >
+                                <span
+                                    :class="badgeClass(payment.status)"
+                                    class="capitalize"
+                                >
+                                    {{ payment.status }}
+                                </span>
+                            </td>
 
-    <!-- Unified Pagination Component -->
-    <Pagination :paginator="payments" />
-</div>
+                            <td
+                                class="whitespace-nowrap px-5 py-3 text-slate-600 dark:border-slate-700 dark:text-navy-200"
+                            >
+                                <span class="inline-flex items-center gap-1.5">
+                                    <History class="size-3.5" />
+                                    {{ payment.attempts_count }}
+                                </span>
+                            </td>
+
+                            <td
+                                class="whitespace-nowrap px-5 py-3 text-right dark:border-slate-700"
+                            >
+                                <Link
+                                    :href="
+                                        admin_payments_show.url(payment.ulid)
+                                    "
+                                    class="inline-flex items-center justify-center rounded-lg border border-primary/20 bg-primary/[0.06] px-3 py-2 text-xs font-semibold text-primary transition-colors hover:bg-primary/15 focus:bg-primary/15 active:bg-primary/20 dark:border-accent-light/20 dark:bg-accent-light/[0.06] dark:text-accent-light dark:hover:bg-accent-light/15"
+                                >
+                                    View
+                                </Link>
+                            </td>
+                        </tr>
+
+                        <tr v-if="payments.data.length === 0">
+                            <td
+                                colspan="8"
+                                class="px-5 py-10 text-center text-sm text-slate-400 dark:border-slate-700 dark:text-navy-300"
+                            >
+                                <Wallet
+                                    class="mx-auto mb-2 size-7 opacity-50"
+                                />
+                                No payments found.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Unified Pagination Component -->
+            <Pagination :paginator="payments" />
+        </div>
     </div>
 </template>

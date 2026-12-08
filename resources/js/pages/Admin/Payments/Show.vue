@@ -1,4 +1,3 @@
-
 <script setup lang="ts">
 import { Head, Link } from "@inertiajs/vue3";
 import { admin_payments_index, admin_orders_show } from "@/routes";
@@ -99,11 +98,15 @@ function eventLabel(event: string): string {
         >
             <div class="flex flex-wrap items-center justify-between gap-4">
                 <div>
-                    <h4 class="mb-3 text-xl font-semibold text-dark dark:text-white">
+                    <h4
+                        class="mb-3 text-xl font-semibold text-dark dark:text-white"
+                    >
                         Payment details
                     </h4>
 
-                    <p class="break-all text-xs text-slate-500 dark:text-navy-300">
+                    <p
+                        class="break-all text-xs text-slate-500 dark:text-navy-300"
+                    >
                         {{ payment.ulid }}
                     </p>
                 </div>
@@ -120,14 +123,20 @@ function eventLabel(event: string): string {
 
         <!-- Main summary -->
         <div class="mb-5 grid grid-cols-1 gap-4 lg:grid-cols-3">
-            <div class="rounded-xl bg-white p-5 shadow-sm dark:bg-navy-800 lg:col-span-2">
+            <div
+                class="rounded-xl bg-white p-5 shadow-sm dark:bg-navy-800 lg:col-span-2"
+            >
                 <div class="flex flex-wrap items-start justify-between gap-4">
                     <div>
-                        <p class="text-xs uppercase tracking-wide text-slate-500">
+                        <p
+                            class="text-xs uppercase tracking-wide text-slate-500"
+                        >
                             Payment amount
                         </p>
 
-                        <h2 class="mt-2 text-3xl font-bold text-slate-800 dark:text-white">
+                        <h2
+                            class="mt-2 text-3xl font-bold text-slate-800 dark:text-white"
+                        >
                             {{ payment.currency }} {{ payment.amount }}
                         </h2>
                     </div>
@@ -140,31 +149,41 @@ function eventLabel(event: string): string {
                     </span>
                 </div>
 
-                <div class="mt-6 grid grid-cols-1 gap-5 border-t border-slate-150 pt-5 dark:border-slate-700 sm:grid-cols-2">
+                <div
+                    class="mt-6 grid grid-cols-1 gap-5 border-t border-slate-150 pt-5 dark:border-slate-700 sm:grid-cols-2"
+                >
                     <div>
                         <p class="text-xs text-slate-400">Payment provider</p>
-                        <p class="mt-1 font-semibold text-slate-700 dark:text-navy-100">
+                        <p
+                            class="mt-1 font-semibold text-slate-700 dark:text-navy-100"
+                        >
                             {{ payment.provider.toUpperCase() }}
                         </p>
                     </div>
 
                     <div>
                         <p class="text-xs text-slate-400">Created at</p>
-                        <p class="mt-1 font-medium text-slate-700 dark:text-navy-100">
+                        <p
+                            class="mt-1 font-medium text-slate-700 dark:text-navy-100"
+                        >
                             {{ payment.created_at ?? "—" }}
                         </p>
                     </div>
 
                     <div>
                         <p class="text-xs text-slate-400">Paid at</p>
-                        <p class="mt-1 font-medium text-slate-700 dark:text-navy-100">
+                        <p
+                            class="mt-1 font-medium text-slate-700 dark:text-navy-100"
+                        >
                             {{ payment.paid_at ?? "—" }}
                         </p>
                     </div>
 
                     <div>
                         <p class="text-xs text-slate-400">Last updated</p>
-                        <p class="mt-1 font-medium text-slate-700 dark:text-navy-100">
+                        <p
+                            class="mt-1 font-medium text-slate-700 dark:text-navy-100"
+                        >
                             {{ payment.updated_at ?? "—" }}
                         </p>
                     </div>
@@ -179,7 +198,9 @@ function eventLabel(event: string): string {
                     <History class="size-5 text-primary" />
                 </div>
 
-                <p class="mt-4 text-3xl font-bold text-slate-800 dark:text-white">
+                <p
+                    class="mt-4 text-3xl font-bold text-slate-800 dark:text-white"
+                >
                     {{ payment.attempts.length }}
                 </p>
 
@@ -187,7 +208,9 @@ function eventLabel(event: string): string {
                     Recorded provider interactions
                 </p>
 
-                <div class="mt-5 border-t border-slate-150 pt-4 dark:border-slate-700">
+                <div
+                    class="mt-5 border-t border-slate-150 pt-4 dark:border-slate-700"
+                >
                     <p class="text-xs text-slate-400">Payment status</p>
                     <span
                         :class="badgeClass(payment.status)"
@@ -220,14 +243,18 @@ function eventLabel(event: string): string {
             <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
                 <div>
                     <p class="text-xs text-slate-400">Order number</p>
-                    <p class="mt-1 font-semibold text-slate-700 dark:text-navy-100">
+                    <p
+                        class="mt-1 font-semibold text-slate-700 dark:text-navy-100"
+                    >
                         {{ payment.order.order_number }}
                     </p>
                 </div>
 
                 <div>
                     <p class="text-xs text-slate-400">Customer</p>
-                    <p class="mt-1 font-semibold text-slate-700 dark:text-navy-100">
+                    <p
+                        class="mt-1 font-semibold text-slate-700 dark:text-navy-100"
+                    >
                         {{ payment.order.customer_name }}
                     </p>
                     <p class="mt-1 text-xs text-slate-400">
@@ -237,7 +264,9 @@ function eventLabel(event: string): string {
 
                 <div>
                     <p class="text-xs text-slate-400">Customer phone</p>
-                    <p class="mt-1 font-medium text-slate-700 dark:text-navy-100">
+                    <p
+                        class="mt-1 font-medium text-slate-700 dark:text-navy-100"
+                    >
                         {{ payment.order.customer_phone || "—" }}
                     </p>
                 </div>
@@ -263,28 +292,36 @@ function eventLabel(event: string): string {
             <div class="grid grid-cols-1 gap-5 lg:grid-cols-2">
                 <div>
                     <p class="text-xs text-slate-400">M-Pesa receipt</p>
-                    <p class="mt-1 break-all font-mono text-sm font-semibold text-slate-700 dark:text-navy-100">
+                    <p
+                        class="mt-1 break-all font-mono text-sm font-semibold text-slate-700 dark:text-navy-100"
+                    >
                         {{ payment.provider_reference || "Not available" }}
                     </p>
                 </div>
 
                 <div>
                     <p class="text-xs text-slate-400">Checkout request ID</p>
-                    <p class="mt-1 break-all font-mono text-sm text-slate-700 dark:text-navy-100">
+                    <p
+                        class="mt-1 break-all font-mono text-sm text-slate-700 dark:text-navy-100"
+                    >
                         {{ payment.checkout_request_id || "Not available" }}
                     </p>
                 </div>
 
                 <div>
                     <p class="text-xs text-slate-400">Merchant request ID</p>
-                    <p class="mt-1 break-all font-mono text-sm text-slate-700 dark:text-navy-100">
+                    <p
+                        class="mt-1 break-all font-mono text-sm text-slate-700 dark:text-navy-100"
+                    >
                         {{ payment.merchant_request_id || "Not available" }}
                     </p>
                 </div>
 
                 <div>
                     <p class="text-xs text-slate-400">Idempotency key</p>
-                    <p class="mt-1 break-all font-mono text-sm text-slate-700 dark:text-navy-100">
+                    <p
+                        class="mt-1 break-all font-mono text-sm text-slate-700 dark:text-navy-100"
+                    >
                         {{ payment.idempotency_key || "Not available" }}
                     </p>
                 </div>
@@ -294,7 +331,9 @@ function eventLabel(event: string): string {
                 v-if="payment.failure_reason"
                 class="mt-5 rounded-lg border border-error/20 bg-error/5 p-4 dark:bg-error/10"
             >
-                <div class="flex items-center gap-2 text-sm font-semibold text-error">
+                <div
+                    class="flex items-center gap-2 text-sm font-semibold text-error"
+                >
                     <XCircle class="size-4" />
                     Failure reason
                 </div>
@@ -312,17 +351,15 @@ function eventLabel(event: string): string {
                         Payment attempt history
                     </h3>
                     <p class="mt-1 text-xs text-slate-500 dark:text-navy-300">
-                        Request and response records captured during payment processing.
+                        Request and response records captured during payment
+                        processing.
                     </p>
                 </div>
 
                 <History class="size-5 text-primary" />
             </div>
 
-            <div
-                v-if="payment.attempts.length"
-                class="space-y-5"
-            >
+            <div v-if="payment.attempts.length" class="space-y-5">
                 <div
                     v-for="(attempt, index) in payment.attempts"
                     :key="attempt.id"
@@ -334,14 +371,20 @@ function eventLabel(event: string): string {
                         <span class="size-1.5 rounded-full bg-primary" />
                     </span>
 
-                    <div class="rounded-xl border border-slate-150 p-4 dark:border-slate-700">
-                        <div class="flex flex-wrap items-center justify-between gap-3">
+                    <div class="rounded-xl p-4 dark:border-slate-700">
+                        <div
+                            class="flex flex-wrap items-center justify-between gap-3"
+                        >
                             <div class="flex items-center gap-2">
-                                <h4 class="font-semibold text-slate-800 dark:text-white">
+                                <h4
+                                    class="font-semibold text-slate-800 dark:text-white"
+                                >
                                     {{ eventLabel(attempt.event) }}
                                 </h4>
 
-                                <span class="badge rounded-full bg-primary/10 text-primary dark:bg-accent-light/15 dark:text-accent-light">
+                                <span
+                                    class="badge rounded-full bg-primary/10 text-primary dark:bg-accent-light/15 dark:text-accent-light"
+                                >
                                     #{{ index + 1 }}
                                 </span>
                             </div>
@@ -362,30 +405,52 @@ function eventLabel(event: string): string {
 
                         <div class="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-2">
                             <div>
-                                <p class="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-slate-500">
+                                <p
+                                    class="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-slate-500"
+                                >
                                     <FileJson class="size-3.5" />
                                     Request payload
                                 </p>
 
                                 <details class="group">
-                                    <summary class="cursor-pointer text-xs font-semibold text-primary dark:text-accent-light">
+                                    <summary
+                                        class="cursor-pointer text-xs font-semibold text-primary dark:text-accent-light"
+                                    >
                                         View request
                                     </summary>
-                                    <pre class="mt-3 max-h-96 overflow-auto rounded-lg bg-slate-50 p-3 text-xs leading-relaxed text-slate-700 dark:bg-navy-900 dark:text-navy-100">{{ formatPayload(attempt.request_payload) }}</pre>
+                                    <pre
+                                        class="mt-3 max-h-96 overflow-auto rounded-lg bg-slate-50 p-3 text-xs leading-relaxed text-slate-700 dark:bg-navy-900 dark:text-navy-100"
+                                        >{{
+                                            formatPayload(
+                                                attempt.request_payload,
+                                            )
+                                        }}</pre
+                                    >
                                 </details>
                             </div>
 
                             <div>
-                                <p class="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-slate-500">
+                                <p
+                                    class="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-slate-500"
+                                >
                                     <FileJson class="size-3.5" />
                                     Response payload
                                 </p>
 
                                 <details class="group">
-                                    <summary class="cursor-pointer text-xs font-semibold text-primary dark:text-accent-light">
+                                    <summary
+                                        class="cursor-pointer text-xs font-semibold text-primary dark:text-accent-light"
+                                    >
                                         View response
                                     </summary>
-                                    <pre class="mt-3 max-h-96 overflow-auto rounded-lg bg-slate-50 p-3 text-xs leading-relaxed text-slate-700 dark:bg-navy-900 dark:text-navy-100">{{ formatPayload(attempt.response_payload) }}</pre>
+                                    <pre
+                                        class="mt-3 max-h-96 overflow-auto rounded-lg bg-slate-50 p-3 text-xs leading-relaxed text-slate-700 dark:bg-navy-900 dark:text-navy-100"
+                                        >{{
+                                            formatPayload(
+                                                attempt.response_payload,
+                                            )
+                                        }}</pre
+                                    >
                                 </details>
                             </div>
                         </div>
@@ -398,7 +463,9 @@ function eventLabel(event: string): string {
                 class="rounded-lg border border-dashed border-slate-200 py-10 text-center dark:border-navy-600"
             >
                 <Clock3 class="mx-auto mb-2 size-7 text-slate-400" />
-                <p class="text-sm font-medium text-slate-600 dark:text-navy-200">
+                <p
+                    class="text-sm font-medium text-slate-600 dark:text-navy-200"
+                >
                     No payment attempts recorded.
                 </p>
             </div>
@@ -411,26 +478,37 @@ function eventLabel(event: string): string {
                     Original payment payloads
                 </h3>
                 <p class="mt-1 text-xs text-slate-500 dark:text-navy-300">
-                    Initial request and response stored against the payment record.
+                    Initial request and response stored against the payment
+                    record.
                 </p>
             </div>
 
             <div class="grid grid-cols-1 gap-5 lg:grid-cols-2">
                 <div>
                     <details>
-                        <summary class="cursor-pointer text-sm font-semibold text-primary dark:text-accent-light">
+                        <summary
+                            class="cursor-pointer text-sm font-semibold text-primary dark:text-accent-light"
+                        >
                             View original request
                         </summary>
-                        <pre class="mt-3 max-h-96 overflow-auto rounded-lg bg-slate-50 p-3 text-xs leading-relaxed text-slate-700 dark:bg-navy-900 dark:text-navy-100">{{ formatPayload(payment.raw_request) }}</pre>
+                        <pre
+                            class="mt-3 max-h-96 overflow-auto rounded-lg bg-slate-50 p-3 text-xs leading-relaxed text-slate-700 dark:bg-navy-900 dark:text-navy-100"
+                            >{{ formatPayload(payment.raw_request) }}</pre
+                        >
                     </details>
                 </div>
 
                 <div>
                     <details>
-                        <summary class="cursor-pointer text-sm font-semibold text-primary dark:text-accent-light">
+                        <summary
+                            class="cursor-pointer text-sm font-semibold text-primary dark:text-accent-light"
+                        >
                             View original response
                         </summary>
-                        <pre class="mt-3 max-h-96 overflow-auto rounded-lg bg-slate-50 p-3 text-xs leading-relaxed text-slate-700 dark:bg-navy-900 dark:text-navy-100">{{ formatPayload(payment.raw_response) }}</pre>
+                        <pre
+                            class="mt-3 max-h-96 overflow-auto rounded-lg bg-slate-50 p-3 text-xs leading-relaxed text-slate-700 dark:bg-navy-900 dark:text-navy-100"
+                            >{{ formatPayload(payment.raw_response) }}</pre
+                        >
                     </details>
                 </div>
             </div>

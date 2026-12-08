@@ -179,39 +179,37 @@ function displayStatus(status: string): string {
                                 class="border-b border-slate-150 bg-primary/[0.025] text-2xs uppercase tracking-wider text-slate-500 dark:border-slate-700 dark:bg-primary/[0.04] dark:text-navy-300"
                             >
                                 <th
-                                    class="whitespace-nowrap border border-slate-150 px-5 py-4 font-bold dark:border-slate-700"
+                                    class="whitespace-nowrap px-5 py-4 font-bold dark:border-slate-700"
                                 >
                                     Recipient
                                 </th>
 
-                                
-
                                 <th
-                                    class="whitespace-nowrap border border-slate-150 px-5 py-4 text-center font-bold dark:border-slate-700"
+                                    class="whitespace-nowrap px-5 py-4 text-center font-bold dark:border-slate-700"
                                 >
                                     Status
                                 </th>
 
                                 <th
-                                    class="whitespace-nowrap border border-slate-150 px-5 py-4 font-bold dark:border-slate-700"
+                                    class="whitespace-nowrap px-5 py-4 font-bold dark:border-slate-700"
                                 >
                                     Provider response
                                 </th>
 
                                 <th
-                                    class="whitespace-nowrap border border-slate-150 px-5 py-4 font-bold dark:border-slate-700"
+                                    class="whitespace-nowrap px-5 py-4 font-bold dark:border-slate-700"
                                 >
                                     Message ID
                                 </th>
 
                                 <th
-                                    class="whitespace-nowrap border border-slate-150 px-5 py-4 font-bold dark:border-slate-700"
+                                    class="whitespace-nowrap px-5 py-4 font-bold dark:border-slate-700"
                                 >
                                     Created
                                 </th>
 
                                 <th
-                                    class="whitespace-nowrap border border-slate-150 px-5 py-4 text-center font-bold dark:border-slate-700"
+                                    class="whitespace-nowrap px-5 py-4 text-center font-bold dark:border-slate-700"
                                 >
                                     Actions
                                 </th>
@@ -226,7 +224,7 @@ function displayStatus(status: string): string {
                             >
                                 <!-- Recipient -->
                                 <td
-                                    class="min-w-[150px] whitespace-nowrap border border-slate-150 px-5 py-4 dark:border-slate-700"
+                                    class="min-w-[150px] whitespace-nowrap px-5 py-4 dark:border-slate-700"
                                 >
                                     <p
                                         class="font-semibold text-slate-900 dark:text-navy-50"
@@ -236,7 +234,7 @@ function displayStatus(status: string): string {
                                 </td>
                                 <!-- Status -->
                                 <td
-                                    class="whitespace-nowrap border border-slate-150 px-4 py-4 text-center dark:border-slate-700"
+                                    class="whitespace-nowrap px-4 py-4 text-center dark:border-slate-700"
                                 >
                                     <span
                                         class="badge space-x-2.5 rounded-full"
@@ -248,7 +246,7 @@ function displayStatus(status: string): string {
 
                                 <!-- Provider response -->
                                 <td
-                                    class="min-w-[170px] border border-slate-150 px-5 py-4 dark:border-slate-700"
+                                    class="min-w-[170px] px-5 py-4 dark:border-slate-700"
                                 >
                                     <template
                                         v-if="message.status_code !== null"
@@ -279,7 +277,7 @@ function displayStatus(status: string): string {
 
                                 <!-- Message ID -->
                                 <td
-                                    class="min-w-[160px] whitespace-nowrap border border-slate-150 px-5 py-4 font-mono text-xs text-slate-500 dark:border-slate-700 dark:text-navy-300"
+                                    class="min-w-[160px] whitespace-nowrap px-5 py-4 font-mono text-xs text-slate-500 dark:border-slate-700 dark:text-navy-300"
                                 >
                                     <span class="block max-w-[170px] truncate">
                                         {{ message.message_id || "—" }}
@@ -288,21 +286,21 @@ function displayStatus(status: string): string {
 
                                 <!-- Created -->
                                 <td
-                                    class="whitespace-nowrap border border-slate-150 px-5 py-4 text-xs text-slate-500 dark:border-slate-700 dark:text-navy-300"
+                                    class="whitespace-nowrap px-5 py-4 text-xs text-slate-500 dark:border-slate-700 dark:text-navy-300"
                                 >
                                     {{ message.created_at || "—" }}
                                 </td>
 
                                 <!-- Actions -->
                                 <td
-                                    class="whitespace-nowrap border border-slate-150 px-5 py-4 text-center dark:border-slate-700"
+                                    class="whitespace-nowrap px-5 py-4 text-center dark:border-slate-700"
                                 >
                                     <div
                                         class="inline-flex items-center justify-center gap-2"
                                     >
                                         <Link
                                             :href="`/admin/africas-talking/sms/${message.id}`"
-                                            class="inline-flex items-center justify-center rounded-lg border border-slate-150/20 bg-primary/5 p-2.5 text-primary transition-all duration-200 hover:border-slate-150 hover:bg-primary hover:text-white hover:shadow-sm dark:border-accent-light/20 dark:bg-accent-light/10 dark:text-accent-light dark:hover:border-accent dark:hover:bg-accent dark:hover:text-white"
+                                            class="inline-flex items-center justify-center rounded-lg /20 bg-primary/5 p-2.5 text-primary transition-all duration-200 hover:border-slate-150 hover:bg-primary hover:text-white hover:shadow-sm dark:border-accent-light/20 dark:bg-accent-light/10 dark:text-accent-light dark:hover:border-accent dark:hover:bg-accent dark:hover:text-white"
                                             title="View SMS details"
                                         >
                                             <svg
@@ -329,7 +327,7 @@ function displayStatus(status: string): string {
                             <tr v-if="messages.data.length === 0">
                                 <td
                                     colspan="7"
-                                    class="border border-slate-150 px-5 py-10 text-center text-sm text-slate-400 dark:border-slate-700 dark:text-navy-300"
+                                    class="px-5 py-10 text-center text-sm text-slate-400 dark:border-slate-700 dark:text-navy-300"
                                 >
                                     No SMS messages match this filter.
                                 </td>

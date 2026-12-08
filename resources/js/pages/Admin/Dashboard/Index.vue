@@ -784,22 +784,22 @@ const paymentOptions = computed(() => ({
                                 class="border-b border-slate-150 bg-primary/[0.025] text-2xs uppercase tracking-wider text-slate-500 dark:border-slate-700 dark:bg-primary/[0.04] dark:text-navy-300"
                             >
                                 <th
-                                    class="w-1/4 border border-slate-150 px-5 py-4 font-bold dark:border-slate-700"
+                                    class="w-1/4 px-5 py-4 font-bold dark:border-slate-700"
                                 >
                                     Order
                                 </th>
                                 <th
-                                    class="w-1/4 border border-slate-150 px-5 py-4 font-bold dark:border-slate-700"
+                                    class="w-1/4 px-5 py-4 font-bold dark:border-slate-700"
                                 >
                                     Customer
                                 </th>
                                 <th
-                                    class="w-1/4 border border-slate-150 px-5 py-4 font-bold text-right dark:border-slate-700"
+                                    class="w-1/4 px-5 py-4 font-bold text-right dark:border-slate-700"
                                 >
                                     Total
                                 </th>
                                 <th
-                                    class="w-1/6 border border-slate-150 px-5 py-4 text-right font-bold dark:border-slate-700"
+                                    class="w-1/6 px-5 py-4 text-right font-bold dark:border-slate-700"
                                 >
                                     Action
                                 </th>
@@ -816,7 +816,7 @@ const paymentOptions = computed(() => ({
                             >
                                 <!-- Order -->
                                 <td
-                                    class="border border-slate-150 px-5 py-3 align-top dark:border-slate-700"
+                                    class="px-5 py-3 align-top dark:border-slate-700"
                                 >
                                     <p
                                         class="break-words text-xs font-bold text-slate-700 dark:text-navy-100"
@@ -836,14 +836,14 @@ const paymentOptions = computed(() => ({
 
                                 <!-- Customer -->
                                 <td
-                                    class="break-words border border-slate-150 px-5 py-3 align-top text-slate-600 dark:border-slate-700 dark:text-navy-200"
+                                    class="break-words px-5 py-3 align-top text-slate-600 dark:border-slate-700 dark:text-navy-200"
                                 >
                                     {{ order.customer_name }}
                                 </td>
 
                                 <!-- Total -->
                                 <td
-                                    class="border border-slate-150 px-5 py-3 align-top dark:border-slate-700"
+                                    class="px-5 py-3 align-top dark:border-slate-700"
                                 >
                                     <div
                                         class="max-w-full overflow-x-auto whitespace-nowrap font-semibold text-right text-slate-700 dark:text-navy-100"
@@ -854,7 +854,7 @@ const paymentOptions = computed(() => ({
 
                                 <!-- Action -->
                                 <td
-                                    class="border border-slate-150 px-5 py-3 text-left align-top dark:border-slate-700"
+                                    class="px-5 py-3 text-left align-top dark:border-slate-700"
                                 >
                                     <Link
                                         :href="
@@ -874,7 +874,7 @@ const paymentOptions = computed(() => ({
                             <tr v-if="recentOrders.length === 0">
                                 <td
                                     colspan="4"
-                                    class="border border-slate-150 px-5 py-10 text-center text-sm text-slate-400 dark:border-slate-700 dark:text-navy-300"
+                                    class="px-5 py-10 text-center text-sm text-slate-400 dark:border-slate-700 dark:text-navy-300"
                                 >
                                     <div class="flex flex-col items-center">
                                         <div
@@ -942,17 +942,17 @@ const paymentOptions = computed(() => ({
                                 class="border-b border-slate-150 bg-primary/[0.025] text-2xs uppercase tracking-wider text-slate-500 dark:border-slate-700 dark:bg-primary/[0.04] dark:text-navy-300"
                             >
                                 <th
-                                    class="w-1/3 border border-slate-150 px-5 py-4 font-bold dark:border-slate-700"
+                                    class="w-1/3 px-5 py-4 font-bold dark:border-slate-700"
                                 >
                                     Product
                                 </th>
                                 <th
-                                    class="w-1/4 border border-slate-150 px-5 py-4 font-bold dark:border-slate-700"
+                                    class="w-1/4 px-5 py-4 font-bold dark:border-slate-700"
                                 >
                                     Sold
                                 </th>
                                 <th
-                                    class="w-1/3 border border-slate-150 px-5 py-4 text-right font-bold dark:border-slate-700"
+                                    class="w-1/3 px-5 py-4 text-right font-bold dark:border-slate-700"
                                 >
                                     Revenue
                                 </th>
@@ -969,7 +969,7 @@ const paymentOptions = computed(() => ({
                             >
                                 <!-- Product -->
                                 <td
-                                    class="break-words border border-slate-150 px-5 py-3 align-top dark:border-slate-700"
+                                    class="break-words px-5 py-3 align-top dark:border-slate-700"
                                 >
                                     <p
                                         class="font-semibold text-slate-700 dark:text-navy-100"
@@ -985,15 +985,13 @@ const paymentOptions = computed(() => ({
 
                                 <!-- Quantity Sold -->
                                 <td
-                                    class="border border-slate-150 px-5 py-3 align-top font-semibold text-slate-700 dark:border-slate-700 dark:text-navy-100"
+                                    class="px-5 py-3 align-top font-semibold text-slate-700 dark:border-slate-700 dark:text-navy-100"
                                 >
                                     {{ product.total_sold }} units
                                 </td>
 
                                 <!-- Revenue -->
-                                <td
-                                    class="border border-slate-150 px-5 py-3 text-right align-top"
-                                >
+                                <td class="px-5 py-3 text-right align-top">
                                     <div
                                         class="max-w-full overflow-x-auto whitespace-nowrap font-semibold tabular-nums text-success"
                                     >
@@ -1006,7 +1004,7 @@ const paymentOptions = computed(() => ({
                             <tr v-if="topProducts.length === 0">
                                 <td
                                     colspan="3"
-                                    class="border border-slate-150 px-5 py-10 text-center text-sm text-slate-400 dark:border-slate-700 dark:text-navy-300"
+                                    class="px-5 py-10 text-center text-sm text-slate-400 dark:border-slate-700 dark:text-navy-300"
                                 >
                                     <div class="flex flex-col items-center">
                                         <div

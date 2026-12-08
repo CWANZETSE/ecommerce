@@ -121,7 +121,6 @@ function statusLabel(status: string): string {
 }
 </script>
 
-
 <template>
     <Head title="WhatsApp Messages" />
 
@@ -140,7 +139,8 @@ function statusLabel(status: string): string {
                     <p
                         class="badge space-x-2.5 rounded-full bg-warning/10 text-warning dark:bg-warning/15"
                     >
-                        Monitor WhatsApp notification delivery and read statuses.
+                        Monitor WhatsApp notification delivery and read
+                        statuses.
                     </p>
                 </div>
             </div>
@@ -196,43 +196,43 @@ function statusLabel(status: string): string {
                                 class="border-b border-slate-150 bg-primary/[0.025] text-2xs uppercase tracking-wider text-slate-500 dark:border-slate-700 dark:bg-primary/[0.04] dark:text-navy-300"
                             >
                                 <th
-                                    class="whitespace-nowrap border border-slate-150 px-5 py-4 font-bold dark:border-slate-700"
+                                    class="whitespace-nowrap px-5 py-4 font-bold dark:border-slate-700"
                                 >
                                     Recipient
                                 </th>
 
                                 <th
-                                    class="whitespace-nowrap border border-slate-150 px-5 py-4 font-bold dark:border-slate-700"
+                                    class="whitespace-nowrap px-5 py-4 font-bold dark:border-slate-700"
                                 >
                                     Notification
                                 </th>
 
                                 <th
-                                    class="whitespace-nowrap border border-slate-150 px-5 py-4 font-bold dark:border-slate-700"
+                                    class="whitespace-nowrap px-5 py-4 font-bold dark:border-slate-700"
                                 >
                                     Message type
                                 </th>
 
                                 <th
-                                    class="whitespace-nowrap border border-slate-150 px-5 py-4 text-center font-bold dark:border-slate-700"
+                                    class="whitespace-nowrap px-5 py-4 text-center font-bold dark:border-slate-700"
                                 >
                                     Status
                                 </th>
 
                                 <th
-                                    class="whitespace-nowrap border border-slate-150 px-5 py-4 font-bold dark:border-slate-700"
+                                    class="whitespace-nowrap px-5 py-4 font-bold dark:border-slate-700"
                                 >
                                     WhatsApp message ID
                                 </th>
 
                                 <th
-                                    class="whitespace-nowrap border border-slate-150 px-5 py-4 font-bold dark:border-slate-700"
+                                    class="whitespace-nowrap px-5 py-4 font-bold dark:border-slate-700"
                                 >
                                     Created
                                 </th>
 
                                 <th
-                                    class="whitespace-nowrap border border-slate-150 px-5 py-4 text-center font-bold dark:border-slate-700"
+                                    class="whitespace-nowrap px-5 py-4 text-center font-bold dark:border-slate-700"
                                 >
                                     Actions
                                 </th>
@@ -247,7 +247,7 @@ function statusLabel(status: string): string {
                             >
                                 <!-- Recipient -->
                                 <td
-                                    class="min-w-[150px] whitespace-nowrap border border-slate-150 px-5 py-4 dark:border-slate-700"
+                                    class="min-w-[150px] whitespace-nowrap px-5 py-4 dark:border-slate-700"
                                 >
                                     <p
                                         class="font-semibold text-slate-900 dark:text-navy-50"
@@ -258,7 +258,7 @@ function statusLabel(status: string): string {
 
                                 <!-- Notification -->
                                 <td
-                                    class="min-w-[180px] border border-slate-150 px-5 py-4 dark:border-slate-700"
+                                    class="min-w-[180px] px-5 py-4 dark:border-slate-700"
                                 >
                                     <p
                                         class="max-w-[220px] truncate text-xs text-slate-600 dark:text-navy-200"
@@ -276,14 +276,14 @@ function statusLabel(status: string): string {
 
                                 <!-- Message type -->
                                 <td
-                                    class="whitespace-nowrap border border-slate-150 px-5 py-4 text-xs capitalize text-slate-600 dark:border-slate-700 dark:text-navy-200"
+                                    class="whitespace-nowrap px-5 py-4 text-xs capitalize text-slate-600 dark:border-slate-700 dark:text-navy-200"
                                 >
                                     {{ message.message_type || "—" }}
                                 </td>
 
                                 <!-- Status -->
                                 <td
-                                    class="whitespace-nowrap border border-slate-150 px-4 py-4 text-center dark:border-slate-700"
+                                    class="whitespace-nowrap px-4 py-4 text-center dark:border-slate-700"
                                 >
                                     <span
                                         class="badge space-x-2.5 rounded-full"
@@ -302,7 +302,7 @@ function statusLabel(status: string): string {
 
                                 <!-- WhatsApp message ID -->
                                 <td
-                                    class="min-w-[160px] whitespace-nowrap border border-slate-150 px-5 py-4 font-mono text-xs text-slate-500 dark:border-slate-700 dark:text-navy-300"
+                                    class="min-w-[160px] whitespace-nowrap px-5 py-4 font-mono text-xs text-slate-500 dark:border-slate-700 dark:text-navy-300"
                                 >
                                     <span class="block max-w-[190px] truncate">
                                         {{ message.wamid || "—" }}
@@ -311,21 +311,21 @@ function statusLabel(status: string): string {
 
                                 <!-- Created -->
                                 <td
-                                    class="whitespace-nowrap border border-slate-150 px-5 py-4 text-xs text-slate-500 dark:border-slate-700 dark:text-navy-300"
+                                    class="whitespace-nowrap px-5 py-4 text-xs text-slate-500 dark:border-slate-700 dark:text-navy-300"
                                 >
                                     {{ formatDate(message.created_at) }}
                                 </td>
 
                                 <!-- Actions -->
                                 <td
-                                    class="whitespace-nowrap border border-slate-150 px-5 py-4 text-center dark:border-slate-700"
+                                    class="whitespace-nowrap px-5 py-4 text-center dark:border-slate-700"
                                 >
                                     <div
                                         class="inline-flex items-center justify-center gap-2"
                                     >
                                         <Link
                                             :href="`/admin/whatsapp-messages/${message.id}`"
-                                            class="inline-flex items-center justify-center rounded-lg border border-slate-150/20 bg-primary/5 p-2.5 text-primary transition-all duration-200 hover:border-slate-150 hover:bg-primary hover:text-white hover:shadow-sm dark:border-accent-light/20 dark:bg-accent-light/10 dark:text-accent-light dark:hover:border-accent dark:hover:bg-accent dark:hover:text-white"
+                                            class="inline-flex items-center justify-center rounded-lg /20 bg-primary/5 p-2.5 text-primary transition-all duration-200 hover:border-slate-150 hover:bg-primary hover:text-white hover:shadow-sm dark:border-accent-light/20 dark:bg-accent-light/10 dark:text-accent-light dark:hover:border-accent dark:hover:bg-accent dark:hover:text-white"
                                             title="View WhatsApp details"
                                         >
                                             <svg
@@ -352,7 +352,7 @@ function statusLabel(status: string): string {
                             <tr v-if="messages.data.length === 0">
                                 <td
                                     colspan="7"
-                                    class="border border-slate-150 px-5 py-10 text-center text-sm text-slate-400 dark:border-slate-700 dark:text-navy-300"
+                                    class="px-5 py-10 text-center text-sm text-slate-400 dark:border-slate-700 dark:text-navy-300"
                                 >
                                     No WhatsApp messages match this filter.
                                 </td>
@@ -367,4 +367,3 @@ function statusLabel(status: string): string {
         </div>
     </div>
 </template>
-

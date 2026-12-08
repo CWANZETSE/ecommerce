@@ -261,43 +261,43 @@ function formatDate(value: string | null | undefined): string {
                                 class="border-b border-slate-150 bg-primary/[0.025] text-2xs uppercase tracking-wider text-slate-500 dark:border-slate-700 dark:bg-primary/[0.04] dark:text-navy-300"
                             >
                                 <th
-                                    class="whitespace-nowrap border border-slate-150 px-5 py-4 font-bold dark:border-slate-700"
+                                    class="whitespace-nowrap px-5 py-4 font-bold dark:border-slate-700"
                                 >
                                     Date
                                 </th>
                                 <th
-                                    class="whitespace-nowrap border border-slate-150 px-5 py-4 font-bold dark:border-slate-700"
+                                    class="whitespace-nowrap px-5 py-4 font-bold dark:border-slate-700"
                                 >
                                     Order #
                                 </th>
                                 <th
-                                    class="whitespace-nowrap border border-slate-150 px-5 py-4 font-bold dark:border-slate-700"
+                                    class="whitespace-nowrap px-5 py-4 font-bold dark:border-slate-700"
                                 >
                                     Customer
                                 </th>
                                 <th
-                                    class="whitespace-nowrap border border-slate-150 px-5 py-4 font-bold dark:border-slate-700"
+                                    class="whitespace-nowrap px-5 py-4 font-bold dark:border-slate-700"
                                 >
                                     Items
                                 </th>
                                 <th
-                                    class="whitespace-nowrap border border-slate-150 px-5 py-4 font-bold dark:border-slate-700"
+                                    class="whitespace-nowrap px-5 py-4 font-bold dark:border-slate-700"
                                 >
                                     Total
                                 </th>
                                 <th
-                                    class="whitespace-nowrap border border-slate-150 px-5 py-4 font-bold dark:border-slate-700"
+                                    class="whitespace-nowrap px-5 py-4 font-bold dark:border-slate-700"
                                 >
                                     Payment
                                 </th>
                                 <th
-                                    class="whitespace-nowrap border border-slate-150 px-5 py-4 font-bold dark:border-slate-700"
+                                    class="whitespace-nowrap px-5 py-4 font-bold dark:border-slate-700"
                                 >
                                     Fulfilment
                                 </th>
 
                                 <th
-                                    class="whitespace-nowrap border border-slate-150 px-5 py-4 text-right font-bold dark:border-slate-700"
+                                    class="whitespace-nowrap px-5 py-4 text-right font-bold dark:border-slate-700"
                                 >
                                     Action
                                 </th>
@@ -313,7 +313,7 @@ function formatDate(value: string | null | undefined): string {
                                 class="transition-colors hover:bg-primary/[0.025] dark:hover:bg-primary/[0.05]"
                             >
                                 <td
-                                    class="whitespace-nowrap border border-slate-150 px-5 py-3.5 align-middle dark:border-slate-700"
+                                    class="whitespace-nowrap px-5 py-3.5 align-middle dark:border-slate-700"
                                 >
                                     <span
                                         class="badge space-x-1 rounded-full bg-primary/10 text-primary dark:bg-accent-light/15 dark:text-accent-light"
@@ -323,19 +323,19 @@ function formatDate(value: string | null | undefined): string {
                                     {{ formatDate(order.created_at) }}
                                 </td>
                                 <td
-                                    class="whitespace-nowrap border border-slate-150 px-5 py-3 text-xs font-bold text-slate-700 dark:border-slate-700 dark:text-navy-100"
+                                    class="whitespace-nowrap px-5 py-3 text-xs font-bold text-slate-700 dark:border-slate-700 dark:text-navy-100"
                                 >
                                     {{ order.order_number }}
                                 </td>
 
                                 <td
-                                    class="whitespace-nowrap border border-slate-150 px-5 py-3 font-semibold text-slate-700 dark:border-slate-700 dark:text-navy-100"
+                                    class="whitespace-nowrap px-5 py-3 font-semibold text-slate-700 dark:border-slate-700 dark:text-navy-100"
                                 >
                                     {{ order.customer_name }}
                                 </td>
 
                                 <td
-                                    class="whitespace-nowrap border border-slate-150 px-5 py-3 text-slate-600 dark:border-slate-700 dark:text-navy-200"
+                                    class="whitespace-nowrap px-5 py-3 text-slate-600 dark:border-slate-700 dark:text-navy-200"
                                 >
                                     {{
                                         order.items.reduce(
@@ -346,13 +346,13 @@ function formatDate(value: string | null | undefined): string {
                                 </td>
 
                                 <td
-                                    class="whitespace-nowrap border border-slate-150 px-5 py-3 font-semibold text-slate-700 dark:border-slate-700 dark:text-navy-100"
+                                    class="whitespace-nowrap px-5 py-3 font-semibold text-slate-700 dark:border-slate-700 dark:text-navy-100"
                                 >
                                     KES {{ order.grand_total }}
                                 </td>
 
                                 <td
-                                    class="whitespace-nowrap border border-slate-150 px-5 py-3 dark:border-slate-700"
+                                    class="whitespace-nowrap px-5 py-3 dark:border-slate-700"
                                 >
                                     <span
                                         :class="
@@ -365,7 +365,7 @@ function formatDate(value: string | null | undefined): string {
                                 </td>
 
                                 <td
-                                    class="whitespace-nowrap border border-slate-150 px-5 py-3 dark:border-slate-700"
+                                    class="whitespace-nowrap px-5 py-3 dark:border-slate-700"
                                 >
                                     <span
                                         :class="
@@ -378,7 +378,7 @@ function formatDate(value: string | null | undefined): string {
                                 </td>
 
                                 <td
-                                    class="whitespace-nowrap border border-slate-150 px-5 py-3 text-right dark:border-slate-700"
+                                    class="whitespace-nowrap px-5 py-3 text-right dark:border-slate-700"
                                 >
                                     <Link
                                         :href="
@@ -394,7 +394,7 @@ function formatDate(value: string | null | undefined): string {
                             <tr v-if="orders.data.length === 0">
                                 <td
                                     colspan="8"
-                                    class="border border-slate-150 px-5 py-10 text-center text-sm text-slate-400 dark:border-slate-700 dark:text-navy-300"
+                                    class="px-5 py-10 text-center text-sm text-slate-400 dark:border-slate-700 dark:text-navy-300"
                                 >
                                     No orders found.
                                 </td>

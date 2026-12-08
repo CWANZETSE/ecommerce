@@ -293,7 +293,7 @@ function formatMoney(amount: string | number) {
                 :class="
                     address.is_default
                         ? 'border-2 border-primary dark:border-accent'
-                        : 'border border-slate-150 dark:border-navy-600'
+                        : ' dark:border-navy-600'
                 "
             >
                 <div

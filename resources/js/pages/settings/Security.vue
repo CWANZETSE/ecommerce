@@ -1,17 +1,17 @@
 <script setup lang="ts">
-import { Form, Head } from '@inertiajs/vue3';
-import SecurityController from '@/actions/App/Http/Controllers/Settings/SecurityController';
-import Heading from '@/components/Heading.vue';
-import InputError from '@/components/InputError.vue';
-import PasswordInput from '@/components/PasswordInput.vue';
-import { Button } from '@/components/ui/button';
-import { Label } from '@/components/ui/label';
-import { edit } from '@/routes/security';
-import type { Props as ManagePasskeysProps } from '@/components/ManagePasskeys.vue';
-import ManagePasskeys from '@/components/ManagePasskeys.vue';
-import type { Props as ManageTwoFactorProps } from '@/components/ManageTwoFactor.vue';
-import ManageTwoFactor from '@/components/ManageTwoFactor.vue';
-import StorefrontLayout from '@/layouts/StorefrontLayout.vue';
+import { Form, Head } from "@inertiajs/vue3";
+import SecurityController from "@/actions/App/Http/Controllers/Settings/SecurityController";
+import Heading from "@/components/Heading.vue";
+import InputError from "@/components/InputError.vue";
+import PasswordInput from "@/components/PasswordInput.vue";
+import { Button } from "@/components/ui/button";
+import { Label } from "@/components/ui/label";
+import { edit } from "@/routes/security";
+import type { Props as ManagePasskeysProps } from "@/components/ManagePasskeys.vue";
+import ManagePasskeys from "@/components/ManagePasskeys.vue";
+import type { Props as ManageTwoFactorProps } from "@/components/ManageTwoFactor.vue";
+import ManageTwoFactor from "@/components/ManageTwoFactor.vue";
+import StorefrontLayout from "@/layouts/StorefrontLayout.vue";
 
 // oxfmt-ignore
 type Props = {
@@ -25,7 +25,7 @@ defineOptions({
     layout: {
         breadcrumbs: [
             {
-                title: 'Security settings',
+                title: "Security settings",
                 href: edit(),
             },
         ],
@@ -39,15 +39,26 @@ defineOptions({
     <StorefrontLayout>
         <div class="mx-auto max-w-4xl px-4 py-8 space-y-6">
             <!-- Header Section -->
-            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 border-b border-slate-150 pb-6 dark:border-navy-600">
+            <div
+                class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 border-b border-slate-150 pb-6 dark:border-navy-600"
+            >
                 <div>
-                    <h1 class="text-2xl font-bold text-slate-800 dark:text-navy-50">Security Settings</h1>
-                    <p class="text-sm text-slate-400 dark:text-navy-300 mt-1">Manage your account password, two-factor authentication, and passkeys.</p>
+                    <h1
+                        class="text-2xl font-bold text-slate-800 dark:text-navy-50"
+                    >
+                        Security Settings
+                    </h1>
+                    <p class="text-sm text-slate-400 dark:text-navy-300 mt-1">
+                        Manage your account password, two-factor authentication,
+                        and passkeys.
+                    </p>
                 </div>
             </div>
 
             <!-- Password Update Card -->
-            <div class="card p-6 dark:bg-navy-750 border border-slate-150 dark:border-navy-600 space-y-6">
+            <div
+                class="card p-6 dark:bg-navy-750 dark:border-navy-600 space-y-6"
+            >
                 <Heading
                     variant="small"
                     title="Update Password"
@@ -69,7 +80,11 @@ defineOptions({
                     v-slot="{ errors, processing }"
                 >
                     <div class="grid gap-2">
-                        <Label for="current_password" class="text-xs+ font-medium text-slate-600 dark:text-navy-200">Current password</Label>
+                        <Label
+                            for="current_password"
+                            class="text-xs+ font-medium text-slate-600 dark:text-navy-200"
+                            >Current password</Label
+                        >
                         <PasswordInput
                             id="current_password"
                             name="current_password"
@@ -77,11 +92,18 @@ defineOptions({
                             autocomplete="current-password"
                             placeholder="Current password"
                         />
-                        <InputError class="mt-1 text-xs text-error" :message="errors.current_password" />
+                        <InputError
+                            class="mt-1 text-xs text-error"
+                            :message="errors.current_password"
+                        />
                     </div>
 
                     <div class="grid gap-2">
-                        <Label for="password" class="text-xs+ font-medium text-slate-600 dark:text-navy-200">New password</Label>
+                        <Label
+                            for="password"
+                            class="text-xs+ font-medium text-slate-600 dark:text-navy-200"
+                            >New password</Label
+                        >
                         <PasswordInput
                             id="password"
                             name="password"
@@ -90,11 +112,18 @@ defineOptions({
                             placeholder="New password"
                             :passwordrules="props.passwordRules"
                         />
-                        <InputError class="mt-1 text-xs text-error" :message="errors.password" />
+                        <InputError
+                            class="mt-1 text-xs text-error"
+                            :message="errors.password"
+                        />
                     </div>
 
                     <div class="grid gap-2">
-                        <Label for="password_confirmation" class="text-xs+ font-medium text-slate-600 dark:text-navy-200">Confirm password</Label>
+                        <Label
+                            for="password_confirmation"
+                            class="text-xs+ font-medium text-slate-600 dark:text-navy-200"
+                            >Confirm password</Label
+                        >
                         <PasswordInput
                             id="password_confirmation"
                             name="password_confirmation"
@@ -103,10 +132,15 @@ defineOptions({
                             placeholder="Confirm password"
                             :passwordrules="props.passwordRules"
                         />
-                        <InputError class="mt-1 text-xs text-error" :message="errors.password_confirmation" />
+                        <InputError
+                            class="mt-1 text-xs text-error"
+                            :message="errors.password_confirmation"
+                        />
                     </div>
 
-                    <div class="flex items-center gap-4 pt-2 border-t border-slate-150 dark:border-navy-600">
+                    <div
+                        class="flex items-center gap-4 pt-2 border-t border-slate-150 dark:border-navy-600"
+                    >
                         <Button
                             :disabled="processing"
                             data-test="update-password-button"
@@ -119,7 +153,7 @@ defineOptions({
             </div>
 
             <!-- Two-Factor Authentication Card Container -->
-            <div class="card p-6 dark:bg-navy-750 border border-slate-150 dark:border-navy-600">
+            <div class="card p-6 dark:bg-navy-750 dark:border-navy-600">
                 <ManageTwoFactor
                     :canManageTwoFactor="canManageTwoFactor"
                     :requiresConfirmation="requiresConfirmation"
@@ -128,7 +162,7 @@ defineOptions({
             </div>
 
             <!-- Passkeys Card Container -->
-            <div class="card p-6 dark:bg-navy-750 border border-slate-150 dark:border-navy-600">
+            <div class="card p-6 dark:bg-navy-750 dark:border-navy-600">
                 <ManagePasskeys
                     :canManagePasskeys="canManagePasskeys"
                     :passkeys="passkeys"

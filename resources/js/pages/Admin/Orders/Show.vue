@@ -267,22 +267,22 @@ function badgeClass(status: string): string {
                                     class="border-b border-slate-150 bg-primary/[0.025] text-2xs uppercase tracking-wider text-slate-500 dark:border-slate-700 dark:bg-primary/[0.04] dark:text-navy-300"
                                 >
                                     <th
-                                        class="whitespace-nowrap border border-slate-150 px-5 py-4 font-bold dark:border-slate-700"
+                                        class="whitespace-nowrap px-5 py-4 font-bold dark:border-slate-700"
                                     >
                                         Product
                                     </th>
                                     <th
-                                        class="whitespace-nowrap border border-slate-150 px-5 py-4 font-bold dark:border-slate-700"
+                                        class="whitespace-nowrap px-5 py-4 font-bold dark:border-slate-700"
                                     >
                                         Unit price
                                     </th>
                                     <th
-                                        class="whitespace-nowrap border border-slate-150 px-5 py-4 font-bold dark:border-slate-700"
+                                        class="whitespace-nowrap px-5 py-4 font-bold dark:border-slate-700"
                                     >
                                         Qty
                                     </th>
                                     <th
-                                        class="whitespace-nowrap border border-slate-150 px-5 py-4 text-right font-bold dark:border-slate-700"
+                                        class="whitespace-nowrap px-5 py-4 text-right font-bold dark:border-slate-700"
                                     >
                                         Total
                                     </th>
@@ -298,7 +298,7 @@ function badgeClass(status: string): string {
                                     class="transition-colors hover:bg-primary/[0.025] dark:hover:bg-primary/[0.05]"
                                 >
                                     <td
-                                        class="border border-slate-150 px-5 py-3.5 align-top dark:border-slate-700"
+                                        class="px-5 py-3.5 align-top dark:border-slate-700"
                                     >
                                         <p
                                             class="text-sm font-semibold text-slate-700 dark:text-navy-100"
@@ -333,7 +333,7 @@ function badgeClass(status: string): string {
                                     </td>
 
                                     <td
-                                        class="whitespace-nowrap border border-slate-150 px-5 py-3.5 align-middle text-sm text-slate-600 dark:border-slate-700 dark:text-navy-200"
+                                        class="whitespace-nowrap px-5 py-3.5 align-middle text-sm text-slate-600 dark:border-slate-700 dark:text-navy-200"
                                     >
                                         <span
                                             class="text-xs font-medium text-slate-400 dark:text-navy-400"
@@ -346,7 +346,7 @@ function badgeClass(status: string): string {
                                     </td>
 
                                     <td
-                                        class="whitespace-nowrap border border-slate-150 px-5 py-3.5 align-middle dark:border-slate-700"
+                                        class="whitespace-nowrap px-5 py-3.5 align-middle dark:border-slate-700"
                                     >
                                         <span
                                             class="badge space-x-2.5 rounded-full bg-primary/10 text-primary dark:bg-accent-light/15 dark:text-accent-light"
@@ -356,7 +356,7 @@ function badgeClass(status: string): string {
                                     </td>
 
                                     <td
-                                        class="whitespace-nowrap border border-slate-150 px-5 py-3.5 text-right align-middle dark:border-slate-700"
+                                        class="whitespace-nowrap px-5 py-3.5 text-right align-middle dark:border-slate-700"
                                     >
                                         <span
                                             class="badge space-x-2.5 rounded-full bg-primary/10 text-primary dark:bg-accent-light/15 dark:text-accent-light"
@@ -369,7 +369,7 @@ function badgeClass(status: string): string {
                                 <tr v-if="order.items.length === 0">
                                     <td
                                         colspan="4"
-                                        class="border border-slate-150 px-5 py-10 text-center text-sm text-slate-400 dark:border-slate-700 dark:text-navy-300"
+                                        class="px-5 py-10 text-center text-sm text-slate-400 dark:border-slate-700 dark:text-navy-300"
                                     >
                                         No items found for this order.
                                     </td>
@@ -415,22 +415,22 @@ function badgeClass(status: string): string {
                                         class="border-b border-slate-150 bg-primary/[0.025] text-2xs uppercase tracking-wider text-slate-500 dark:border-slate-700 dark:bg-primary/[0.04] dark:text-navy-300"
                                     >
                                         <th
-                                            class="whitespace-nowrap border border-slate-150 px-5 py-4 font-bold dark:border-slate-700"
+                                            class="whitespace-nowrap px-5 py-4 font-bold dark:border-slate-700"
                                         >
                                             Activity
                                         </th>
                                         <th
-                                            class="border border-slate-150 px-5 py-4 font-bold dark:border-slate-700"
+                                            class="px-5 py-4 font-bold dark:border-slate-700"
                                         >
                                             Status / Note
                                         </th>
                                         <th
-                                            class="border border-slate-150 px-5 py-4 font-bold dark:border-slate-700"
+                                            class="px-5 py-4 font-bold dark:border-slate-700"
                                         >
                                             User
                                         </th>
                                         <th
-                                            class="whitespace-nowrap border border-slate-150 px-5 py-4 font-bold dark:border-slate-700"
+                                            class="whitespace-nowrap px-5 py-4 font-bold dark:border-slate-700"
                                         >
                                             DateTime
                                         </th>
@@ -446,7 +446,7 @@ function badgeClass(status: string): string {
                                         class="transition-colors hover:bg-primary/[0.025] dark:hover:bg-primary/[0.05]"
                                     >
                                         <td
-                                            class="whitespace-nowrap border border-slate-150 px-5 py-3.5 align-top dark:border-slate-700"
+                                            class="whitespace-nowrap px-5 py-3.5 align-top dark:border-slate-700"
                                         >
                                             <span class="capitalize">
                                                 {{ h.type }}
@@ -454,7 +454,7 @@ function badgeClass(status: string): string {
                                         </td>
 
                                         <td
-                                            class="min-w-[220px] border border-slate-150 px-5 py-3.5 align-middle dark:border-slate-700"
+                                            class="min-w-[220px] px-5 py-3.5 align-middle dark:border-slate-700"
                                         >
                                             <div
                                                 v-if="!h.note"
@@ -481,7 +481,7 @@ function badgeClass(status: string): string {
                                             </p>
                                         </td>
                                         <td
-                                            class="whitespace-nowrap border border-slate-150 px-5 py-3.5 text-center align-middle dark:border-slate-700"
+                                            class="whitespace-nowrap px-5 py-3.5 text-center align-middle dark:border-slate-700"
                                         >
                                             <div
                                                 class="flex items-center justify-left gap-1.5"
@@ -500,7 +500,7 @@ function badgeClass(status: string): string {
                                             </div>
                                         </td>
                                         <td
-                                            class="min-w-[220px] border border-slate-150 px-5 py-3.5 align-middle dark:border-slate-700"
+                                            class="min-w-[220px] px-5 py-3.5 align-middle dark:border-slate-700"
                                         >
                                             <span
                                                 class="badge space-x-1 rounded-full bg-primary/10 text-primary dark:bg-accent-light/15 dark:text-accent-light"
@@ -540,7 +540,7 @@ function badgeClass(status: string): string {
                         <div
                             class="flex size-9 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary"
                         >
-                            <cartSVG/>
+                            <cartSVG />
                         </div>
 
                         <div>
@@ -866,19 +866,20 @@ function badgeClass(status: string): string {
                                     {{ p.created_at }}
                                 </p>
                                 <p
-    class="mt-2 text-[10px] text-slate-400 dark:text-navy-400"
->
-    {{ p.created_at }}
-</p>
+                                    class="mt-2 text-[10px] text-slate-400 dark:text-navy-400"
+                                >
+                                    {{ p.created_at }}
+                                </p>
 
-<Link
-    :href="admin_payments_show.url(p.ulid)"
-    class="group mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-primary transition-colors hover:text-primary-focus dark:text-accent-light">
-    View payment
-    <ArrowRight
-        class="size-3.5 transition-transform duration-200 group-hover:translate-x-1"
-    />
-</Link>
+                                <Link
+                                    :href="admin_payments_show.url(p.ulid)"
+                                    class="group mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-primary transition-colors hover:text-primary-focus dark:text-accent-light"
+                                >
+                                    View payment
+                                    <ArrowRight
+                                        class="size-3.5 transition-transform duration-200 group-hover:translate-x-1"
+                                    />
+                                </Link>
                             </div>
                         </div>
 

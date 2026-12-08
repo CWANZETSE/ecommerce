@@ -1,13 +1,13 @@
 <script setup lang="ts">
-import { Head, Link, router } from '@inertiajs/vue3';
-import type { PageProps } from '@/types';
+import { Head, Link, router } from "@inertiajs/vue3";
+import type { PageProps } from "@/types";
 import {
     admin_categories_index,
     admin_categories_create,
     admin_categories_edit,
     admin_categories_destroy,
-} from '@/routes';
-import Pagination from '@/components/Pagination.vue';
+} from "@/routes";
+import Pagination from "@/components/Pagination.vue";
 
 interface Subcategory {
     id: string;
@@ -61,7 +61,6 @@ function destroy(id: string, name: string) {
                     >
                         Categories
                     </h4>
-                    
                 </div>
                 <div
                     class="hidden lg:flex size-11 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary"
@@ -71,10 +70,7 @@ function destroy(id: string, name: string) {
             </div>
         </div>
         <div class="flex items-center justify-between py-1 lg:py-1">
-            <div class="flex items-center space-x-4">
-                
-                
-            </div>
+            <div class="flex items-center space-x-4"></div>
             <Link
                 :href="admin_categories_create.url()"
                 class="btn bg-primary/10 font-medium text-primary hover:bg-primary/20 focus:bg-primary/20 active:bg-primary/25 dark:bg-accent-light/10 dark:text-accent-light dark:hover:bg-accent-light/20 dark:focus:bg-accent-light/20 dark:active:bg-accent-light/25"
@@ -83,39 +79,66 @@ function destroy(id: string, name: string) {
             </Link>
         </div>
 
-        <div class="mt-4 overflow-hidden rounded-2xl border border-slate-150 bg-white shadow-sm dark:border-slate-700 dark:bg-navy-800">
+        <div
+            class="mt-4 overflow-hidden rounded-2xl bg-white shadow-sm dark:border-slate-700 dark:bg-navy-800"
+        >
             <div class="overflow-x-auto">
                 <table class="w-full border-collapse text-left">
                     <thead>
-                        <tr class="border-b border-slate-150 bg-primary/[0.025] text-2xs uppercase tracking-wider text-slate-500 dark:border-slate-700 dark:bg-primary/[0.04] dark:text-navy-300">
-                            <th class="whitespace-nowrap border border-slate-150 px-5 py-4 font-bold dark:border-slate-700">
+                        <tr
+                            class="border-b border-slate-150 bg-primary/[0.025] text-2xs uppercase tracking-wider text-slate-500 dark:border-slate-700 dark:bg-primary/[0.04] dark:text-navy-300"
+                        >
+                            <th
+                                class="whitespace-nowrap px-5 py-4 font-bold dark:border-slate-700"
+                            >
                                 Image
                             </th>
-                            <th class="whitespace-nowrap border border-slate-150 px-5 py-4 font-bold dark:border-slate-700">
+                            <th
+                                class="whitespace-nowrap px-5 py-4 font-bold dark:border-slate-700"
+                            >
                                 Name
                             </th>
-                            <th class="whitespace-nowrap border border-slate-150 px-5 py-4 font-bold dark:border-slate-700">
+                            <th
+                                class="whitespace-nowrap px-5 py-4 font-bold dark:border-slate-700"
+                            >
                                 Products
                             </th>
-                            <th class="whitespace-nowrap border border-slate-150 px-5 py-4 font-bold dark:border-slate-700">
+                            <th
+                                class="whitespace-nowrap px-5 py-4 font-bold dark:border-slate-700"
+                            >
                                 Sort
                             </th>
-                            <th class="whitespace-nowrap border border-slate-150 px-5 py-4 font-bold dark:border-slate-700">
+                            <th
+                                class="whitespace-nowrap px-5 py-4 font-bold dark:border-slate-700"
+                            >
                                 Status
                             </th>
-                            <th class="whitespace-nowrap border border-slate-150 px-5 py-4 text-right font-bold dark:border-slate-700">
+                            <th
+                                class="whitespace-nowrap px-5 py-4 text-right font-bold dark:border-slate-700"
+                            >
                                 Actions
                             </th>
                         </tr>
                     </thead>
 
-                    <tbody class="divide-y divide-slate-150 dark:divide-slate-150/15">
+                    <tbody
+                        class="divide-y divide-slate-150 dark:divide-slate-150/15"
+                    >
                         <!-- Loop over categories.data because it's paginated now -->
-                        <template v-for="root in categories.data" :key="root.id">
+                        <template
+                            v-for="root in categories.data"
+                            :key="root.id"
+                        >
                             <!-- Parent row -->
-                            <tr class="transition-colors hover:bg-primary/[0.025] dark:hover:bg-primary/[0.05]">
-                                <td class="whitespace-nowrap border border-slate-150 px-5 py-3 dark:border-slate-700">
-                                    <div class="h-10 w-10 overflow-hidden rounded-lg border border-slate-200 bg-slate-50 dark:border-navy-500 dark:bg-navy-800">
+                            <tr
+                                class="transition-colors hover:bg-primary/[0.025] dark:hover:bg-primary/[0.05]"
+                            >
+                                <td
+                                    class="whitespace-nowrap px-5 py-3 dark:border-slate-700"
+                                >
+                                    <div
+                                        class="h-10 w-10 overflow-hidden rounded-lg border border-slate-200 bg-slate-50 dark:border-navy-500 dark:bg-navy-800"
+                                    >
                                         <img
                                             v-if="root.image_url"
                                             :src="root.image_url"
@@ -125,33 +148,55 @@ function destroy(id: string, name: string) {
                                     </div>
                                 </td>
 
-                                <td class="whitespace-nowrap border border-slate-150 px-5 py-3 font-semibold text-slate-700 dark:border-slate-700 dark:text-navy-100">
+                                <td
+                                    class="whitespace-nowrap px-5 py-3 font-semibold text-slate-700 dark:border-slate-700 dark:text-navy-100"
+                                >
                                     {{ root.name }}
                                 </td>
 
-                                <td class="whitespace-nowrap border border-slate-150 px-5 py-3 text-slate-600 dark:border-slate-700 dark:text-navy-200">
+                                <td
+                                    class="whitespace-nowrap px-5 py-3 text-slate-600 dark:border-slate-700 dark:text-navy-200"
+                                >
                                     {{ root.products_count }}
                                 </td>
 
-                                <td class="whitespace-nowrap border border-slate-150 px-5 py-3 text-slate-600 dark:border-slate-700 dark:text-navy-200">
+                                <td
+                                    class="whitespace-nowrap px-5 py-3 text-slate-600 dark:border-slate-700 dark:text-navy-200"
+                                >
                                     {{ root.sort_order }}
                                 </td>
 
-                                <td class="whitespace-nowrap border border-slate-150 px-5 py-3 dark:border-slate-700">
+                                <td
+                                    class="whitespace-nowrap px-5 py-3 dark:border-slate-700"
+                                >
                                     <span
-                                        :class="root.is_active
-                                            ? 'bg-success/10 text-success'
-                                            : 'bg-slate-100 text-slate-600 dark:bg-navy-600 dark:text-navy-300'"
+                                        :class="
+                                            root.is_active
+                                                ? 'bg-success/10 text-success'
+                                                : 'bg-slate-100 text-slate-600 dark:bg-navy-600 dark:text-navy-300'
+                                        "
                                         class="inline-flex items-center rounded-full px-2.5 py-1 text-xs font-semibold"
                                     >
-                                        {{ root.is_active ? 'Active' : 'Inactive' }}
+                                        {{
+                                            root.is_active
+                                                ? "Active"
+                                                : "Inactive"
+                                        }}
                                     </span>
                                 </td>
 
-                                <td class="whitespace-nowrap border border-slate-150 px-5 py-3 dark:border-slate-700">
-                                    <div class="flex items-center justify-end gap-2">
+                                <td
+                                    class="whitespace-nowrap px-5 py-3 dark:border-slate-700"
+                                >
+                                    <div
+                                        class="flex items-center justify-end gap-2"
+                                    >
                                         <Link
-                                            :href="admin_categories_edit.url({ category: root.id })"
+                                            :href="
+                                                admin_categories_edit.url({
+                                                    category: root.id,
+                                                })
+                                            "
                                             class="inline-flex size-9 items-center justify-center rounded-lg border border-primary/20 bg-primary/[0.06] text-primary transition-colors hover:bg-primary/15 focus:bg-primary/15 active:bg-primary/20 dark:border-accent-light/20 dark:bg-accent-light/[0.06] dark:text-accent-light dark:hover:bg-accent-light/15"
                                             title="Edit"
                                         >
@@ -202,11 +247,18 @@ function destroy(id: string, name: string) {
                                 :key="child.id"
                                 class="transition-colors hover:bg-primary/[0.025] dark:hover:bg-primary/[0.05]"
                             >
-                                <td class="whitespace-nowrap border border-slate-150 px-5 py-3 dark:border-slate-700">
+                                <td
+                                    class="whitespace-nowrap px-5 py-3 dark:border-slate-700"
+                                >
                                     <div class="flex items-center gap-2 pl-3">
-                                        <span class="select-none text-slate-400 dark:text-navy-300">↳</span>
+                                        <span
+                                            class="select-none text-slate-400 dark:text-navy-300"
+                                            >↳</span
+                                        >
 
-                                        <div class="h-8 w-8 overflow-hidden rounded-lg border border-slate-200 bg-slate-50 dark:border-navy-500 dark:bg-navy-800">
+                                        <div
+                                            class="h-8 w-8 overflow-hidden rounded-lg border border-slate-200 bg-slate-50 dark:border-navy-500 dark:bg-navy-800"
+                                        >
                                             <img
                                                 v-if="child.image_url"
                                                 :src="child.image_url"
@@ -217,33 +269,55 @@ function destroy(id: string, name: string) {
                                     </div>
                                 </td>
 
-                                <td class="whitespace-nowrap border border-slate-150 px-5 py-3 pl-10 font-medium text-slate-600 dark:border-slate-700 dark:text-navy-200">
+                                <td
+                                    class="whitespace-nowrap px-5 py-3 pl-10 font-medium text-slate-600 dark:border-slate-700 dark:text-navy-200"
+                                >
                                     {{ child.name }}
                                 </td>
 
-                                <td class="whitespace-nowrap border border-slate-150 px-5 py-3 text-slate-600 dark:border-slate-700 dark:text-navy-200">
+                                <td
+                                    class="whitespace-nowrap px-5 py-3 text-slate-600 dark:border-slate-700 dark:text-navy-200"
+                                >
                                     {{ child.products_count }}
                                 </td>
 
-                                <td class="whitespace-nowrap border border-slate-150 px-5 py-3 text-slate-400 dark:border-slate-700 dark:text-navy-400">
+                                <td
+                                    class="whitespace-nowrap px-5 py-3 text-slate-400 dark:border-slate-700 dark:text-navy-400"
+                                >
                                     —
                                 </td>
 
-                                <td class="whitespace-nowrap border border-slate-150 px-5 py-3 dark:border-slate-700">
+                                <td
+                                    class="whitespace-nowrap px-5 py-3 dark:border-slate-700"
+                                >
                                     <span
-                                        :class="child.is_active
-                                            ? 'bg-success/10 text-success'
-                                            : 'bg-slate-100 text-slate-600 dark:bg-navy-600 dark:text-navy-300'"
+                                        :class="
+                                            child.is_active
+                                                ? 'bg-success/10 text-success'
+                                                : 'bg-slate-100 text-slate-600 dark:bg-navy-600 dark:text-navy-300'
+                                        "
                                         class="inline-flex items-center rounded-full px-2.5 py-1 text-xs font-semibold"
                                     >
-                                        {{ child.is_active ? 'Active' : 'Inactive' }}
+                                        {{
+                                            child.is_active
+                                                ? "Active"
+                                                : "Inactive"
+                                        }}
                                     </span>
                                 </td>
 
-                                <td class="whitespace-nowrap border border-slate-150 px-5 py-3 dark:border-slate-700">
-                                    <div class="flex items-center justify-end gap-2">
+                                <td
+                                    class="whitespace-nowrap px-5 py-3 dark:border-slate-700"
+                                >
+                                    <div
+                                        class="flex items-center justify-end gap-2"
+                                    >
                                         <Link
-                                            :href="admin_categories_edit.url(child.id)"
+                                            :href="
+                                                admin_categories_edit.url(
+                                                    child.id,
+                                                )
+                                            "
                                             class="inline-flex size-9 items-center justify-center rounded-lg border border-primary/20 bg-primary/[0.06] text-primary transition-colors hover:bg-primary/15 focus:bg-primary/15 active:bg-primary/20 dark:border-accent-light/20 dark:bg-accent-light/[0.06] dark:text-accent-light dark:hover:bg-accent-light/15"
                                             title="Edit"
                                         >
@@ -267,7 +341,9 @@ function destroy(id: string, name: string) {
                                             type="button"
                                             class="inline-flex size-9 items-center justify-center rounded-lg border border-secondary/20 bg-secondary/[0.06] text-secondary transition-colors hover:bg-secondary/15 focus:bg-secondary/15 active:bg-secondary/20 dark:border-secondary-light/20 dark:bg-secondary-light/[0.06] dark:text-secondary-light dark:hover:bg-secondary-light/15"
                                             title="Delete"
-                                            @click="destroy(child.id, child.name)"
+                                            @click="
+                                                destroy(child.id, child.name)
+                                            "
                                         >
                                             <svg
                                                 xmlns="http://www.w3.org/2000/svg"
@@ -292,7 +368,7 @@ function destroy(id: string, name: string) {
                         <tr v-if="categories.data.length === 0">
                             <td
                                 colspan="6"
-                                class="border border-slate-150 px-5 py-10 text-center text-sm text-slate-400 dark:border-slate-700 dark:text-navy-300"
+                                class="px-5 py-10 text-center text-sm text-slate-400 dark:border-slate-700 dark:text-navy-300"
                             >
                                 No categories yet.
                             </td>
@@ -300,10 +376,9 @@ function destroy(id: string, name: string) {
                     </tbody>
                 </table>
             </div>
-            
+
             <!-- Cleaned up Pagination Component -->
             <Pagination :paginator="categories" />
-            
         </div>
     </div>
 </template>
