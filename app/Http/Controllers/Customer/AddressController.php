@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Customer;
 
 use App\Http\Controllers\Controller;
 use App\Models\CustomerAddress;
+use App\Models\ShippingPoint;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -14,36 +15,55 @@ class AddressController extends Controller
 {
     public function index(): Response
     {
-        $addresses = auth()->user()->addresses()->orderByDesc('is_default')->orderBy('label')->get();
+        $user = auth()->user();
+
+        $addresses = $user->addresses()
+            ->with('shippingPoint')
+            ->orderByDesc('is_default')
+            ->orderBy('label')
+            ->get();
+
+        $shippingPoints = ShippingPoint::query()
+            ->where('is_active', true)
+            ->orderBy('region')
+            ->orderBy('courier')
+            ->orderBy('center')
+            ->get([
+                'id',
+                'courier',
+                'region',
+                'center',
+                'street',
+                'direction_tip',
+                'fee',
+            ]);
 
         return Inertia::render('Customer/Addresses/Index', [
             'addresses' => $addresses,
-            'counties' => \App\Models\ShippingZone::where('is_active', true)->orderBy('name')->get(['name']),
+            'shippingPoints' => $shippingPoints,
         ]);
     }
 
     public function store(Request $request): RedirectResponse
     {
         $data = $this->validated($request);
-        $data['user_id'] = auth()->id();
-        $data['is_default'] = $data['is_default'] ?? false;
+        $user = auth()->user();
 
-        DB::transaction(function () use ($data) {
-            // If this is the first address, force default
-            $count = auth()->user()->addresses()->count();
-            if ($count === 0) {
-                $data['is_default'] = true;
-            }
+        DB::transaction(function () use ($data, $user) {
+            $isFirstAddress = ! $user->addresses()->exists();
 
-            // If setting as default, unset the current default
+            $data['is_default'] = $isFirstAddress
+                ? true
+                : ($data['is_default'] ?? false);
+
             if ($data['is_default']) {
-                auth()->user()->addresses()->update(['is_default' => false]);
+                $user->addresses()->update(['is_default' => false]);
             }
 
-            CustomerAddress::create($data);
+            $user->addresses()->create($data);
         });
 
-        return back()->with('success', 'Address added.');
+        return back()->with('success', 'Pickup address saved successfully.');
     }
 
     public function update(Request $request, CustomerAddress $address): RedirectResponse
@@ -55,30 +75,36 @@ class AddressController extends Controller
         DB::transaction(function () use ($address, $data) {
             if (! empty($data['is_default']) && ! $address->is_default) {
                 auth()->user()->addresses()
-                    ->where('id', '!=', $address->id)
+                    ->whereKeyNot($address->id)
                     ->update(['is_default' => false]);
             }
 
             $address->update($data);
         });
 
-        return back()->with('success', 'Address updated.');
+        return back()->with('success', 'Pickup address updated successfully.');
     }
 
     public function destroy(CustomerAddress $address): RedirectResponse
     {
         abort_unless($address->user_id === auth()->id(), 403);
 
+        $user = auth()->user();
         $wasDefault = $address->is_default;
-        $address->delete();
 
-        // If we just deleted the default, promote the next address
-        if ($wasDefault) {
-            $next = auth()->user()->addresses()->orderBy('created_at')->first();
-            $next?->update(['is_default' => true]);
-        }
+        DB::transaction(function () use ($address, $user, $wasDefault) {
+            $address->delete();
 
-        return back()->with('success', 'Address removed.');
+            if ($wasDefault) {
+                $next = $user->addresses()
+                    ->orderBy('created_at')
+                    ->first();
+
+                $next?->update(['is_default' => true]);
+            }
+        });
+
+        return back()->with('success', 'Pickup address removed.');
     }
 
     public function setDefault(CustomerAddress $address): RedirectResponse
@@ -86,30 +112,40 @@ class AddressController extends Controller
         abort_unless($address->user_id === auth()->id(), 403);
 
         DB::transaction(function () use ($address) {
-            auth()->user()->addresses()->update(['is_default' => false]);
+            $user = auth()->user();
+
+            $user->addresses()->update(['is_default' => false]);
+
             $address->update(['is_default' => true]);
         });
 
-        return back()->with('success', 'Default address updated.');
+        return back()->with('success', 'Default pickup address updated.');
     }
 
     private function validated(Request $request): array
     {
         return $request->validate([
+            'shipping_point_id' => [
+                'required',
+                'uuid',
+                'exists:shipping_points,id',
+                function ($attribute, $value, $fail) {
+                    $active = ShippingPoint::query()
+                        ->whereKey($value)
+                        ->where('is_active', true)
+                        ->exists();
+
+                    if (! $active) {
+                        $fail('Please select an available pickup point.');
+                    }
+                },
+            ],
             'label' => ['nullable', 'string', 'max:50'],
-            'recipient_name' => ['required', 'string', 'max:255'],
-            'phone' => ['required', 'string', 'max:20'],
-            'county' => ['required', 'string', 'max:100'],
-            'town' => ['required', 'string', 'max:255'],
-            'address' => ['required', 'string', 'max:500'],
-            'instructions' => ['nullable', 'string', 'max:500'],
-            'is_default' => ['boolean'],
+            'is_default' => ['sometimes', 'boolean'],
         ], [
-            'recipient_name.required' => 'Please enter the recipient name.',
-            'phone.required' => 'Please enter a phone number for delivery.',
-            'county.required' => 'Please select a county.',
-            'town.required' => 'Please enter the town.',
-            'address.required' => 'Please enter the delivery address.',
+            'shipping_point_id.required' => 'Please select a pickup point.',
+            'shipping_point_id.exists' => 'The selected pickup point does not exist.',
+
         ]);
     }
 }

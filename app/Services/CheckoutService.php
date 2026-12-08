@@ -12,7 +12,7 @@ use App\Models\Order;
 use App\Models\Payment;
 use App\Models\PaymentAttempt;
 use App\Models\ProductVariation;
-use App\Models\ShippingZone;
+use App\Models\ShippingPoint;
 use App\Services\Payment\MpesaGateway;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
@@ -39,7 +39,7 @@ class CheckoutService
             'cart_user_id' => $cart->user_id ?? null,
             'customer_email' => $customer['email'] ?? null,
             'customer_phone' => $customer['phone'] ?? null,
-            'customer_county' => $customer['county'] ?? null,
+            'shipping_point_id' => $customer['shipping_point_id'] ?? null,
             'idempotency_key' => $customer['idempotency_key'] ?? null,
         ]);
 
@@ -187,38 +187,51 @@ class CheckoutService
             }
 
             /*
-        |--------------------------------------------------------------------------
-        | Determine shipping fee
-        |--------------------------------------------------------------------------
-        */
+|--------------------------------------------------------------------------
+| Resolve shipping point and determine shipping fee
+|--------------------------------------------------------------------------
+|
+| Never trust a shipping fee submitted by the frontend.
+| Always retrieve the active pickup point and its configured fee
+| from the database.
+|
+*/
 
-            $shippingZone = ShippingZone::where('name', $customer['county'])
+            $shippingPoint = ShippingPoint::query()
+                ->whereKey($customer['shipping_point_id'])
                 ->where('is_active', true)
+                ->lockForUpdate()
                 ->first();
 
-            Log::debug('Checkout: shipping zone lookup', [
-                'county' => $customer['county'],
-                'zone_found' => (bool) $shippingZone,
-                'zone_id' => $shippingZone?->id,
+            Log::debug('Checkout: shipping point lookup', [
+                'shipping_point_id' => $customer['shipping_point_id'],
+                'point_found' => (bool) $shippingPoint,
+                'point_active' => $shippingPoint?->is_active,
             ]);
 
-            if (! $shippingZone) {
-                Log::warning('Checkout: aborting — shipping zone unavailable', [
-                    'county' => $customer['county'],
+            if (! $shippingPoint) {
+                Log::warning('Checkout: aborting — shipping point unavailable', [
+                    'shipping_point_id' => $customer['shipping_point_id'],
                 ]);
 
                 throw new \InvalidArgumentException(
-                    'Delivery to ' . $customer['county']
-                        . ' is not currently available.'
+                    'The selected pickup point is no longer available. Please select another pickup point.'
                 );
             }
 
-            $shippingFee = (float) $shippingZone->fee;
+            // Always charge the configured pickup-point fee.
+            // There is no free-shipping threshold.
+            $shippingFee = (float) $shippingPoint->fee;
+
             $grandTotal = max(0, $subtotal - $discountTotal + $shippingFee);
 
             Log::info('Checkout: totals computed', [
                 'subtotal' => $subtotal,
                 'discount_total' => $discountTotal,
+                'shipping_point_id' => $shippingPoint->id,
+                'shipping_courier' => $shippingPoint->courier,
+                'shipping_region' => $shippingPoint->region,
+                'shipping_center' => $shippingPoint->center,
                 'shipping_fee' => $shippingFee,
                 'grand_total' => $grandTotal,
                 'coupon_code' => $coupon?->code,
@@ -246,10 +259,19 @@ class CheckoutService
                 'customer_email' => $customer['email'],
                 'customer_phone' => $customer['phone'],
                 'shipping_address' => [
-                    'county' => $customer['county'],
-                    'town' => $customer['town'],
-                    'address' => $customer['address'],
+                    'shipping_point_id' => $shippingPoint->id,
+
+                    'courier' => $shippingPoint->courier,
+                    'region' => $shippingPoint->region,
+                    'center' => $shippingPoint->center,
+                    'street' => $shippingPoint->street,
+                    'direction_tip' => $shippingPoint->direction_tip,
+
+                    'recipient_name' => $customer['name'],
+                    'phone' => $customer['phone'],
+
                     'instructions' => $customer['instructions'] ?? null,
+                    'label' => $customer['address_label'] ?? null,
                 ],
                 'subtotal' => number_format($subtotal, 2, '.', ''),
                 'shipping_fee' => number_format($shippingFee, 2, '.', ''),

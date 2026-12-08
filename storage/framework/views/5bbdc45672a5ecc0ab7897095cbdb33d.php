@@ -3,4 +3,4 @@
 
 <?php else: ?>
 <script data-page="<?php echo e($id); ?>" type="application/json"><?php echo $pageJson; ?></script><div id="<?php echo e($id); ?>"></div>
-<?php endif; ?><?php /**PATH D:\SoftwareDevelopment\Vuejs\laravel_vuejs_inertia_tailwind_bootstrap\Ecommerce\storage\framework\views/dca1a29b69452d307c2c30a7b9cc0a6e.blade.php ENDPATH**/ ?>
+<?php endif; ?><?php /**PATH D:\Software Devs\vuejs\ecommerce\storage\framework\views/dca1a29b69452d307c2c30a7b9cc0a6e.blade.php ENDPATH**/ ?>

@@ -5,7 +5,7 @@ namespace Tests\Feature\Checkout;
 use App\Models\Cart;
 use App\Models\CartItem;
 use App\Models\ProductVariation;
-use App\Models\ShippingZone;
+use App\Models\ShippingPoint;
 use App\Services\CheckoutService;
 use App\Services\Payment\MpesaGateway;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -35,7 +35,7 @@ class CheckoutFlowTest extends TestCase
             'price' => 1000,
             'stock_quantity' => 5,
         ]);
-        ShippingZone::create(['name' => 'Nairobi City', 'fee' => 200, 'is_active' => true]);
+        ShippingPoint::create(['name' => 'Nairobi City', 'fee' => 200, 'is_active' => true]);
 
         $cart = Cart::create(['token' => 'test-token']);
         CartItem::create([
@@ -69,7 +69,7 @@ class CheckoutFlowTest extends TestCase
             'stock_quantity' => 5,
             'price' => 100,
         ]);
-        ShippingZone::create(['name' => 'Nairobi City', 'fee' => 0, 'is_active' => true]);
+        ShippingPoint::create(['name' => 'Nairobi City', 'fee' => 0, 'is_active' => true]);
 
         $cart = Cart::create(['token' => 'tok']);
         CartItem::create([

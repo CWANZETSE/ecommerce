@@ -17,6 +17,7 @@ class AdminUserSeeder extends Seeder
                 'name' => 'Cyrus Netia',
                 'password' => Hash::make('password'),
                 'role' => UserRole::Admin,
+                'phone' => '0720705815',
                 'email_verified_at' => now(),
             ]
         );

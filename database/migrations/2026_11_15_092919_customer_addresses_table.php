@@ -10,18 +10,25 @@ return new class extends Migration
     {
         Schema::create('customer_addresses', function (Blueprint $table) {
             $table->uuid('id')->primary();
-            $table->foreignUuid('user_id')->constrained('users')->cascadeOnDelete();
-            $table->string('label')->nullable();          // "Home", "Office"
-            $table->string('recipient_name');
-            $table->string('phone', 20);
-            $table->string('county');
-            $table->string('town');
-            $table->string('address');
-            $table->string('instructions')->nullable();
+
+            $table->foreignUuid('user_id')
+                ->constrained('users')
+                ->cascadeOnDelete();
+
+            $table->foreignUuid('shipping_point_id')
+                ->constrained('shipping_points')
+                ->restrictOnDelete();
+
+            $table->string('label', 50)->nullable();
+
+            $table->string('instructions', 500)->nullable();
+
             $table->boolean('is_default')->default(false);
+
             $table->timestamps();
 
             $table->index(['user_id', 'is_default']);
+            $table->index(['user_id', 'shipping_point_id']);
         });
     }
 

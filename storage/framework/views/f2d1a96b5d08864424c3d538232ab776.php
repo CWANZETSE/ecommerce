@@ -120,4 +120,4 @@
 
     <?php echo $method; ?>.form = <?php echo $method; ?>Form
 <?php endif; ?>
-<?php /**PATH D:\SoftwareDevelopment\Vuejs\laravel_vuejs_inertia_tailwind_bootstrap\Ecommerce\vendor\laravel\wayfinder\resources/method.blade.ts ENDPATH**/ ?>
+<?php /**PATH D:\Software Devs\vuejs\ecommerce\vendor\laravel\wayfinder\resources/method.blade.ts ENDPATH**/ ?>

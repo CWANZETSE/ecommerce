@@ -11,4 +11,4 @@
  * @route <?php echo $uri; ?>
 
  */
-<?php /**PATH D:\SoftwareDevelopment\Vuejs\laravel_vuejs_inertia_tailwind_bootstrap\Ecommerce\vendor\laravel\wayfinder\resources/docblock.blade.ts ENDPATH**/ ?>
+<?php /**PATH D:\Software Devs\vuejs\ecommerce\vendor\laravel\wayfinder\resources/docblock.blade.ts ENDPATH**/ ?>

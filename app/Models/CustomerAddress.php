@@ -11,17 +11,26 @@ class CustomerAddress extends Model
     use HasUuids;
 
     protected $fillable = [
-        'user_id', 'label', 'recipient_name', 'phone',
-        'county', 'town', 'address', 'instructions', 'is_default',
+        'user_id',
+        'shipping_point_id',
+        'label',
+        'is_default',
     ];
 
     protected function casts(): array
     {
-        return ['is_default' => 'boolean'];
+        return [
+            'is_default' => 'boolean',
+        ];
     }
 
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
+    }
+
+    public function shippingPoint(): BelongsTo
+    {
+        return $this->belongsTo(ShippingPoint::class);
     }
 }

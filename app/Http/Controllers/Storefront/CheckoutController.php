@@ -8,7 +8,8 @@ use App\Enums\PaymentStatus;
 use App\Http\Controllers\Controller;
 use App\Models\Order;
 use App\Models\Payment;
-use App\Models\ShippingZone;
+use App\Models\ShippingPoint;
+use Illuminate\Validation\Rule;
 use App\Services\CartService;
 use App\Services\CheckoutService;
 use App\Services\Payment\MpesaGateway;
@@ -59,12 +60,54 @@ class CheckoutController extends Controller
 
         return Inertia::render('Storefront/Checkout/Index', [
             'cart' => $this->cart->serialize($cart),
-            'counties' => ShippingZone::where('is_active', true)->orderBy('name')->get(['name', 'fee']),
-            'user' => $user ? ['name' => $user->name, 'email' => $user->email, 'phone' => $user->phone] : null,
+
+            'shippingPoints' => ShippingPoint::query()
+                ->where('is_active', true)
+                ->orderBy('courier')
+                ->orderBy('region')
+                ->orderBy('center')
+                ->get([
+                    'id',
+                    'courier',
+                    'region',
+                    'center',
+                    'street',
+                    'direction_tip',
+                    'fee',
+                ]),
+
+            'user' => $user ? [
+                'name' => $user->name,
+                'email' => $user->email,
+                'phone' => $user->phone,
+            ] : null,
+
             'addresses' => $user
-                ? $user->addresses()->orderByDesc('is_default')->orderBy('label')->get([
-                    'id', 'label', 'recipient_name', 'phone', 'county', 'town', 'address', 'instructions', 'is_default',
+                ? $user->addresses()
+                ->with('shippingPoint')
+                ->orderByDesc('is_default')
+                ->orderBy('label')
+                ->get()
+                ->map(fn($address) => [
+                    'id' => $address->id,
+                    'shipping_point_id' => $address->shipping_point_id,
+                    'label' => $address->label,
+                    'recipient_name' => $address->recipient_name,
+                    'phone' => $address->phone,
+                    'instructions' => $address->instructions,
+                    'is_default' => $address->is_default,
+                    'shipping_point' => $address->shippingPoint ? [
+                        'id' => $address->shippingPoint->id,
+                        'courier' => $address->shippingPoint->courier,
+                        'region' => $address->shippingPoint->region,
+                        'center' => $address->shippingPoint->center,
+                        'street' => $address->shippingPoint->street,
+                        'direction_tip' => $address->shippingPoint->direction_tip,
+                        'fee' => $address->shippingPoint->fee,
+                        'is_active' => $address->shippingPoint->is_active,
+                    ] : null,
                 ])
+                ->values()
                 : [],
         ]);
     }
@@ -85,12 +128,19 @@ class CheckoutController extends Controller
                 'name' => ['required', 'string', 'max:255'],
                 'email' => ['required', 'email', 'max:255'],
                 'phone' => ['required', 'string', 'max:20'],
-                'county' => ['required', 'string', 'exists:shipping_zones,name'],
-                'town' => ['required', 'string', 'max:255'],
-                'address' => ['required', 'string', 'max:500'],
+
+                'shipping_point_id' => [
+                    'required',
+                    'uuid',
+                    Rule::exists('shipping_points', 'id')
+                        ->where('is_active', true),
+                ],
+
                 'instructions' => ['nullable', 'string', 'max:500'],
+
                 'idempotency_key' => ['required', 'string', 'max:64'],
-                'save_address' => ['boolean'],
+
+                'save_address' => ['sometimes', 'boolean'],
                 'address_label' => ['nullable', 'string', 'max:50'],
             ]);
 
@@ -98,13 +148,14 @@ class CheckoutController extends Controller
                 'customer_name' => $data['name'],
                 'customer_email' => $data['email'],
                 'customer_phone' => $data['phone'],
-                'county' => $data['county'],
+                'shipping_point_id' => $data['shipping_point_id'],
                 'save_address' => $data['save_address'] ?? false,
             ]);
         } catch (ValidationException $e) {
             Log::warning('CheckoutController@store: validation failed', [
                 'errors' => $e->errors(),
             ]);
+
             throw $e;
         }
 
@@ -163,28 +214,37 @@ class CheckoutController extends Controller
 
         // ----- Save address if the user opted in and is authenticated -----
         $user = auth()->user();
+
         if ($user && ! empty($data['save_address'])) {
             try {
+                // Reconfirm that the selected point is still active.
+                $shippingPoint = ShippingPoint::query()
+                    ->whereKey($data['shipping_point_id'])
+                    ->where('is_active', true)
+                    ->firstOrFail();
+
+                $addressCount = $user->addresses()->count();
+
                 $address = $user->addresses()->create([
+                    'shipping_point_id' => $shippingPoint->id,
                     'label' => $data['address_label'] ?? null,
                     'recipient_name' => $data['name'],
                     'phone' => $data['phone'],
-                    'county' => $data['county'],
-                    'town' => $data['town'],
-                    'address' => $data['address'],
                     'instructions' => $data['instructions'] ?? null,
-                    'is_default' => $user->addresses()->count() === 0,
+                    'is_default' => $addressCount === 0,
                 ]);
 
                 Log::info('CheckoutController@store: saved address to account', [
                     'user_id' => $user->id,
                     'address_id' => $address->id,
+                    'shipping_point_id' => $shippingPoint->id,
                     'is_default' => $address->is_default,
                 ]);
             } catch (\Throwable $e) {
-                // Address-save failure must not roll back the order — log and continue
+                // Address-save failure must not roll back the order.
                 Log::warning('CheckoutController@store: address save failed (order unaffected)', [
                     'user_id' => $user->id,
+                    'shipping_point_id' => $data['shipping_point_id'],
                     'message' => $e->getMessage(),
                 ]);
             }
@@ -362,7 +422,7 @@ class CheckoutController extends Controller
                 'customer_name' => $order->customer_name,
                 'customer_phone' => $order->customer_phone,
                 'paid_at' => $order->paid_at?->toDateTimeString(),
-                'items' => $order->items->map(fn ($i) => [
+                'items' => $order->items->map(fn($i) => [
                     'product_name' => $i->product_name,
                     'sku' => $i->sku,
                     'quantity' => $i->quantity,
@@ -377,7 +437,7 @@ class CheckoutController extends Controller
         // 1. Security check: ensure the user owns this order or it's a guest session
         $allowedOrderUlids = session()->get('checkout_order_ulids', []);
         $isOwner = in_array($order->ulid, $allowedOrderUlids, true)
-                   || ($order->user_id && $order->user_id === auth()->id());
+            || ($order->user_id && $order->user_id === auth()->id());
 
         if (! $isOwner) {
             abort(403, 'Unauthorized action.');
@@ -423,7 +483,6 @@ class CheckoutController extends Controller
 
             return redirect()->route('checkout_waiting', $order->ulid)
                 ->with('success', 'New payment prompt sent. Check your phone.');
-
         } catch (\Throwable $e) {
             Log::error('Retry STK push failed', ['order' => $order->ulid, 'error' => $e->getMessage()]);
 

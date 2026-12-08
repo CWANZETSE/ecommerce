@@ -253,4 +253,4 @@
         <?php echo app(\EragLaravelPwa\Services\PWAService::class)->registerServiceWorkerScript(); ?>
     </body>
 </html>
-<?php /**PATH D:\SoftwareDevelopment\Vuejs\laravel_vuejs_inertia_tailwind_bootstrap\Ecommerce\resources\views/app.blade.php ENDPATH**/ ?>
+<?php /**PATH D:\Software Devs\vuejs\ecommerce\resources\views/app.blade.php ENDPATH**/ ?>

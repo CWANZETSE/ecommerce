@@ -14,7 +14,7 @@ use App\Http\Controllers\Admin\PaymentController;
 use App\Http\Controllers\Admin\ProductController;
 use App\Http\Controllers\Admin\ProductImageController;
 use App\Http\Controllers\Admin\ReportController;
-use App\Http\Controllers\Admin\ShippingZoneController;
+use App\Http\Controllers\Admin\ShippingPointController;
 use App\Http\Controllers\Admin\SmsMessageController;
 use App\Http\Controllers\Admin\StoreSettingController;
 use App\Http\Controllers\Admin\WhatsAppMessageController;
@@ -56,7 +56,7 @@ Route::get('/checkout/status/{payment:ulid}', [CheckoutController::class, 'statu
 Route::get('/checkout/waiting/{order:ulid}', [CheckoutController::class, 'waiting'])
     ->name('checkout_waiting');
 Route::get('/checkout/success/{order:ulid}', [CheckoutController::class, 'success'])
-            ->name('checkout_success');
+    ->name('checkout_success');
 
 Route::get('/', HomeController::class)->name('home');
 
@@ -99,7 +99,7 @@ Route::middleware(['auth', 'verified', EnsureUserIsCustomer::class])
 
         Route::get('/checkout', [CheckoutController::class, 'index'])->name('checkout_index');
         Route::post('/checkout', [CheckoutController::class, 'store'])->name('checkout_store');
-        
+
         Route::post('/checkout/retry/{order:ulid}', [CheckoutController::class, 'retry'])->name('checkout_retry');
 
         // Account
@@ -111,7 +111,7 @@ Route::middleware(['auth', 'verified', EnsureUserIsCustomer::class])
         Route::get('/orders', [CustomerOrderController::class, 'index'])->name('orders_index');
         Route::get('/orders/{order:ulid}', [CustomerOrderController::class, 'show'])->name('orders_show');
 
-        // Addresses
+        // Courier Pickup Points
         Route::get('/addresses', [AddressController::class, 'index'])->name('addresses_index');
         Route::post('/addresses', [AddressController::class, 'store'])->name('addresses_store');
         Route::patch('/addresses/{address}', [AddressController::class, 'update'])->name('addresses_update');
@@ -124,7 +124,6 @@ Route::middleware(['auth', 'verified', EnsureUserIsCustomer::class])
         Route::post('/orders/{order:ulid}/items/{item}/review', [ReviewController::class, 'store'])
             ->name('reviews_store');
         Route::get('/orders/print/receipt/{order:ulid}', [CustomerOrderController::class, 'printReceipt'])->name('orders_print_receipt');
-
     });
 
 /*
@@ -178,8 +177,8 @@ Route::middleware(['auth', 'verified', EnsureUserIsAdmin::class])
             ->name('whatsapp_messages_index');
 
         Route::get('/whatsapp-messages/{whatsappMessageLog}', [WhatsAppMessageController::class, 'show'])
-        ->whereNumber('whatsappMessageLog')
-        ->name('whatsapp_messages_show');
+            ->whereNumber('whatsappMessageLog')
+            ->name('whatsapp_messages_show');
         // Brands
         Route::resource('brands', BrandController::class)
             ->names([
@@ -212,12 +211,12 @@ Route::middleware(['auth', 'verified', EnsureUserIsAdmin::class])
         });
 
         // Payments
-Route::get('/payments', [PaymentController::class, 'index'])
-    ->name('payments_index');
+        Route::get('/payments', [PaymentController::class, 'index'])
+            ->name('payments_index');
 
-Route::get('/payments/{payment:ulid}', [PaymentController::class, 'show'])
-    ->name('payments_show');
-    
+        Route::get('/payments/{payment:ulid}', [PaymentController::class, 'show'])
+            ->name('payments_show');
+
 
         Route::prefix('africas-talking/sms')
             ->name('africas_talking_sms_')
@@ -231,12 +230,12 @@ Route::get('/payments/{payment:ulid}', [PaymentController::class, 'show'])
             });
 
         // Shipping
-        Route::get('/shipping', [ShippingZoneController::class, 'index'])->name('shipping_index');
-        Route::post('/shipping', [ShippingZoneController::class, 'store'])->name('shipping_store');
-        Route::post('/shipping/bulk', [ShippingZoneController::class, 'bulkUpdate'])->name('shipping_bulk');
-        Route::patch('/shipping/{zone}', [ShippingZoneController::class, 'update'])->name('shipping_update');
-        Route::patch('/shipping/{zone}/toggle', [ShippingZoneController::class, 'toggle'])->name('shipping_toggle');
-        Route::delete('/shipping/{zone}', [ShippingZoneController::class, 'destroy'])->name('shipping_destroy');
+        Route::get('/shipping', [ShippingPointController::class, 'index'])->name('shipping_index');
+        Route::post('/shipping', [ShippingPointController::class, 'store'])->name('shipping_store');
+        Route::post('/shipping/bulk', [ShippingPointController::class, 'bulkUpdate'])->name('shipping_bulk');
+        Route::patch('/shipping/{zone}', [ShippingPointController::class, 'update'])->name('shipping_update');
+        Route::patch('/shipping/{zone}/toggle', [ShippingPointController::class, 'toggle'])->name('shipping_toggle');
+        Route::delete('/shipping/{zone}', [ShippingPointController::class, 'destroy'])->name('shipping_destroy');
 
         // Coupons
         Route::resource('coupons', AdminCouponController::class)
@@ -257,7 +256,7 @@ Route::get('/payments/{payment:ulid}', [PaymentController::class, 'show'])
         // Orders
         Route::get('/orders', [AdminOrderController::class, 'index'])->name('orders_index');
         Route::get('/orders/{order:ulid}', [AdminOrderController::class, 'show'])->name('orders_show');
-        
+
         Route::patch('/orders/{order:ulid}/fulfilment', [AdminOrderController::class, 'updateFulfilment'])
             ->name('orders_fulfilment');
         Route::post('/orders/{order:ulid}/notes', [AdminOrderController::class, 'addNote'])
@@ -265,7 +264,7 @@ Route::get('/payments/{payment:ulid}', [PaymentController::class, 'show'])
         Route::post('/orders/{order:ulid}/cancel', [AdminOrderController::class, 'cancel'])
             ->name('orders_cancel');
 
-            Route::get('/orders/{order:ulid}/receipt/pdf', [AdminOrderController::class, 'orderPrintReceipt'])
+        Route::get('/orders/{order:ulid}/receipt/pdf', [AdminOrderController::class, 'orderPrintReceipt'])
             ->name('orders_print_receipt');
         Route::get('/orders/receipt/{order:ulid}', [AdminOrderController::class, 'showReceipt'])->name('orders_show_receipt');
 
@@ -296,4 +295,4 @@ Route::get('/payments/{payment:ulid}', [PaymentController::class, 'show'])
 |--------------------------------------------------------------------------
 */
 
-require __DIR__.'/settings.php';
+require __DIR__ . '/settings.php';

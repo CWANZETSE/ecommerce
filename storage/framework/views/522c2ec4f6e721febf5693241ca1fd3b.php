@@ -28,4 +28,4 @@
 ,
 <?php endif; ?>
 <?php echo $options; ?>?: RouteQueryOptions
-<?php /**PATH D:\SoftwareDevelopment\Vuejs\laravel_vuejs_inertia_tailwind_bootstrap\Ecommerce\vendor\laravel\wayfinder\resources/function-arguments.blade.ts ENDPATH**/ ?>
+<?php /**PATH D:\Software Devs\vuejs\ecommerce\vendor\laravel\wayfinder\resources/function-arguments.blade.ts ENDPATH**/ ?>

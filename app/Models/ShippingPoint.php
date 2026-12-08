@@ -4,13 +4,18 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
-class ShippingZone extends Model
+class ShippingPoint extends Model
 {
     use HasUuids;
 
     protected $fillable = [
-        'name',
+        'courier',
+        'region',
+        'center',
+        'street',
+        'direction_tip',
         'fee',
         'is_active',
     ];
@@ -21,5 +26,10 @@ class ShippingZone extends Model
             'fee' => 'decimal:2',
             'is_active' => 'boolean',
         ];
+    }
+
+    public function customerAddresses(): HasMany
+    {
+        return $this->hasMany(CustomerAddress::class);
     }
 }

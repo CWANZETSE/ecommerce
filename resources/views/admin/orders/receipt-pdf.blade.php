@@ -147,7 +147,7 @@
         }
 
         /* -------------------------------------------------
-           BILLED FROM / BILLED TO TABLE
+           DETAILS TABLES
         ------------------------------------------------- */
         .details-wrapper {
             width: 100%;
@@ -210,7 +210,20 @@
         .muted {
             color: #64748b;
             font-size: 9px;
-            margin-bottom: 2px;
+            margin-bottom: 3px;
+            word-wrap: break-word;
+        }
+
+        .detail-label {
+            color: #475569;
+            font-weight: bold;
+        }
+
+        .pickup-heading {
+            font-size: 10px;
+            font-weight: bold;
+            color: #0f172a;
+            margin-bottom: 5px;
         }
 
         /* -------------------------------------------------
@@ -287,8 +300,6 @@
 
         /* -------------------------------------------------
            TOTALS
-           Card occupies exactly 50% of receipt width,
-           matching the Billed To column.
         ------------------------------------------------- */
         .totals-wrapper {
             width: 100%;
@@ -381,6 +392,7 @@
             border-bottom: 1px solid #e2e8f0;
             border-right: 1px solid #f1f5f9;
             color: #334155;
+            word-wrap: break-word;
         }
 
         .payment-table td:last-child {
@@ -411,17 +423,20 @@
         use Illuminate\Support\Facades\Storage;
         use Illuminate\Support\Facades\Log;
 
-        // 1. Logo Retrieval Logic
+        /*
+        |--------------------------------------------------------------------------
+        | Logo Retrieval
+        |--------------------------------------------------------------------------
+        */
+
         $logoPath = $settings['store_logo'] ?? $settings['logo'] ?? null;
 
-        // Remove "storage/" or "/storage/" prefix if present
         if ($logoPath) {
             $logoPath = preg_replace('#^/?storage/#', '', $logoPath);
         }
 
         $logoDataUri = null;
 
-        // 2. Convert to Base64 for Dompdf reliability
         if ($logoPath) {
             try {
                 if (Storage::exists($logoPath)) {
@@ -442,20 +457,50 @@
             }
         }
 
-        // 3. General Data Formatting
+        /*
+        |--------------------------------------------------------------------------
+        | General Formatting
+        |--------------------------------------------------------------------------
+        */
+
         $money = fn ($amount) => 'KSh ' . number_format((float) $amount, 2);
 
-        $address = $order->shipping_address;
+        /*
+        |--------------------------------------------------------------------------
+        | Immutable Shipping Snapshot
+        |--------------------------------------------------------------------------
+        |
+        | Do not query ShippingPoint here.
+        | The order snapshot preserves the details and fee applicable when
+        | the order was placed.
+        |
+        */
 
-        if (is_array($address)) {
-            $address = collect($address)
-                ->flatten()
-                ->filter(fn ($value) => is_scalar($value) && trim((string) $value) !== '')
-                ->map(fn ($value) => trim((string) $value))
-                ->implode(', ');
-        } elseif (!is_scalar($address)) {
-            $address = '';
-        }
+        $shippingAddress = is_array($order->shipping_address)
+            ? $order->shipping_address
+            : [];
+
+        $shippingRecipient = $shippingAddress['recipient_name']
+            ?? $order->customer_name
+            ?? 'Walk-in Customer';
+
+        $shippingPhone = $shippingAddress['phone']
+            ?? $order->customer_phone
+            ?? null;
+
+        $shippingCourier = $shippingAddress['courier'] ?? null;
+        $shippingRegion = $shippingAddress['region'] ?? null;
+        $shippingCenter = $shippingAddress['center'] ?? null;
+        $shippingStreet = $shippingAddress['street'] ?? null;
+        $shippingDirection = $shippingAddress['direction_tip'] ?? null;
+        $shippingInstructions = $shippingAddress['instructions'] ?? null;
+        $shippingLabel = $shippingAddress['label'] ?? null;
+
+        /*
+        |--------------------------------------------------------------------------
+        | Product Attribute Formatting
+        |--------------------------------------------------------------------------
+        */
 
         $formatAttributes = function ($attributes) {
             if (is_string($attributes)) {
@@ -498,7 +543,9 @@
 
     <div class="receipt-container">
 
-        <!-- Receipt Header -->
+        <!-- =================================================
+             RECEIPT HEADER
+        ================================================== -->
         <table class="header-box">
             <tr>
                 <td width="55%">
@@ -543,7 +590,9 @@
             </tr>
         </table>
 
-        <!-- Billed From / Billed To Table -->
+        <!-- =================================================
+             BILLED FROM / BILLED TO
+        ================================================== -->
         <div class="details-wrapper">
             <table class="details-table">
                 <thead>
@@ -584,12 +633,6 @@
                                 {{ $order->customer_name ?? 'Walk-in Customer' }}
                             </div>
 
-                            @if(!empty($address))
-                                <div class="muted">
-                                    {{ $address }}
-                                </div>
-                            @endif
-
                             @if(!empty($order->customer_email))
                                 <div class="muted">
                                     {{ $order->customer_email }}
@@ -601,13 +644,98 @@
                                     {{ $order->customer_phone }}
                                 </div>
                             @endif
+
+                            @if(!empty($shippingLabel))
+                                <div class="muted" style="margin-top: 5px;">
+                                    <span class="detail-label">Address Label:</span>
+                                    {{ $shippingLabel }}
+                                </div>
+                            @endif
                         </td>
                     </tr>
                 </tbody>
             </table>
         </div>
 
-        <!-- Products Table -->
+        <!-- =================================================
+             COURIER PICKUP DETAILS
+        ================================================== -->
+        <div class="details-wrapper">
+            <table class="details-table">
+                <thead>
+                    <tr>
+                        <th colspan="2">Courier Pickup Details</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td class="billed-from-cell" style="width: 50%;">
+                            <div class="pickup-heading">
+                                {{ $shippingCourier ?: 'Courier not specified' }}
+                            </div>
+
+                            @if(!empty($shippingRegion))
+                                <div class="muted">
+                                    <span class="detail-label">Region:</span>
+                                    {{ $shippingRegion }}
+                                </div>
+                            @endif
+
+                            @if(!empty($shippingCenter))
+                                <div class="muted">
+                                    <span class="detail-label">Pickup Centre:</span>
+                                    {{ $shippingCenter }}
+                                </div>
+                            @endif
+
+                            @if(!empty($shippingStreet))
+                                <div class="muted">
+                                    <span class="detail-label">Street / Location:</span>
+                                    {{ $shippingStreet }}
+                                </div>
+                            @endif
+
+                            @if(!empty($shippingDirection))
+                                <div class="muted">
+                                    <span class="detail-label">Direction:</span>
+                                    {{ $shippingDirection }}
+                                </div>
+                            @endif
+                        </td>
+
+                        <td class="billed-to-cell" style="width: 50%;">
+                            <div class="pickup-heading">
+                                Collection Recipient
+                            </div>
+
+                            <div class="muted">
+                                <span class="detail-label">Name:</span>
+                                {{ $shippingRecipient }}
+                            </div>
+
+                            @if(!empty($shippingPhone))
+                                <div class="muted">
+                                    <span class="detail-label">Phone:</span>
+                                    {{ $shippingPhone }}
+                                </div>
+                            @endif
+
+                            @if(!empty($shippingInstructions))
+                                <div class="muted" style="margin-top: 5px;">
+                                    <span class="detail-label">Instructions:</span>
+                                    {{ $shippingInstructions }}
+                                </div>
+                            @endif
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- =================================================
+             PRODUCTS TABLE
+        ================================================== -->
         <div class="items-wrapper">
             <table class="items-table">
                 <thead>
@@ -616,7 +744,9 @@
                         <th width="40%">Item Description</th>
                         <th width="15%" class="text-center">Qty</th>
                         <th width="20%" class="text-right">Unit Price</th>
-                        <th width="20%" class="text-right" style="text-align:right">Total</th>
+                        <th width="20%" class="text-right" style="text-align: right;">
+                            Total
+                        </th>
                     </tr>
                 </thead>
 
@@ -668,14 +798,14 @@
             </table>
         </div>
 
-        <!-- Totals -->
+        <!-- =================================================
+             TOTALS
+        ================================================== -->
         <table class="totals-wrapper">
             <tbody>
                 <tr>
-                    <!-- Empty left half: 50% -->
                     <td width="50%"></td>
 
-                    <!-- Totals card right half: 50% -->
                     <td width="50%">
                         <div class="totals-box">
                             <table class="totals-table">
@@ -696,7 +826,7 @@
                                         </td>
                                     </tr>
 
-                                    @if($order->discount_total > 0)
+                                    @if((float) $order->discount_total > 0)
                                         <tr>
                                             <td class="text-amber">Discount</td>
 
@@ -723,7 +853,9 @@
             </tbody>
         </table>
 
-        <!-- Transaction Details -->
+        <!-- =================================================
+             TRANSACTION DETAILS
+        ================================================== -->
         @if($order->payments->count() > 0)
             <div class="payment-wrapper">
                 <table class="payment-table">
@@ -741,7 +873,9 @@
                             <th width="20%">Method</th>
                             <th width="30%">Reference</th>
                             <th width="25%">Date</th>
-                            <th width="25%" class="text-right" style="text-align:right">Amount</th>
+                            <th width="25%" class="text-right" style="text-align: right;">
+                                Amount
+                            </th>
                         </tr>
                     </thead>
 
@@ -770,7 +904,9 @@
             </div>
         @endif
 
-        <!-- Footer -->
+        <!-- =================================================
+             FOOTER
+        ================================================== -->
         <div class="footer">
             Thank you for shopping with us!<br>
             This is a system-generated receipt and does not require a signature.
