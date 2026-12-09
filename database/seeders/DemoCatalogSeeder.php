@@ -48,7 +48,7 @@ class DemoCatalogSeeder extends Seeder
             'brand_id' => $samsung->id,
             'name' => 'Samsung Galaxy A15',
             'slug' => 'samsung-galaxy-a15',
-            'price' => 24999,
+
             'is_active' => true,
             'is_featured' => true,
             'short_description' => 'Affordable 5G smartphone with 6.5" display',
@@ -61,8 +61,6 @@ class DemoCatalogSeeder extends Seeder
             'brand_id' => $apple->id,
             'name' => 'iPhone 15',
             'slug' => 'iphone-15',
-            'price' => 129999,
-            'sale_price' => 119999,
             'is_active' => true,
             'is_featured' => true,
             'short_description' => 'A16 Bionic chip, 48MP camera',
@@ -76,7 +74,6 @@ class DemoCatalogSeeder extends Seeder
             'brand_id' => $generic->id,
             'name' => 'Stainless Steel Cooking Pot',
             'slug' => 'stainless-steel-cooking-pot',
-            'price' => 3500,
             'is_active' => true,
             'short_description' => 'Durable stainless steel pot',
         ]);
@@ -88,7 +85,6 @@ class DemoCatalogSeeder extends Seeder
             'brand_id' => $generic->id,
             'name' => 'Cotton T-Shirt',
             'slug' => 'cotton-t-shirt',
-            'price' => 1500,
             'is_active' => true,
             'short_description' => '100% cotton, comfortable fit',
         ]);
@@ -100,36 +96,36 @@ class DemoCatalogSeeder extends Seeder
 
 
     private function variation(Product $product, string $sku, float $price, int $stock, array $values): void
-{
-    $variation = ProductVariation::firstOrCreate(
-        ['sku' => $sku],
-        [
-            'product_id' => $product->id,
-            'price' => $price,
-            'stock_quantity' => 0, // ← create with 0, then write initial movement
-        ]
-    );
-
-    foreach ($values as $value) {
-        ProductVariationAttributeValue::updateOrCreate(
-            ['variation_id' => $variation->id, 'attribute_id' => $value->attribute_id],
-            ['id' => (string) Str::uuid(), 'attribute_value_id' => $value->id]
+    {
+        $variation = ProductVariation::firstOrCreate(
+            ['sku' => $sku],
+            [
+                'product_id' => $product->id,
+                'price' => $price,
+                'stock_quantity' => 0, // ← create with 0, then write initial movement
+            ]
         );
-    }
 
-    // Record initial stock movement if none exists yet
-    if ($stock > 0 && ! $variation->stockMovements()->exists()) {
-        $variation->update(['stock_quantity' => $stock]);
-        \App\Models\StockMovement::create([
-            'product_id' => $product->id,
-            'variation_id' => $variation->id,
-            'type' => \App\Enums\StockMovementType::Initial,
-            'quantity_change' => $stock,
-            'previous_quantity' => 0,
-            'new_quantity' => $stock,
-            'reason' => 'Seeded initial stock',
-            'user_id' => null,
-        ]);
+        foreach ($values as $value) {
+            ProductVariationAttributeValue::updateOrCreate(
+                ['variation_id' => $variation->id, 'attribute_id' => $value->attribute_id],
+                ['id' => (string) Str::uuid(), 'attribute_value_id' => $value->id]
+            );
+        }
+
+        // Record initial stock movement if none exists yet
+        if ($stock > 0 && ! $variation->stockMovements()->exists()) {
+            $variation->update(['stock_quantity' => $stock]);
+            \App\Models\StockMovement::create([
+                'product_id' => $product->id,
+                'variation_id' => $variation->id,
+                'type' => \App\Enums\StockMovementType::Initial,
+                'quantity_change' => $stock,
+                'previous_quantity' => 0,
+                'new_quantity' => $stock,
+                'reason' => 'Seeded initial stock',
+                'user_id' => null,
+            ]);
+        }
     }
-}
 }

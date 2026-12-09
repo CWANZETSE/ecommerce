@@ -114,18 +114,18 @@ function stockBadge(variation: VariationRow): { text: string; class: string } {
     if (variation.stock_quantity <= 0) {
         return {
             text: "Out of stock",
-            class: "badge bg-secondary/10 text-secondary dark:bg-secondary-light/15 dark:text-secondary-light",
+            class: "badge space-x-2.5 rounded-full bg-error/10 text-error dark:bg-error/15",
         };
     }
     if (variation.stock_quantity <= threshold) {
         return {
             text: "Low stock",
-            class: "badge bg-warning/10 text-warning dark:bg-warning/15",
+            class: "badge space-x-2.5 rounded-full bg-warning/10 text-warning dark:bg-warning/15",
         };
     }
     return {
         text: "In stock",
-        class: "badge bg-success/10 text-success dark:bg-success/15",
+        class: "badge space-x-2.5 rounded-full bg-success/10 text-success dark:bg-success/15",
     };
 }
 </script>

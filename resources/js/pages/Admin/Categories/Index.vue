@@ -8,6 +8,7 @@ import {
     admin_categories_destroy,
 } from "@/routes";
 import Pagination from "@/components/Pagination.vue";
+import StripsSVG from "@/components/SVG/stripsSVG.vue";
 
 interface Subcategory {
     id: string;

@@ -17,7 +17,6 @@ return new class extends Migration
             $table->string('sku')->unique();
             $table->text('short_description')->nullable();
             $table->longText('description')->nullable();
-            $table->decimal('price', 12, 2);
             $table->decimal('sale_price', 12, 2)->nullable();
             $table->boolean('is_active')->default(true);
             $table->boolean('is_featured')->default(false);
