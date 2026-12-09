@@ -86,9 +86,12 @@ interface Order {
     customer_email: string;
     customer_phone: string;
     shipping_address: {
-        county: string;
-        town: string;
-        address: string;
+        courier: string;
+        region: string;
+        center: string;
+        street: string;
+        direction_tip?: string | null;
+        label?: string | null;
         instructions?: string | null;
     };
     subtotal: string;
@@ -622,10 +625,11 @@ function badgeClass(status: string): string {
                             >
                                 Shipping address
                             </h3>
+
                             <p
                                 class="text-[11px] text-slate-400 dark:text-navy-300"
                             >
-                                Delivery information
+                                Courier pickup point details
                             </p>
                         </div>
                     </div>
@@ -633,43 +637,135 @@ function badgeClass(status: string): string {
                     <div
                         class="grid gap-3 border-t border-slate-100 pt-3 dark:border-navy-600"
                     >
+                        <!-- Address label -->
+                        <div
+                            v-if="order.shipping_address.label"
+                            class="rounded-lg bg-slate-50/70 p-3 dark:bg-navy-700"
+                        >
+                            <p
+                                class="text-[10px] font-medium uppercase tracking-wide text-slate-400 dark:text-navy-400"
+                            >
+                                Address label
+                            </p>
+
+                            <p
+                                class="mt-1 text-sm font-semibold text-slate-800 dark:text-navy-50"
+                            >
+                                {{ order.shipping_address.label }}
+                            </p>
+                        </div>
+
+                        <!-- Courier -->
                         <div
                             class="rounded-lg bg-slate-50/70 p-3 dark:bg-navy-700"
                         >
                             <p
                                 class="text-[10px] font-medium uppercase tracking-wide text-slate-400 dark:text-navy-400"
                             >
-                                Location
+                                Courier
                             </p>
+
                             <p
                                 class="mt-1 text-sm font-semibold text-slate-800 dark:text-navy-50"
                             >
-                                {{ order.shipping_address.county }} —
-                                {{ order.shipping_address.town }}
+                                {{ order.shipping_address.courier }}
                             </p>
                         </div>
 
+                        <!-- Region -->
                         <div>
                             <p
                                 class="text-[10px] font-medium uppercase tracking-wide text-slate-400 dark:text-navy-400"
                             >
-                                Address
+                                Region
                             </p>
+
                             <p
-                                class="mt-1 text-xs leading-relaxed text-slate-500 dark:text-navy-300"
+                                class="mt-1 text-xs leading-relaxed text-slate-600 dark:text-navy-200"
                             >
-                                {{ order.shipping_address.address }}
+                                {{ order.shipping_address.region }}
                             </p>
                         </div>
 
+                        <!-- Pickup center -->
+                        <div>
+                            <p
+                                class="text-[10px] font-medium uppercase tracking-wide text-slate-400 dark:text-navy-400"
+                            >
+                                Pickup center
+                            </p>
+
+                            <p
+                                class="mt-1 text-sm font-semibold text-slate-800 dark:text-navy-50"
+                            >
+                                {{ order.shipping_address.center }}
+                            </p>
+                        </div>
+
+                        <!-- Street -->
+                        <div>
+                            <p
+                                class="text-[10px] font-medium uppercase tracking-wide text-slate-400 dark:text-navy-400"
+                            >
+                                Street / Location
+                            </p>
+
+                            <p
+                                class="mt-1 text-xs leading-relaxed text-slate-500 dark:text-navy-300"
+                            >
+                                {{ order.shipping_address.street }}
+                            </p>
+                        </div>
+
+                        <!-- Direction tip -->
+                        <div
+                            v-if="order.shipping_address.direction_tip"
+                            class="rounded-lg border border-primary/10 bg-primary/[0.04] p-3 dark:bg-primary/10"
+                        >
+                            <p
+                                class="text-[10px] font-medium uppercase tracking-wide text-slate-400 dark:text-navy-400"
+                            >
+                                Additional directions
+                            </p>
+
+                            <p
+                                class="mt-1 text-xs leading-relaxed text-slate-500 dark:text-navy-200"
+                            >
+                                {{ order.shipping_address.direction_tip }}
+                            </p>
+                        </div>
+
+                        <!-- Collection instructions -->
                         <div
                             v-if="order.shipping_address.instructions"
-                            class="rounded-lg border border-primary/10 bg-primary/[0.04] p-3 text-xs italic leading-relaxed text-slate-500 dark:bg-primary/10 dark:text-navy-200"
+                            class="rounded-lg border border-primary/10 bg-primary/[0.04] p-3 text-xs leading-relaxed text-slate-500 dark:bg-primary/10 dark:text-navy-200"
                         >
                             <MessageSquare
                                 class="mr-1 inline size-3.5 text-primary"
                             />
-                            "{{ order.shipping_address.instructions }}"
+
+                            <span class="font-semibold"
+                                >Collection instructions:</span
+                            >
+
+                            {{ order.shipping_address.instructions }}
+                        </div>
+
+                        <!-- Shipping fee -->
+                        <div
+                            class="flex items-center justify-between gap-3 border-t border-slate-100 pt-3 dark:border-navy-600"
+                        >
+                            <span
+                                class="text-xs font-medium text-slate-500 dark:text-navy-300"
+                            >
+                                Shipping fee
+                            </span>
+
+                            <span
+                                class="text-sm font-bold text-slate-800 dark:text-navy-50"
+                            >
+                                KES {{ order.shipping_fee }}
+                            </span>
                         </div>
                     </div>
                 </div>
