@@ -11,16 +11,38 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 
+use App\Models\User;
+use App\Models\OrderItem;
+use App\Models\Payment;
+use App\Models\OrderStatusHistory;
+use App\Models\CouponUsage;
+use App\Models\ProductReview;
+use App\Models\OrderReview;
+use Illuminate\Database\Eloquent\Relations\HasOne;
+
 class Order extends Model
 {
-    use HasUuids,HasFactory;
+    use HasUuids, HasFactory;
 
     protected $fillable = [
-        'ulid', 'order_number', 'user_id','cart_id',
-        'customer_name', 'customer_email', 'customer_phone', 'shipping_address',
-        'subtotal', 'shipping_fee', 'grand_total',
-        'payment_status', 'fulfilment_status',
-        'idempotency_key', 'paid_at', 'cancelled_at','coupon_code','discount_total'
+        'ulid',
+        'order_number',
+        'user_id',
+        'cart_id',
+        'customer_name',
+        'customer_email',
+        'customer_phone',
+        'shipping_address',
+        'subtotal',
+        'shipping_fee',
+        'grand_total',
+        'payment_status',
+        'fulfilment_status',
+        'idempotency_key',
+        'paid_at',
+        'cancelled_at',
+        'coupon_code',
+        'discount_total'
     ];
 
     protected function casts(): array
@@ -70,9 +92,9 @@ class Order extends Model
         $this->recordStatus('pending', 'processing', 'fulfilment');
     }
     public function couponUsages(): HasMany
-{
-    return $this->hasMany(CouponUsage::class);
-}
+    {
+        return $this->hasMany(CouponUsage::class);
+    }
 
     public function recordStatus(?string $from, string $to, string $type, ?string $note = null): void
     {
@@ -84,5 +106,15 @@ class Order extends Model
             'note' => $note,
             'user_id' => auth()->id(),
         ]);
+    }
+
+    public function productReviews(): HasMany
+    {
+        return $this->hasMany(ProductReview::class);
+    }
+
+    public function orderReview(): HasOne
+    {
+        return $this->hasOne(OrderReview::class);
     }
 }

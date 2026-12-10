@@ -1,3 +1,4 @@
+
 <?php
 
 namespace App\Http\Controllers\Customer;
@@ -10,6 +11,8 @@ use Illuminate\Validation\Rule;
 use Illuminate\Validation\Rules\Password;
 use Inertia\Inertia;
 use Inertia\Response;
+
+use Illuminate\Support\Facades\Password;
 
 class AccountController extends Controller
 {
@@ -25,10 +28,15 @@ class AccountController extends Controller
                 'email_verified_at' => $user->email_verified_at,
                 'created_at' => $user->created_at,
             ],
+
             'stats' => [
                 'orders' => $user->orders()->count(),
+
                 'addresses' => $user->addresses()->count(),
-                'reviews' => $user->reviews()->count(),
+
+                'reviews' =>
+                $user->productReviews()->count()
+                    + $user->orderReviews()->count(),
             ],
         ]);
     }
@@ -39,8 +47,13 @@ class AccountController extends Controller
 
         $data = $request->validate([
             'name' => ['required', 'string', 'max:255'],
-            'email' => ['required', 'email', 'max:255',
-                Rule::unique('users', 'email')->ignore($user->id)],
+
+            'email' => [
+                'required',
+                'email',
+                'max:255',
+                Rule::unique('users', 'email')->ignore($user->id),
+            ],
         ], [
             'name.required' => 'Please provide your name.',
             'email.required' => 'Please provide your email address.',
@@ -56,8 +69,16 @@ class AccountController extends Controller
     public function updatePassword(Request $request): RedirectResponse
     {
         $data = $request->validate([
-            'current_password' => ['required', 'current_password'],
-            'password' => ['required', 'confirmed', Password::min(8)],
+            'current_password' => [
+                'required',
+                'current_password',
+            ],
+
+            'password' => [
+                'required',
+                'confirmed',
+                Password::min(8),
+            ],
         ], [
             'current_password.required' => 'Please enter your current password.',
             'current_password.current_password' => 'Your current password is incorrect.',

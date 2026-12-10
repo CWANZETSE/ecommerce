@@ -21,6 +21,7 @@ import { admin_logs_index } from "@/routes/index.js";
 import NoteSVG from "./SVG/NoteSVG.vue";
 import WhatsappSVG from "./SVG/whatsappSVG.vue";
 import PaySVG from "./SVG/paySVG.vue";
+import StickyNoteSVG from "./SVG/stickyNoteSVG.vue";
 
 const props = defineProps<{
     open: boolean;
@@ -396,7 +397,7 @@ function logout() {
                         <span
                             class="relative flex size-8 shrink-0 items-center justify-center rounded-lg bg-primary/10 dark:bg-primary"
                         >
-                            <NoteSVG />
+                            <StickyNoteSVG />
                         </span>
 
                         <span class="truncate">Reviews</span>

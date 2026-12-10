@@ -1,230 +1,234 @@
 <script setup lang="ts">
 import { Head, Link } from "@inertiajs/vue3";
-import type { PageProps } from "@/types";
 import StorefrontLayout from "@/layouts/StorefrontLayout.vue";
 
-interface OrderRow {
+interface Order {
+    id: string;
     ulid: string;
     order_number: string;
-    grand_total: string;
+    created_at: string;
+    grand_total: number | string;
     payment_status: string;
     fulfilment_status: string;
-    created_at: string;
     items_count: number;
 }
 
-const props = defineProps<
-    PageProps & {
-        orders: {
-            data: OrderRow[];
-            links: { url: string | null; label: string; active: boolean }[];
-        };
-    }
->();
-
-function badgeClass(status: string): string {
-    switch (status) {
-        case "paid":
-        case "delivered":
-            return "badge space-x-2.5 rounded-full bg-success/10 text-success dark:bg-success/15";
-        case "pending":
-            return "badge space-x-2.5 rounded-full bg-warning/10 text-warning dark:bg-warning/15";
-        case "processing":
-            return "badge space-x-2.5 rounded-full bg-info/10 text-info dark:bg-info/15";
-        case "failed":
-        case "cancelled":
-            return "badge space-x-2.5 rounded-full bg-error/10 text-error dark:bg-error/15";
-        default:
-            return "badge space-x-2.5 rounded-full bg-warning/10 text-warning dark:bg-warning/15";
-    }
+interface PaginationLink {
+    url: string | null;
+    label: string;
+    active: boolean;
 }
-const formatCurrency = (amount: number) =>
+
+interface PaginatedOrders {
+    data: Order[];
+    links: PaginationLink[];
+    current_page: number;
+    last_page: number;
+    total: number;
+}
+
+defineProps<{
+    orders: PaginatedOrders;
+}>();
+
+const formatCurrency = (amount: number | string) =>
     new Intl.NumberFormat("en-KE", {
         style: "currency",
         currency: "KES",
-    }).format(amount);
+        maximumFractionDigits: 2,
+    }).format(Number(amount ?? 0));
+
+const formatDate = (date: string) =>
+    new Intl.DateTimeFormat("en-KE", {
+        dateStyle: "medium",
+        timeStyle: "short",
+    }).format(new Date(date));
+
+const statusClass = (status: string) => {
+    const value = status.toLowerCase();
+
+    if (["paid", "delivered", "succeeded"].includes(value)) {
+        return "bg-emerald-50 text-emerald-700 ring-emerald-600/20";
+    }
+
+    if (["pending", "processing"].includes(value)) {
+        return "bg-amber-50 text-amber-700 ring-amber-600/20";
+    }
+
+    if (["cancelled", "failed", "refunded"].includes(value)) {
+        return "bg-rose-50 text-rose-700 ring-rose-600/20";
+    }
+
+    return "bg-slate-100 text-slate-700 ring-slate-500/20";
+};
+
+const formatStatus = (status: string) =>
+    status
+        .replaceAll("_", " ")
+        .replace(/\b\w/g, (letter) => letter.toUpperCase());
 </script>
 
 <template>
     <Head title="My Orders" />
 
-    <div class="mx-auto max-w-4xl px-4 py-8">
-        <!-- Header Section -->
+    <div class="mx-auto max-w-7xl space-y-6 px-4 py-8 sm:px-6 lg:px-8">
         <div
-            class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 border-b border-slate-150 pb-6 dark:border-navy-600"
+            class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between"
         >
             <div>
-                <h1 class="text-2xl font-bold text-slate-800 dark:text-navy-50">
+                <h1 class="text-2xl font-bold tracking-tight text-slate-900">
                     My Orders
                 </h1>
-                <p class="text-sm text-slate-400 dark:text-navy-300 mt-1">
-                    Review your order history, delivery status, and invoice
-                    totals.
+                <p class="mt-1 text-sm text-slate-500">
+                    View and track your purchases.
                 </p>
             </div>
-        </div>
 
-        <!-- Empty Orders State -->
-        <div
-            v-if="orders.data.length === 0"
-            class="card mt-8 px-6 py-16 text-center dark:bg-navy-750 dark:border-navy-600 shadow-xl rounded-2xl"
-        >
             <div
-                class="inline-flex size-20 items-center justify-center rounded-3xl bg-slate-100 text-slate-400 dark:bg-navy-700 dark:text-navy-300 mb-4 shadow-inner"
+                class="rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm text-slate-600"
             >
-                <PackageOpen class="size-10" />
+                {{ orders.total }} {{ orders.total === 1 ? "order" : "orders" }}
             </div>
-            <p
-                class="text-base font-semibold text-slate-700 dark:text-navy-100"
-            >
-                You have no orders yet.
-            </p>
-            <p class="text-sm mt-1 text-slate-400 dark:text-navy-300">
-                Explore our catalog and place your first order.
-            </p>
-            <Link
-                href="/customer/products"
-                class="btn mt-6 inline-flex items-center space-x-2 bg-primary font-medium text-white hover:bg-primary-focus focus:bg-primary-focus active:bg-primary-focus/90 dark:bg-accent dark:hover:bg-accent-focus px-6 py-3 rounded-xl shadow-lg transition-all duration-200"
-            >
-                <ShoppingBag class="size-4" />
-                <span>Start shopping</span>
-                <ArrowRight class="size-4" />
-            </Link>
         </div>
 
-        <!-- Orders List Section -->
-        <div v-else class="mt-6 space-y-4">
-            <Link
-                v-for="order in orders.data"
-                :key="order.ulid"
-                :href="`/customer/orders/${order.ulid}`"
-                class="card block p-5 transition-all duration-300 hover:shadow-xl dark:bg-navy-750 dark:border-navy-600 group rounded-2xl"
-            >
+        <div
+            v-if="orders.data.length"
+            class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm"
+        >
+            <div class="divide-y divide-slate-100">
                 <div
-                    class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4"
+                    v-for="order in orders.data"
+                    :key="order.id"
+                    class="space-y-4 p-5 transition hover:bg-slate-50/70 sm:p-6"
                 >
-                    <div class="space-y-1.5">
-                        <div class="flex items-center space-x-2.5">
-                            <div class="flex items-center gap-2.5">
-                                <div
-                                    class="rounded-lg size-10 bg-primary/10 p-2 text-primary dark:bg-accent-light/10 dark:text-accent-light"
-                                >
-                                    <svg
-                                        viewBox="0 0 24 24"
-                                        fill="none"
-                                        xmlns="http://www.w3.org/2000/svg"
-                                    >
-                                        <g
-                                            id="SVGRepo_bgCarrier"
-                                            stroke-width="0"
-                                        ></g>
-                                        <g
-                                            id="SVGRepo_tracerCarrier"
-                                            stroke-linecap="round"
-                                            stroke-linejoin="round"
-                                        ></g>
-                                        <g id="SVGRepo_iconCarrier">
-                                            <!-- Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools -->
-                                            <path
-                                                opacity="0.4"
-                                                d="M21.0409 7.19L12.0009 12.42L2.96094 7.19C3.36094 6.45 3.94094 5.8 4.59094 5.44L9.93094 2.48C11.0709 1.84 12.9309 1.84 14.0709 2.48L19.4109 5.44C20.0609 5.8 20.6409 6.45 21.0409 7.19Z"
-                                                fill="#4f46e5"
-                                            ></path>
-                                            <path
-                                                opacity="0.6"
-                                                d="M12.0006 12.4199V21.9999C11.2506 21.9999 10.5006 21.8399 9.93062 21.5199L4.59063 18.5599C3.38063 17.8899 2.39062 16.2099 2.39062 14.8299V9.16994C2.39062 8.52994 2.61062 7.82994 2.96062 7.18994L12.0006 12.4199Z"
-                                                fill="#4f46e5"
-                                            ></path>
-                                            <path
-                                                d="M21.61 9.16994V14.8299C21.61 16.2099 20.62 17.8899 19.41 18.5599L14.07 21.5199C13.5 21.8399 12.75 21.9999 12 21.9999V12.4199L21.04 7.18994C21.39 7.82994 21.61 8.52994 21.61 9.16994Z"
-                                                fill="#4f46e5"
-                                            ></path>
-                                        </g>
-                                    </svg>
-                                </div>
-                                <span
-                                    class="font-bold text-primary dark:text-accent-light group-hover:underline"
-                                >
-                                    {{ order.order_number }}
-                                </span>
-                            </div>
+                    <div
+                        class="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between"
+                    >
+                        <div>
+                            <p
+                                class="text-xs font-medium uppercase tracking-wider text-slate-400"
+                            >
+                                Order number
+                            </p>
+
+                            <h2 class="mt-1 font-semibold text-slate-900">
+                                {{ order.order_number }}
+                            </h2>
+
+                            <p class="mt-1 text-sm text-slate-500">
+                                Placed {{ formatDate(order.created_at) }}
+                            </p>
                         </div>
-                        <p
-                            class="text-xs text-slate-400 dark:text-navy-300 flex items-center gap-2 pl-0.5"
-                        >
-                            <Clock class="size-3.5" />
-                            {{ order.created_at }} <span class="mx-0.5">•</span>
-                            {{ order.items_count }} item(s)
-                        </p>
+
+                        <div class="flex flex-wrap gap-2">
+                            <span
+                                class="inline-flex rounded-full px-3 py-1 text-xs font-medium ring-1 ring-inset"
+                                :class="statusClass(order.payment_status)"
+                            >
+                                Payment:
+                                {{ formatStatus(order.payment_status) }}
+                            </span>
+
+                            <span
+                                class="inline-flex rounded-full px-3 py-1 text-xs font-medium ring-1 ring-inset"
+                                :class="statusClass(order.fulfilment_status)"
+                            >
+                                {{ formatStatus(order.fulfilment_status) }}
+                            </span>
+                        </div>
                     </div>
 
                     <div
-                        class="flex items-center justify-between sm:justify-end gap-6 pt-3 sm:pt-0 border-t sm:border-t-0 border-slate-150 dark:border-navy-600"
+                        class="flex flex-col gap-4 border-t border-slate-100 pt-4 sm:flex-row sm:items-center sm:justify-between"
                     >
-                        <div class="text-left sm:text-right">
-                            <span
-                                class="text-xs text-slate-400 dark:text-navy-300 block"
-                                >Total Amount</span
-                            >
-                            <span
-                                class="text-base font-bold text-slate-800 dark:text-navy-50"
-                                >{{ formatCurrency(order.grand_total) }}</span
-                            >
-                        </div>
+                        <div class="flex flex-wrap gap-x-6 gap-y-2 text-sm">
+                            <div>
+                                <p class="text-xs text-slate-400">Items</p>
+                                <p class="mt-1 font-medium text-slate-700">
+                                    {{ order.items_count }}
+                                </p>
+                            </div>
 
-                        <div class="flex flex-col items-end gap-1.5">
-                            <div class="flex items-center gap-1.5 text-xs">
-                                <span
-                                    class="badge px-3 py-1 rounded-full font-semibold capitalize shadow-xs"
-                                    :class="badgeClass(order.payment_status)"
-                                >
-                                    {{ order.payment_status }}
-                                </span>
-                                <span
-                                    class="badge relative inline-flex items-center gap-2 rounded-full px-3 py-1 font-semibold capitalize shadow-xs"
-                                    :class="badgeClass(order.fulfilment_status)"
-                                >
-                                    {{ order.fulfilment_status }}
-
-                                    <span class="relative flex size-2 shrink-0">
-                                        <span
-                                            class="absolute inline-flex size-full animate-ping rounded-full bg-warning opacity-75"
-                                        ></span>
-                                        <span
-                                            class="relative inline-flex size-2 rounded-full bg-warning"
-                                        ></span>
-                                    </span>
-                                </span>
+                            <div>
+                                <p class="text-xs text-slate-400">
+                                    Order total
+                                </p>
+                                <p class="mt-1 font-semibold text-slate-900">
+                                    {{ formatCurrency(order.grand_total) }}
+                                </p>
                             </div>
                         </div>
+
+                        <Link
+                            :href="`/customer/orders/${order.ulid}`"
+                            class="inline-flex items-center justify-center gap-2 rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-indigo-700"
+                        >
+                            View order
+                            <span aria-hidden="true">→</span>
+                        </Link>
                     </div>
                 </div>
-            </Link>
+            </div>
+
+            <div
+                v-if="orders.last_page > 1"
+                class="flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 bg-slate-50/70 px-5 py-4"
+            >
+                <p class="text-sm text-slate-500">
+                    Page {{ orders.current_page }} of {{ orders.last_page }}
+                </p>
+
+                <div class="flex flex-wrap gap-1">
+                    <template
+                        v-for="(link, index) in orders.links"
+                        :key="index"
+                    >
+                        <Link
+                            v-if="link.url"
+                            :href="link.url"
+                            class="rounded-lg px-3 py-2 text-sm transition"
+                            :class="
+                                link.active
+                                    ? 'bg-indigo-600 font-semibold text-white'
+                                    : 'border border-slate-200 bg-white text-slate-600 hover:bg-slate-100'
+                            "
+                            v-html="link.label"
+                        />
+
+                        <span
+                            v-else
+                            class="rounded-lg px-3 py-2 text-sm text-slate-300"
+                            v-html="link.label"
+                        />
+                    </template>
+                </div>
+            </div>
         </div>
 
-        <!-- Pagination Links -->
-        <nav
-            v-if="orders.links.length > 3"
-            class="mt-8 flex flex-wrap justify-center gap-1.5"
+        <div
+            v-else
+            class="rounded-2xl border border-dashed border-slate-300 bg-white px-6 py-16 text-center"
         >
-            <template v-for="link in orders.links" :key="link.label">
-                <Link
-                    v-if="link.url"
-                    :href="link.url"
-                    class="btn min-w-9 h-9 px-3 rounded-xl border font-medium text-xs transition-colors shadow-xs"
-                    :class="
-                        link.active
-                            ? 'bg-primary text-white border-primary dark:bg-accent dark:border-accent'
-                            : 'border-slate-300 bg-white text-slate-700 hover:bg-slate-150 dark:border-navy-500 dark:bg-navy-750 dark:text-navy-100 dark:hover:bg-navy-700'
-                    "
-                    v-html="link.label"
-                />
-                <span
-                    v-else
-                    class="btn min-w-9 h-9 px-3 rounded-xl border border-slate-200 bg-slate-100 text-slate-400 text-xs dark:border-navy-600 dark:bg-navy-800 dark:text-navy-400 opacity-50 cursor-not-allowed shadow-xs"
-                    v-html="link.label"
-                />
-            </template>
-        </nav>
+            <div
+                class="mx-auto flex size-14 items-center justify-center rounded-2xl bg-indigo-50 text-2xl text-indigo-600"
+            >
+                <span aria-hidden="true">▤</span>
+            </div>
+
+            <h2 class="mt-5 text-lg font-semibold text-slate-900">
+                No orders yet
+            </h2>
+
+            <p class="mx-auto mt-2 max-w-sm text-sm text-slate-500">
+                Your purchases will appear here once you place your first order.
+            </p>
+
+            <Link
+                href="/"
+                class="mt-6 inline-flex items-center justify-center rounded-xl bg-indigo-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-indigo-700"
+            >
+                Start shopping
+            </Link>
+        </div>
     </div>
 </template>

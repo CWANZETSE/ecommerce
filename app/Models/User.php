@@ -10,11 +10,15 @@ use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Database\Eloquent\Relations\HasMany;
-use App\Models\Review;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Carbon;
 use Laravel\Fortify\PasskeyAuthenticatable;
 use Laravel\Fortify\TwoFactorAuthenticatable;
+
+use App\Models\CustomerAddress;
+use App\Models\Order;
+use App\Models\ProductReview;
+use App\Models\OrderReview;
 
 /**
  * @property int $id
@@ -75,9 +79,13 @@ class User extends Authenticatable
     {
         return $this->phone;
     }
-    public function reviews(): HasMany
-{
-    return $this->hasMany(Review::class);
-}
-    
+    public function productReviews(): HasMany
+    {
+        return $this->hasMany(ProductReview::class);
+    }
+
+    public function orderReviews(): HasMany
+    {
+        return $this->hasMany(OrderReview::class);
+    }
 }

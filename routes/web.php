@@ -120,9 +120,18 @@ Route::middleware(['auth', 'verified', EnsureUserIsCustomer::class])
             ->name('addresses_default');
 
         // Reviews
-        Route::get('/reviews', [ReviewController::class, 'index'])->name('reviews_index');
-        Route::post('/orders/{order:ulid}/items/{item}/review', [ReviewController::class, 'store'])
-            ->name('reviews_store');
+        Route::get('/reviews', [ReviewController::class, 'index'])
+            ->name('reviews_index');
+
+        Route::post('/orders/{order}/items/{item}/product-review', [
+            ReviewController::class,
+            'storeProductReview',
+        ])->name('product_reviews_store');
+
+        Route::post('/orders/{order}/order-review', [
+            ReviewController::class,
+            'storeOrderReview',
+        ])->name('order_reviews_store');
 
         Route::get('/orders/print/receipt/{order:ulid}', [CustomerOrderController::class, 'printReceipt'])->name('orders_print_receipt');
     });
@@ -156,13 +165,23 @@ Route::middleware(['auth', 'verified', EnsureUserIsAdmin::class])
             ]);
 
         // Reviews moderation
-        Route::get('/reviews', [AdminReviewController::class, 'index'])->name('reviews_index');
-        Route::patch('/reviews/{review}/approve', [AdminReviewController::class, 'approve'])
-            ->name('reviews_approve');
-        Route::patch('/reviews/{review}/reject', [AdminReviewController::class, 'reject'])
-            ->name('reviews_reject');
-        Route::delete('/reviews/{review}', [AdminReviewController::class, 'destroy'])
-            ->name('reviews_destroy');
+        Route::get('/reviews', [AdminReviewController::class, 'index'])
+            ->name('reviews_index');
+
+        Route::patch('/reviews/{type}/{review}/approve', [
+            AdminReviewController::class,
+            'approve',
+        ])->name('reviews_approve');
+
+        Route::patch('/reviews/{type}/{review}/reject', [
+            AdminReviewController::class,
+            'reject',
+        ])->name('reviews_reject');
+
+        Route::delete('/reviews/{type}/{review}', [
+            AdminReviewController::class,
+            'destroy',
+        ])->name('reviews_destroy');
 
         // Categories
         Route::resource('categories', CategoryController::class)

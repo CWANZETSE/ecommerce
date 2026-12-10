@@ -6,23 +6,21 @@ use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Builder;
 
 use App\Models\User;
-use App\Models\Product;
-use App\Models\OrderItem;
+use App\Models\Order;
 
-class Review extends Model
+class OrderReview extends Model
 {
     use HasFactory, HasUuids;
 
     protected $fillable = [
         'user_id',
-        'product_id',
-        'order_item_id',
+        'order_id',
         'rating',
         'title',
         'comment',
-        'is_verified_purchase',
         'status',
         'approved_at',
     ];
@@ -31,7 +29,6 @@ class Review extends Model
     {
         return [
             'rating' => 'integer',
-            'is_verified_purchase' => 'boolean',
             'approved_at' => 'datetime',
         ];
     }
@@ -41,17 +38,12 @@ class Review extends Model
         return $this->belongsTo(User::class);
     }
 
-    public function product(): BelongsTo
+    public function order(): BelongsTo
     {
-        return $this->belongsTo(Product::class);
+        return $this->belongsTo(Order::class);
     }
 
-    public function orderItem(): BelongsTo
-    {
-        return $this->belongsTo(OrderItem::class);
-    }
-
-    public function scopeApproved($query)
+    public function scopeApproved(Builder $query): Builder
     {
         return $query->where('status', 'approved');
     }
