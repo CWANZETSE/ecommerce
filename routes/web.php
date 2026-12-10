@@ -123,8 +123,7 @@ Route::middleware(['auth', 'verified', EnsureUserIsCustomer::class])
         Route::get('/reviews', [ReviewController::class, 'index'])->name('reviews_index');
         Route::post('/orders/{order:ulid}/items/{item}/review', [ReviewController::class, 'store'])
             ->name('reviews_store');
-        Route::delete('/reviews/{review}', [AdminReviewController::class, 'destroy'])
-            ->name('reviews_destroy');
+
         Route::get('/orders/print/receipt/{order:ulid}', [CustomerOrderController::class, 'printReceipt'])->name('orders_print_receipt');
     });
 
@@ -162,6 +161,8 @@ Route::middleware(['auth', 'verified', EnsureUserIsAdmin::class])
             ->name('reviews_approve');
         Route::patch('/reviews/{review}/reject', [AdminReviewController::class, 'reject'])
             ->name('reviews_reject');
+        Route::delete('/reviews/{review}', [AdminReviewController::class, 'destroy'])
+            ->name('reviews_destroy');
 
         // Categories
         Route::resource('categories', CategoryController::class)
