@@ -1,4 +1,3 @@
-
 <?php
 
 namespace App\Http\Controllers\Customer;
@@ -11,8 +10,7 @@ use Illuminate\Validation\Rule;
 use Illuminate\Validation\Rules\Password;
 use Inertia\Inertia;
 use Inertia\Response;
-
-use Illuminate\Support\Facades\Password;
+// use Illuminate\Support\Facades\Password;
 
 class AccountController extends Controller
 {
