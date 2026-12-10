@@ -123,12 +123,14 @@ Route::middleware(['auth', 'verified', EnsureUserIsCustomer::class])
         Route::get('/reviews', [ReviewController::class, 'index'])
             ->name('reviews_index');
 
-        Route::post('/orders/{order}/items/{item}/product-review', [
+        // Submit a product review for an order item
+        Route::post('/orders/{order:ulid}/items/{item}/review', [
             ReviewController::class,
             'storeProductReview',
         ])->name('product_reviews_store');
 
-        Route::post('/orders/{order}/order-review', [
+        // Submit an overall order review
+        Route::post('/orders/{order:ulid}/order-review', [
             ReviewController::class,
             'storeOrderReview',
         ])->name('order_reviews_store');
