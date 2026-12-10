@@ -11,14 +11,29 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
+use App\Models\ProductVariation;
+use App\Models\Category;
+use App\Models\Brand;
+use App\Models\ProductImage;
+use App\Models\Review;
+
 class Product extends Model
 {
     use HasFactory, HasUuids, SoftDeletes;
 
     protected $fillable = [
-        'category_id', 'brand_id', 'name', 'slug', 'sku',
-        'short_description', 'description',
-        'is_active', 'is_featured', 'seo_title', 'seo_description', 'show_on_homepage',
+        'category_id',
+        'brand_id',
+        'name',
+        'slug',
+        'sku',
+        'short_description',
+        'description',
+        'is_active',
+        'is_featured',
+        'seo_title',
+        'seo_description',
+        'show_on_homepage',
     ];
 
     protected function casts(): array
@@ -32,15 +47,15 @@ class Product extends Model
     }
 
     public function defaultVariation(): HasOne
-{
-    return $this->hasOne(ProductVariation::class)
-        ->where('is_default', true);
-}
+    {
+        return $this->hasOne(ProductVariation::class)
+            ->where('is_default', true);
+    }
 
-public function getDisplayPriceAttribute(): string
-{
-    return $this->defaultVariation?->effective_price ?? '0.00';
-}
+    public function getDisplayPriceAttribute(): string
+    {
+        return $this->defaultVariation?->effective_price ?? '0.00';
+    }
 
     public function category(): BelongsTo
     {
@@ -84,7 +99,7 @@ public function getDisplayPriceAttribute(): string
 
     public function scopeInStock($query)
     {
-        return $query->whereHas('variations', fn ($q) => $q->where('stock_quantity', '>', 0));
+        return $query->whereHas('variations', fn($q) => $q->where('stock_quantity', '>', 0));
     }
 
     public function getTotalStockAttribute(): int
@@ -99,12 +114,13 @@ public function getDisplayPriceAttribute(): string
 
     public function reviews(): HasMany
     {
-        return $this->hasMany(ProductReview::class);
+        return $this->hasMany(Review::class);
     }
 
     public function approvedReviews(): HasMany
     {
-        return $this->hasMany(ProductReview::class)->where('status', 'approved');
+        return $this->hasMany(Review::class)
+            ->where('status', 'approved');
     }
 
     /**
@@ -113,6 +129,6 @@ public function getDisplayPriceAttribute(): string
      */
     protected function primaryImageUrl(): Attribute
     {
-        return Attribute::get(fn () => $this->primaryImage?->image_url);
+        return Attribute::get(fn() => $this->primaryImage?->image_url);
     }
 }

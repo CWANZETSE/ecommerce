@@ -235,9 +235,7 @@ function formatMoney(amount: string | number) {
             <!-- Checkout form -->
             <form class="space-y-6 lg:col-span-3" @submit.prevent="submit">
                 <!-- Contact and payment -->
-                <section
-                    class="card  p-5 dark:border-navy-600 dark:bg-navy-750"
-                >
+                <section class="card p-5 dark:border-navy-600 dark:bg-navy-750">
                     <div
                         class="flex items-center gap-3 border-b border-slate-150 pb-4 dark:border-navy-600"
                     >
@@ -338,9 +336,7 @@ function formatMoney(amount: string | number) {
                 </section>
 
                 <!-- Pickup point -->
-                <section
-                    class="card  p-5 dark:border-navy-600 dark:bg-navy-750"
-                >
+                <section class="card p-5 dark:border-navy-600 dark:bg-navy-750">
                     <div
                         class="flex flex-col gap-3 border-b border-slate-150 pb-4 dark:border-navy-600 sm:flex-row sm:items-center sm:justify-between"
                     >
@@ -566,7 +562,7 @@ function formatMoney(amount: string | number) {
                         <!-- Save address -->
                         <div
                             v-if="props.user"
-                            class="space-y-3 rounded-lg  bg-slate-100/50 p-4 dark:border-navy-600 dark:bg-navy-900/50"
+                            class="space-y-3 rounded-lg bg-slate-100/50 p-4 dark:border-navy-600 dark:bg-navy-900/50"
                         >
                             <label
                                 class="inline-flex cursor-pointer items-center gap-2"
@@ -574,7 +570,7 @@ function formatMoney(amount: string | number) {
                                 <input
                                     v-model="form.save_address"
                                     type="checkbox"
-                                    class="form-checkbox size-4 rounded-sm border-slate-400/70 text-primary dark:border-navy-500 dark:bg-navy-900 dark:text-accent"
+                                    class="form-checkbox is-basic size-5 rounded-sm border-slate-400/70 bg-slate-100 checked:border-primary checked:bg-primary hover:border-primary focus:border-primary dark:border-navy-500 dark:bg-navy-900 dark:checked:border-accent dark:checked:bg-accent dark:hover:border-accent dark:focus:border-accent"
                                 />
                                 <span
                                     class="text-sm font-medium text-slate-700 dark:text-navy-200"
@@ -632,9 +628,7 @@ function formatMoney(amount: string | number) {
 
             <!-- Order summary -->
             <aside class="space-y-6 lg:col-span-2">
-                <div
-                    class="card  p-5 dark:border-navy-600 dark:bg-navy-750"
-                >
+                <div class="card p-5 dark:border-navy-600 dark:bg-navy-750">
                     <h2
                         class="border-b border-slate-150 pb-4 text-base font-semibold text-slate-800 dark:border-navy-600 dark:text-navy-50"
                     >

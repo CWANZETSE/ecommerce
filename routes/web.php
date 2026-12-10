@@ -123,6 +123,8 @@ Route::middleware(['auth', 'verified', EnsureUserIsCustomer::class])
         Route::get('/reviews', [ReviewController::class, 'index'])->name('reviews_index');
         Route::post('/orders/{order:ulid}/items/{item}/review', [ReviewController::class, 'store'])
             ->name('reviews_store');
+        Route::delete('/reviews/{review}', [AdminReviewController::class, 'destroy'])
+            ->name('reviews_destroy');
         Route::get('/orders/print/receipt/{order:ulid}', [CustomerOrderController::class, 'printReceipt'])->name('orders_print_receipt');
     });
 
@@ -230,13 +232,23 @@ Route::middleware(['auth', 'verified', EnsureUserIsAdmin::class])
             });
 
         // Shipping
-        Route::get('/shipping', [ShippingPointController::class, 'index'])->name('shipping_index');
-        Route::post('/shipping', [ShippingPointController::class, 'store'])->name('shipping_store');
-        Route::post('/shipping/bulk', [ShippingPointController::class, 'bulkUpdate'])->name('shipping_bulk');
-        Route::patch('/shipping/{zone}', [ShippingPointController::class, 'update'])->name('shipping_update');
-        Route::patch('/shipping/{zone}/toggle', [ShippingPointController::class, 'toggle'])->name('shipping_toggle');
-        Route::delete('/shipping/{zone}', [ShippingPointController::class, 'destroy'])->name('shipping_destroy');
+        Route::get('/shipping', [ShippingPointController::class, 'index'])
+            ->name('shipping_index');
 
+        Route::post('/shipping', [ShippingPointController::class, 'store'])
+            ->name('shipping_store');
+
+        Route::post('/shipping/bulk', [ShippingPointController::class, 'bulkUpdate'])
+            ->name('shipping_bulk');
+
+        Route::patch('/shipping/{point}', [ShippingPointController::class, 'update'])
+            ->name('shipping_update');
+
+        Route::patch('/shipping/{point}/toggle', [ShippingPointController::class, 'toggle'])
+            ->name('shipping_toggle');
+
+        Route::delete('/shipping/{point}', [ShippingPointController::class, 'destroy'])
+            ->name('shipping_destroy');
         // Coupons
         Route::resource('coupons', AdminCouponController::class)
             ->names([

@@ -541,11 +541,7 @@ function formatFee(fee: string | number): string {
                                 <th
                                     class="whitespace-nowrap px-4 py-4 font-bold"
                                 >
-                                    Pickup center
-                                </th>
-
-                                <th class="min-w-56 px-4 py-4 font-bold">
-                                    Location
+                                    Notes
                                 </th>
 
                                 <th
@@ -581,40 +577,15 @@ function formatFee(fee: string | number): string {
                                     <p
                                         class="font-semibold text-slate-800 dark:text-navy-100"
                                     >
-                                        {{ point?.courier }}
+                                        {{ point?.courier }},
+                                        {{ point?.region }}
                                     </p>
 
                                     <p
                                         class="mt-1 text-xs text-slate-500 dark:text-navy-300"
-                                    >
-                                        {{ point?.region }}
-                                    </p>
-                                </td>
-
-                                <!-- Pickup center -->
-                                <td class="px-4 py-4">
-                                    <p
-                                        class="font-medium text-slate-800 dark:text-navy-100"
                                     >
                                         {{ point?.center }}
                                     </p>
-
-                                    <p
-                                        class="mt-1 text-xs text-slate-500 dark:text-navy-300"
-                                    >
-                                        {{ point?.customer_addresses_count }}
-                                        saved customer
-                                        {{
-                                            point?.customer_addresses_count ===
-                                            1
-                                                ? "address"
-                                                : "addresses"
-                                        }}
-                                    </p>
-                                </td>
-
-                                <!-- Location -->
-                                <td class="px-4 py-4">
                                     <p
                                         class="text-slate-700 dark:text-navy-100"
                                     >
@@ -627,6 +598,22 @@ function formatFee(fee: string | number): string {
                                     >
                                         {{ point?.direction_tip }}
                                     </p>
+                                </td>
+
+                                <!-- Pickup center -->
+                                <td class="px-4 py-4">
+                                    <div
+                                        class="alert flex rounded-lg border border-success/30 bg-success/10 py-4 px-4 text-success sm:px-5"
+                                    >
+                                        {{ point?.customer_addresses_count }}
+                                        saved customer
+                                        {{
+                                            point?.customer_addresses_count ===
+                                            1
+                                                ? "address"
+                                                : "addresses"
+                                        }}
+                                    </div>
                                 </td>
 
                                 <!-- Fee -->
@@ -729,32 +716,16 @@ function formatFee(fee: string | number): string {
                                     </template>
 
                                     <template v-else>
-                                        <div
-                                            class="inline-flex items-center justify-end gap-3"
-                                        >
+                                        <div class="flex -space-x-px">
                                             <button
-                                                type="button"
-                                                class="text-xs font-semibold text-primary hover:underline dark:text-accent"
+                                                class="btn rounded-r-none rounded-l-full bg-error/10 font-medium text-error hover:bg-error/20 focus:bg-error/20 active:bg-error/25"
                                                 @click="openEditModal(point)"
                                             >
                                                 Edit
                                             </button>
 
                                             <button
-                                                type="button"
-                                                class="text-xs font-medium text-slate-500 hover:underline dark:text-navy-300"
-                                                @click="togglePoint(point)"
-                                            >
-                                                {{
-                                                    point?.is_active
-                                                        ? "Deactivate"
-                                                        : "Activate"
-                                                }}
-                                            </button>
-
-                                            <button
-                                                type="button"
-                                                class="text-xs font-medium text-error hover:underline"
+                                                class="btn rounded-l-none rounded-r-full bg-error/10 font-medium text-error hover:bg-error/20 focus:bg-error/20 active:bg-error/25"
                                                 @click="destroyPoint(point)"
                                             >
                                                 Delete
@@ -1025,7 +996,7 @@ function formatFee(fee: string | number): string {
                                 <label
                                     class="text-sm font-medium text-slate-700 dark:text-navy-100"
                                 >
-                                    Availability
+                                    Available during checkout?
                                 </label>
 
                                 <label
@@ -1033,37 +1004,27 @@ function formatFee(fee: string | number): string {
                                 >
                                     <span>
                                         <span
-                                            class="block text-sm font-medium text-slate-700 dark:text-navy-100"
+                                            :class="
+                                                pointForm.is_active
+                                                    ? 'badge space-x-2.5 mt-1 rounded-full bg-success/10 text-success dark:bg-success/15'
+                                                    : 'badge space-x-2.5 mt-1 rounded-full bg-error/10 text-error dark:bg-error/15'
+                                            "
                                         >
                                             {{
                                                 pointForm.is_active
-                                                    ? "Active"
-                                                    : "Inactive"
+                                                    ? "Yes"
+                                                    : "No"
                                             }}
-                                        </span>
-
-                                        <span
-                                            class="mt-0.5 block text-xs text-slate-500 dark:text-navy-300"
-                                        >
-                                            Available during checkout
                                         </span>
                                     </span>
 
                                     <input
                                         v-model="pointForm.is_active"
-                                        type="checkbox"
                                         :true-value="true"
                                         :false-value="false"
-                                        class="peer sr-only"
+                                        type="checkbox"
+                                        class="form-checkbox is-basic size-5 rounded-sm border-slate-400/70 bg-slate-100 checked:border-primary checked:bg-primary hover:border-primary focus:border-primary dark:border-navy-500 dark:bg-navy-900 dark:checked:border-accent dark:checked:bg-accent dark:hover:border-accent dark:focus:border-accent"
                                     />
-
-                                    <span
-                                        class="relative h-5 w-9 shrink-0 rounded-full bg-slate-300 transition-colors peer-checked:bg-emerald-500 peer-focus-visible:ring-2 peer-focus-visible:ring-primary/30 dark:bg-navy-500"
-                                    >
-                                        <span
-                                            class="absolute left-0.5 top-0.5 size-4 rounded-full bg-white shadow-sm transition-transform peer-checked:translate-x-4"
-                                        ></span>
-                                    </span>
                                 </label>
 
                                 <p

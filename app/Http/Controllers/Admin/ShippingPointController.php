@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\ShippingPoint;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Validation\Rule;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -54,20 +55,43 @@ class ShippingPointController extends Controller
         ]);
     }
 
+
     public function store(Request $request): RedirectResponse
     {
+
         $data = $this->validated($request);
 
-        ShippingPoint::create($data);
+        $point = ShippingPoint::create($data);
 
         return back()->with('success', 'Pickup point created successfully.');
     }
 
     public function update(Request $request, ShippingPoint $point): RedirectResponse
     {
-        $point->update($this->validated($request));
+
+
+        $data = $this->validated($request);
+
+        $point->update($data);
 
         return back()->with('success', 'Pickup point updated successfully.');
+    }
+
+    public function destroy(ShippingPoint $point): RedirectResponse
+    {
+
+
+        if ($point->customerAddresses()->exists()) {
+
+            return back()->with(
+                'error',
+                'This pickup point is saved by customers. Deactivate it instead of deleting it.'
+            );
+        }
+
+        $point->delete();
+
+        return back()->with('success', 'Pickup point deleted successfully.');
     }
 
     public function toggle(ShippingPoint $point): RedirectResponse
@@ -84,19 +108,6 @@ class ShippingPointController extends Controller
         );
     }
 
-    public function destroy(ShippingPoint $point): RedirectResponse
-    {
-        if ($point->customerAddresses()->exists()) {
-            return back()->with(
-                'error',
-                'This pickup point is saved by customers. Deactivate it instead of deleting it.'
-            );
-        }
-
-        $point->delete();
-
-        return back()->with('success', 'Pickup point deleted successfully.');
-    }
 
     public function bulkUpdate(Request $request): RedirectResponse
     {

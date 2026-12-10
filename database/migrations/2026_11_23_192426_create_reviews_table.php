@@ -20,13 +20,22 @@ return new class extends Migration
                 ->constrained()
                 ->cascadeOnDelete();
 
+            $table->foreignUuid('order_item_id')
+                ->constrained()
+                ->cascadeOnDelete();
+
             $table->unsignedTinyInteger('rating');
             $table->string('title')->nullable();
             $table->text('comment')->nullable();
 
+            $table->boolean('is_verified_purchase')->default(false);
+
             $table->string('status', 20)->default('pending');
+            $table->timestamp('approved_at')->nullable();
 
             $table->timestamps();
+
+            $table->unique(['user_id', 'order_item_id']);
 
             $table->index(['product_id', 'status']);
             $table->index(['user_id', 'product_id']);

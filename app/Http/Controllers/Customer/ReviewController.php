@@ -5,7 +5,7 @@ namespace App\Http\Controllers\Customer;
 use App\Http\Controllers\Controller;
 use App\Models\Order;
 use App\Models\OrderItem;
-use App\Models\ProductReview;
+use App\Models\Review;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
@@ -15,7 +15,7 @@ class ReviewController extends Controller
 {
     public function index(): Response
     {
-        $reviews = ProductReview::where('user_id', auth()->id())
+        $reviews = Review::where('user_id', auth()->id())
             ->with(['product:id,name,slug'])
             ->orderByDesc('created_at')
             ->paginate(15);
@@ -36,7 +36,7 @@ class ReviewController extends Controller
         $productId = $item->variation->product_id;
 
         // Check for existing review on this exact order item
-        $exists = ProductReview::where('user_id', auth()->id())
+        $exists = Review::where('user_id', auth()->id())
             ->where('order_item_id', $item->id)
             ->exists();
 
@@ -47,19 +47,19 @@ class ReviewController extends Controller
         $data = $request->validate([
             'rating' => ['required', 'integer', 'between:1,5'],
             'title' => ['nullable', 'string', 'max:120'],
-            'body' => ['nullable', 'string', 'max:2000'],
+            'comment' => ['nullable', 'string', 'max:2000'],
         ], [
             'rating.required' => 'Please choose a star rating.',
             'rating.between' => 'The rating must be between 1 and 5 stars.',
         ]);
 
-        ProductReview::create([
+        Review::create([
             'product_id' => $productId,
             'user_id' => auth()->id(),
             'order_item_id' => $item->id,
             'rating' => $data['rating'],
             'title' => $data['title'] ?? null,
-            'body' => $data['body'] ?? null,
+            'comment' => $data['comment'] ?? null,
             'is_verified_purchase' => true,
             'status' => 'pending',
         ]);
