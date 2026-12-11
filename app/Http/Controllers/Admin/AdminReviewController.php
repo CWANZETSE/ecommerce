@@ -30,7 +30,7 @@ class AdminReviewController extends Controller
             ])
             : OrderReview::query()->with([
                 'user:id,name,email',
-                'order:id',
+                'order:id,order_number',
             ]);
 
         if (in_array($status, ['pending', 'approved', 'rejected'], true)) {

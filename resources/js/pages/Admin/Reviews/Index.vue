@@ -17,6 +17,7 @@ interface Product {
 
 interface RelatedOrder {
     id: string;
+    order_number?: string;
 }
 
 interface Review {
@@ -179,7 +180,13 @@ function formatDate(value: string) {
 }
 
 function orderReference(order?: RelatedOrder | null) {
-    return order?.id ? order.id.slice(0, 8).toUpperCase() : "—";
+    if (!order) return "Unavailable order";
+
+    return order.order_number
+        ? order.order_number
+        : order.id
+          ? order.id.slice(0, 8).toUpperCase()
+          : "—";
 }
 
 function statusClass(value: string) {
@@ -232,6 +239,93 @@ function statusClass(value: string) {
         <div
             class="rounded-2xl border border-slate-150 bg-white p-4 shadow-sm dark:border-slate-700 dark:bg-navy-800 sm:p-5"
         >
+            <!-- Review type selector -->
+            <div class="mb-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                <button
+                    type="button"
+                    @click="switchType('product')"
+                    class="flex items-center justify-between rounded-xl border p-4 text-left transition-all"
+                    :class="
+                        filters.type === 'product'
+                            ? 'border-primary bg-primary/[0.06] ring-1 ring-primary/20 dark:bg-primary/[0.10]'
+                            : 'border-slate-200 bg-white hover:border-primary/40 hover:bg-primary/[0.025] dark:border-navy-500 dark:bg-navy-800'
+                    "
+                    :aria-pressed="filters.type === 'product'"
+                >
+                    <div>
+                        <p
+                            class="font-semibold"
+                            :class="
+                                filters.type === 'product'
+                                    ? 'text-primary dark:text-accent-light'
+                                    : 'text-slate-700 dark:text-navy-100'
+                            "
+                        >
+                            Product Reviews
+                        </p>
+
+                        <p
+                            class="mt-1 text-xs text-slate-500 dark:text-navy-300"
+                        >
+                            Individual product feedback
+                        </p>
+                    </div>
+
+                    <span
+                        class="rounded-lg px-3 py-1.5 text-sm font-bold"
+                        :class="
+                            filters.type === 'product'
+                                ? 'bg-primary text-white'
+                                : 'bg-slate-100 text-slate-600 dark:bg-navy-600 dark:text-navy-100'
+                        "
+                    >
+                        {{ stats.product.total }}
+                    </span>
+                </button>
+
+                <button
+                    type="button"
+                    @click="switchType('order')"
+                    class="flex items-center justify-between rounded-xl border p-4 text-left transition-all"
+                    :class="
+                        filters.type === 'order'
+                            ? 'border-primary bg-primary/[0.06] ring-1 ring-primary/20 dark:bg-primary/[0.10]'
+                            : 'border-slate-200 bg-white hover:border-primary/40 hover:bg-primary/[0.025] dark:border-navy-500 dark:bg-navy-800'
+                    "
+                    :aria-pressed="filters.type === 'order'"
+                >
+                    <div>
+                        <p
+                            class="font-semibold"
+                            :class="
+                                filters.type === 'order'
+                                    ? 'text-primary dark:text-accent-light'
+                                    : 'text-slate-700 dark:text-navy-100'
+                            "
+                        >
+                            Order Reviews
+                        </p>
+
+                        <p
+                            class="mt-1 text-xs text-slate-500 dark:text-navy-300"
+                        >
+                            Overall customer order experience
+                        </p>
+                    </div>
+
+                    <span
+                        class="rounded-lg px-3 py-1.5 text-sm font-bold"
+                        :class="
+                            filters.type === 'order'
+                                ? 'bg-primary text-white'
+                                : 'bg-slate-100 text-slate-600 dark:bg-navy-600 dark:text-navy-100'
+                        "
+                    >
+                        {{ stats.order.total }}
+                    </span>
+                </button>
+            </div>
+
             <div class="flex flex-col gap-4">
                 <div class="flex flex-wrap items-center gap-2">
                     <button
