@@ -91,10 +91,7 @@ const formatStatus = (status: string) =>
             </div>
         </div>
 
-        <div
-            v-if="orders.data.length"
-            class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm"
-        >
+        <div v-if="orders.data.length" class="overflow-hidden rounded-2xl card">
             <div class="divide-y divide-slate-100">
                 <div
                     v-for="order in orders.data"

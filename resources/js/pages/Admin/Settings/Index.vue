@@ -244,7 +244,7 @@ function submit() {
                             v-for="(settings, group) in groups"
                             v-show="activeTab === group"
                             :key="group"
-                            class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-navy-600 dark:bg-navy-750"
+                            class="overflow-hidden rounded-2xl card"
                         >
                             <!-- Section header -->
                             <div
@@ -498,9 +498,7 @@ function submit() {
                     <aside class="lg:col-span-4">
                         <div class="sticky top-6 space-y-4">
                             <!-- Status card -->
-                            <div
-                                class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-navy-600 dark:bg-navy-750"
-                            >
+                            <div class="overflow-hidden rounded-2xl card">
                                 <div
                                     class="border-b border-slate-100 px-5 py-4 dark:border-navy-600"
                                 >
